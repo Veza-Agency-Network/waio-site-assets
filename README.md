@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.1: Growth, Agents and Score. Growth globe chip and tag text as options (relabelled to AI answers on Growth), Growth dashboard and client strip on phones, step text wraps on every template page, Score layer (offers stack header, reading card, FAQ on phones), Score offers stack opens on a given layer (data-start), Score widget attribute fix.
 - v0.3.0: Template pages (Foundations, Growth, Agents). Template CSS layer generated from the boards and scoped to `[data-waio=foundations|growth|agents]` (hub unchanged), `src/waio.template.css` (former inline styles, service links renamed from the board's `.sl` so they no longer clash with the hub slide, tablet and phone layouts for covers, steps, proof and the paths stack). Growth globe layout options. Sub nav marks the right tab on `-new` pages. Steps region labelled on phones for the template pages too.
 - v0.2.3: Six disciplines slider on Swiper 14.5 (loaded near the slider, pinned with SRI); tabs and arrows keep the cross-fade. Pin to the second v0.2.3 commit (the first was minified by jsDelivr).
 - v0.2.2: Mobile refinements: tighter logo strip, compact three stages, how-it-runs swipe row, six disciplines no longer flickers on scroll, tab row as full-width chips that keep the active tab centred.

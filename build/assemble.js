@@ -73,7 +73,25 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
   const gsrc = fs.readFileSync(PORT + '/growth.js', 'utf8');
   const a = gsrc.indexOf('// Globe.'), b = gsrc.indexOf('// Pipeline.', a);
   if (a < 0 || b < 0) throw new Error('growth globe markers not found');
-  js = cut(js, '// Globe.', '// Pipeline.', gsrc.slice(a, b));
+  let globe = gsrc.slice(a, b);
+  // v0.3.1: the chip and tag text are options too, so the Growth page can show a listed Growth service (AEO)
+  // instead of hreflang. Defaults keep the board's text.
+  const gp = [
+    [`'<span>Hreflang</span><b>' + (M.length + EXTRA.length) + ' markets · 0 conflicts</b>'`,
+     `'<span>' + (o.chip || "Hreflang") + '</span><b>' + (o.chipValue || ((M.length + EXTRA.length) + ' markets · 0 conflicts')) + '</b>'`],
+    [`m.code + " · Indexed"`, `m.code + " · " + (o.tag || "Indexed")`],
+  ];
+  for (const [x, y] of gp) { if (globe.split(x).length !== 2) throw new Error('globe patch: ' + x); globe = globe.split(x).join(y); }
+  js = cut(js, '// Globe.', '// Pipeline.', globe);
+}
+// Score widget (v0.3.1): the board port turned the attribute name data-st into a class name; restore it
+if (js.split('getAttribute("waio-sc_data-st")').length !== 2) throw new Error('score widget patch');
+js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")');
+// Offers stack (v0.3.1): the Score board opens the stack on a given layer (data-start, 1 = WAIO Growth)
+{
+  const a0 = '  paint();\n  // work flows up the stack, one layer at a time, until someone picks a layer';
+  if (js.split(a0).length !== 2) throw new Error('offers start patch');
+  js = js.split(a0).join('  var st0 = sec.getAttribute("data-start");\n  if (st0 !== null && st0 !== "") fixed = +st0;\n' + a0);
 }
 // Six disciplines slider (v0.2.3): the board's slider is replaced by src/waio.slider.js (Swiper for drag and
 // swipe, board cross-fade for tabs and arrows). Replaces the v0.1.2/v0.2.2 patches to the old slider.

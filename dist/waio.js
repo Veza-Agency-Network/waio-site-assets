@@ -1,4 +1,4 @@
-/*! waio.js v0.3.0 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.1 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -450,14 +450,14 @@ SCENES.globe = function (k, o) {
   var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = 1440 * dpr; cv.height = 810 * dpr;
 
-  var chip = k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, icon("globe", 16) + '<span>Hreflang</span><b>' + (M.length + EXTRA.length) + ' markets · 0 conflicts</b>', { left: 40, top: 36 });
+  var chip = k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, icon("globe", 16) + '<span>' + (o.chip || "Hreflang") + '</span><b>' + (o.chipValue || ((M.length + EXTRA.length) + ' markets · 0 conflicts')) + '</b>', { left: 40, top: 36 });
   if (o.hint !== false) k.el("div", "waio-sc_hint waio-sc_mono", k.stage, "Hover a locale · drag the globe");
   if (o.label !== false) k.el("div", "waio-sc_lbl waio-sc_mono", k.stage, "<b>WAIO</b> · International SEO", { left: GX - 160, top: GY + R + 34, width: 320 });
 
   var CT = [110, 334, 558];
   M.forEach(function (m, i) {
     m.el = k.el("div", "waio-sc_g waio-sc_lcard", k.stage, '<div class="waio-sc_pv"></div><div class="waio-sc_mono waio-sc_code">' + m.code + '</div><div class="waio-sc_bar" style="top:118px;width:96px"></div><div class="waio-sc_bar" style="top:134px;width:72px"></div><div class="waio-sc_mono waio-sc_pth">' + m.path + '</div>', { left: CL, top: CT[i], width: 150, height: 176 });
-    m.lab = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_glab", k.stage, m.code + " · Indexed");
+    m.lab = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_glab", k.stage, m.code + " · " + (o.tag || "Indexed"));
     m.y = CT[i] + 88;
     m.el.addEventListener("mouseenter", function () { activate(i, true); });
   });
@@ -874,7 +874,7 @@ function boot(root) {
   var wg = root.querySelector(".waio-sc_wg");
   if (wg) {
     var st = wg.querySelectorAll(".waio-sc_st"), url = wg.querySelector("#u"), br = wg.querySelector("#br"), timers = [];
-    function show(n) { st.forEach(function (s) { s.classList.toggle("is-on", s.getAttribute("waio-sc_data-st") === n); }); }
+    function show(n) { st.forEach(function (s) { s.classList.toggle("is-on", s.getAttribute("data-st") === n); }); }
     url.addEventListener("input", function () { var m = url.value.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[./]/)[0]; if (m && !br.dataset.touched) br.value = m.charAt(0).toUpperCase() + m.slice(1); });
     br.addEventListener("input", function () { br.dataset.touched = "1"; });
     wg.querySelectorAll(".waio-sc_cat").forEach(function (c) { c.addEventListener("click", function () { wg.querySelectorAll(".waio-sc_cat").forEach(function (x) { x.classList.toggle("is-on", x === c); }); }); });
@@ -1213,6 +1213,8 @@ function initOfs(sec) {
   });
   cards.forEach(function (c, i) { c.querySelector(".waio_offers_toggle").addEventListener("click", function () { fixed = i; hov = -1; paint(); pulse(i); }); });
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }); io.observe(sec); }
+  var st0 = sec.getAttribute("data-start");
+  if (st0 !== null && st0 !== "") fixed = +st0;
   paint();
   // work flows up the stack, one layer at a time, until someone picks a layer
   if (!reduced) tm = setInterval(function () { if (!vis || fixed >= 0 || hov >= 0) return; cyc = (cyc + 2) % 3; paint(); pulse(cyc); }, 5000);
@@ -1655,6 +1657,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.0"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.1"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
