@@ -121,6 +121,13 @@ js = js.replace('var wg = root.querySelector(".waio-sc_wg");\n  if (wg) {', 'var
   ];
   for (const [x, y] of mp) { if (js.split(x).length !== 2) throw new Error('presence patch: ' + x.slice(0, 60)); js = js.split(x).join(y); }
 }
+// v0.3.15: Ask answer link arrow is the site's Untitled UI arrow-right (Text Link component)
+{
+  const a = `<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  const b = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if (js.split(a).length !== 2) throw new Error('ask arrow patch');
+  js = js.split(a).join(b);
+}
 // Score widget (v0.3.1): the board port turned the attribute name data-st into a class name; restore it
 if (js.split('getAttribute("waio-sc_data-st")').length !== 2) throw new Error('score widget patch');
 js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")');

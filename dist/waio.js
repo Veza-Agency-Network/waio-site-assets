@@ -1,4 +1,4 @@
-/*! waio.js v0.3.14 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.15 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1398,7 +1398,7 @@ function initAsk2(sec) {
   var STATUS = { idle: "Ready", listening: "Listening", reading: "Reading your site", thinking: "Thinking", found: "Found a gap", speaking: "Answering", signature: "Done" };
   var DOT = { idle: "#34d399", listening: "#22d3ee", reading: "#22d3ee", thinking: "#8f8bff", found: "#fbbf24", speaking: "#22d3ee", signature: "#34d399" };
   var WAVE = '<svg width="14" height="8" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M1 6c2.5-4 5-4 7 0s4.5 4 7 0 4.5-4 6 0" stroke="#22d3ee" stroke-width="1.8"/></svg>';
-  var ARR = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>';
+  var ARR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var QA = qs.map(function (b) { return { el: b, q: b.lastElementChild.textContent, a: b.nextElementSibling.textContent.trim(), flow: (b.getAttribute("data-flow") || "thinking").split(","), cta: b.getAttribute("data-cta") || "", href: b.getAttribute("data-cta-href") || "/waio/book-a-call" }; });
   var mp = new MiniPresence(cv, 1400); mp.smooth = true;
   function mode(id) { mp.set(id); st.lastElementChild.textContent = STATUS[id] || "Ready"; st.style.setProperty("--d", DOT[id] || "#34d399"); cv.setAttribute("aria-label", "The WAIO agent, " + (STATUS[id] || "Ready").toLowerCase()); }
@@ -1699,6 +1699,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.14"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.15"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

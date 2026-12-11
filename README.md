@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.15: Collin's review: all WAIO headings 500 weight; buttons pill-shaped; Score hero centred with a button to the WAIO app while the widget is pending (hide .waio-sc_launch to bring the widget column back); Ask answer link uses the Untitled UI arrow-right.
 - v0.3.14: Book a Call hero intro: the hub blur-fade, headline colouring in from lavender to white, then the call list rows and advisor row fading up one by one, form panel easing in (hidden before paint by the head intro script; nothing moves with reduced motion). Call list tightened (7px rows) with no divider lines.
 - v0.3.13: Book a Call: form panel starts higher (hero top padding 40px), hub fit-console border glow spins on the panel while the form is hovered or in use, condensed form (email and website share a row, 42px fields, 34px chips, 56px message box, tighter gaps), nothing under the button (the form component notes are hidden on this page), consent text 12px with the privacy and processing lines grouped, reCAPTCHA notice moved into the consent group.
 - v0.3.12: Book a Call avatars: no animation; fixed 3px overlap.

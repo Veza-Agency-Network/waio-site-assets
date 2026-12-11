@@ -248,7 +248,7 @@
 .waio_page[data-waio="book"] .testimonial-grid_inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 64px }
 .waio_page[data-waio="book"] .testimonial-grid_header { max-width: 46rem; margin: 0 0 48px; text-align: left }
 .waio_page[data-waio="book"] .testimonial-grid_label { display: inline-flex; align-items: center; width: max-content; max-width: 100%; margin: 0; padding: 8px 14px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1px rgba(255,255,255,0.1), 0 8px 24px -12px rgba(0,0,0,0.6); font: 400 14px/1 var(--_waio---font--sans, "Neue Montreal"), Inter, Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #e3deff }
-.waio_page[data-waio="book"] .testimonial-grid_heading { margin: 16px 0 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 400; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_heading { margin: 16px 0 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 500; color: #fff }
 .waio_page[data-waio="book"] .testimonial-grid_list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
 .waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.025); box-shadow: none; color: #fff }
 .waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_quote { margin: 0; padding: 0; border: 0; font-size: 22px; line-height: 1.4; letter-spacing: -0.01em; color: #fff }
@@ -288,3 +288,17 @@
 /* v0.3.14 Book a Call intro: hero pieces stay hidden until waio.js runs the intro (head script sets html.waio-intro, 3.5s safety net) */
 html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .waio-bk_title, .waio-bk_lead, .waio-bk_label, .waio-bk_item, .waio-bk_advisor, .waio-bk_side) { opacity: 0 }
 @media (prefers-reduced-motion: reduce) { html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .waio-bk_title, .waio-bk_lead, .waio-bk_label, .waio-bk_item, .waio-bk_advisor, .waio-bk_side) { opacity: 1 } }
+
+/* v0.3.15 (Collin's review, 11 Dec) ------------------------------------------------------------ */
+/* Global: every WAIO heading at 500 weight */
+.waio_page :is(h1, h2, h3, h4, h5, h6), .waio_page :is(.waio_heading-display, .waio_heading-h2, .waio_heading-h3, .waio_heading-accent, .waio-sc_qh, .waio-sc_svh, .waio_run-step_heading, .testimonial-grid_heading) { font-weight: 500 }
+/* Global: buttons are pill-shaped, as the site Button component (Radius/Pill) */
+.waio_page :is(.waio_button, .waio_ask_form button, .waio-sc_go, .waio-sc_em) { border-radius: 999px }
+/* Score: centred launch hero with a button to the WAIO app while the score widget is pending. Keyed on the launch block:
+   to bring the widget back, hide .waio-sc_launch and show the widget column */
+.waio-sc_hero.is-score .waio_grid:has(.waio-sc_launch) > .waio_col-8-12 { display: none }
+.waio-sc_hero.is-score .waio_grid:has(.waio-sc_launch) > .waio_col-1-6 { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 52rem; margin: 0 auto }
+.waio-sc_hero.is-score .waio_grid:has(.waio-sc_launch) .waio_heading-display.is-score-title { width: auto; max-width: 14ch }
+.waio-sc_hero.is-score .waio_grid:has(.waio-sc_launch) .waio_body.is-score-lead { max-width: 40ch }
+.waio-sc_hero.is-score .waio-sc_launch { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px }
+.waio-sc_hero.is-score .waio-sc_launch-note { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.56) }
