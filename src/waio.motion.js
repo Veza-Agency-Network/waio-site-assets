@@ -34,24 +34,46 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { st.kill(); html.classList.remove("is-waio-nav-hidden"); } };
   }
 
-  // Scroll reveal: copy and figures ease up once as they enter. Hero copy is excluded
-  // (it is the LCP and must paint at once).
-  var REVEAL = [
-    ".waio_section .waio_eyebrow", ".waio_section .waio_heading-h2", ".waio_section .waio_heading-display",
-    ".waio_section .waio_body", ".waio_section .waio_button", ".waio_proof_card", ".waio_step",
-    ".waio_offers_head .waio_heading-h2", ".waio_cta_head", ".waio_footer_top"
-  ].join(",");
+  // Scroll reveal. Headings rise out of a soft blur (opacity 0, blur 14px, 28px down);
+  // eyebrows, body copy and buttons follow with a lighter version; the large blocks
+  // (slider, proof, offers, steps, fit check, Ask, footer columns) ease into view.
+  // Hero copy is excluded: it is the LCP and must paint at once.
+  var HEAD = [".waio_section .waio_heading-h2", ".waio_section .waio_heading-display", ".waio_cta_head"];
+  var COPY = [".waio_section .waio_eyebrow", ".waio_section .waio_body", ".waio_section .waio_button", ".waio_footer_top"];
+  var BLOCK = [".waio_slider_viewport", ".waio_slider_tabs", ".waio_proof_card", ".waio_offers", ".waio_runs_visual",
+    ".waio_step", ".waio_fit_console", ".waio_ask_grid", ".waio_footer_cols"];
+  var REVEAL = HEAD.concat(COPY, BLOCK).join(",");
+  var FROM = {
+    head:  { autoAlpha: 0, y: 28, filter: "blur(14px)", transition: "none" },
+    copy:  { autoAlpha: 0, y: 18, filter: "blur(4px)", transition: "none" },
+    block: { autoAlpha: 0, y: 48, transition: "none" }
+  };
+  var TO = {
+    head:  { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.25, ease: "power3.out" },
+    copy:  { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out" },
+    block: { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out" }
+  };
+  function kind(el) {
+    if (el.matches(BLOCK.join(","))) return "block";
+    return el.matches(HEAD.join(",")) ? "head" : "copy";
+  }
   function reveal(root, gsap) {
     if (reduced()) return { destroy: function () {} };
     var els = [].slice.call(root.querySelectorAll(REVEAL)).filter(function (el) {
-      return !el.closest(".waio_hero, .waio_slide, .waio_offers_stack, .waio_fit_console, .waio_ask_grid, .waio_scene");
+      if (el.closest(".waio_hero")) return false;
+      // copy inside an animated block or a board scene keeps the board's own motion
+      return kind(el) === "block" || !el.closest(".waio_slide, .waio_offers, .waio_fit_console, .waio_ask_grid, .waio_scene, .waio_step, .waio_proof_card");
     });
     if (!els.length) return { destroy: function () {} };
-    els.forEach(function (el) { el.setAttribute("data-waio-reveal", ""); });
-    gsap.set(els, { autoAlpha: 0, y: 16 });
+    els.forEach(function (el) { var k = kind(el); el.setAttribute("data-waio-reveal", k); gsap.set(el, FROM[k]); });
     var batch = window.ScrollTrigger.batch(els, {
-      start: "top 90%", once: true,
-      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: DUR.l, ease: EASE, stagger: 0.08, overwrite: true }); }
+      start: "top 88%", once: true,
+      onEnter: function (b) {
+        b.forEach(function (el, i) {
+          var k = el.getAttribute("data-waio-reveal") || "copy";
+          gsap.to(el, Object.assign({}, TO[k], { delay: i * 0.09, overwrite: true, clearProps: "transform,filter,transition" }));
+        });
+      }
     });
     // anything already above the fold on load (deep links, refresh mid-page)
     window.ScrollTrigger.refresh();

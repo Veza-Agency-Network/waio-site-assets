@@ -1,4 +1,4 @@
-/*! waio.js v0.1.1 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.1.2 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1003,7 +1003,7 @@ function initSlider(root) {
   function off(i) { var s = sl[i]; return vp.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2); }
   function go(i) {
     cur = Math.max(0, Math.min(n - 1, i));
-    sl.forEach(function (s, k) { s.classList.toggle("is-on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    sl.forEach(function (s, k) { s.classList.toggle("is-on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); s.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(function (f) { if (k === cur) { if (f.hasAttribute("data-waio-tab")) { f.removeAttribute("tabindex"); f.removeAttribute("data-waio-tab"); } } else if (!f.hasAttribute("data-waio-tab")) { f.setAttribute("data-waio-tab", ""); f.setAttribute("tabindex", "-1"); } }); });
     dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });
     btn[0].disabled = cur === 0; btn[1].disabled = cur === n - 1;
     var tx = "translateX(" + off(cur) + "px)";
@@ -1016,14 +1016,18 @@ function initSlider(root) {
   dots.forEach(function (d) { d.addEventListener("click", function () { go(+d.dataset.i); }); });
   sl.forEach(function (s, k) { s.addEventListener("click", function () { if (k !== cur && !(drag && drag.moved)) go(k); }); });
   vp.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } });
-  vp.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button,.waio-sc_core,.waio-sc_qbar,.waio-sc_lcard,.waio-sc_fin,canvas")) return; drag = { x: e.clientX, moved: false }; });
+  vp.addEventListener("pointerdown", function (e) { if (e.target.closest("a,button,.waio-sc_core,.waio-sc_qbar,.waio-sc_lcard,.waio-sc_fin,canvas")) return; drag = { x: e.clientX, moved: false, id: e.pointerId }; });
+  vp.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  root.addEventListener("scroll", function () { if (root.scrollLeft) root.scrollLeft = 0; });
+  window.addEventListener("pointercancel", onCancel);
   window.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp);
-  function onMove(e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { drag.moved = true; vp.classList.add("waio-sc_drag"); } if (drag.moved) tr.style.transform = "translateX(" + (off(cur) + dx) + "px)"; }
+  function onCancel() { if (!drag) return; vp.classList.remove("waio-sc_drag"); var d = drag; go(cur); setTimeout(function () { if (drag === d) drag = null; }, 0); }
+  function onMove(e) { if (!drag) return; if (e.pointerType === "mouse" && e.buttons === 0) { onUp(e); return; } var dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !drag.moved) { drag.moved = true; vp.classList.add("waio-sc_drag"); try { vp.setPointerCapture(drag.id); } catch (err) {} } if (drag.moved) tr.style.transform = "translateX(" + (off(cur) + dx) + "px)"; }
   function onUp(e) { if (!drag) return; var dx = e.clientX - drag.x, d = drag; vp.classList.remove("waio-sc_drag"); go(cur + (dx < -80 ? 1 : dx > 80 ? -1 : 0)); setTimeout(function () { if (drag === d) drag = null; }, 0); }
   function onResize() { go(cur); }
   window.addEventListener("resize", onResize);
   go(0);
-  return { destroy: function () { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("resize", onResize); } };
+  return { destroy: function () { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel); window.removeEventListener("resize", onResize); } };
 }
 
 function initFit2(root) {
@@ -1365,24 +1369,46 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { st.kill(); html.classList.remove("is-waio-nav-hidden"); } };
   }
 
-  // Scroll reveal: copy and figures ease up once as they enter. Hero copy is excluded
-  // (it is the LCP and must paint at once).
-  var REVEAL = [
-    ".waio_section .waio_eyebrow", ".waio_section .waio_heading-h2", ".waio_section .waio_heading-display",
-    ".waio_section .waio_body", ".waio_section .waio_button", ".waio_proof_card", ".waio_step",
-    ".waio_offers_head .waio_heading-h2", ".waio_cta_head", ".waio_footer_top"
-  ].join(",");
+  // Scroll reveal. Headings rise out of a soft blur (opacity 0, blur 14px, 28px down);
+  // eyebrows, body copy and buttons follow with a lighter version; the large blocks
+  // (slider, proof, offers, steps, fit check, Ask, footer columns) ease into view.
+  // Hero copy is excluded: it is the LCP and must paint at once.
+  var HEAD = [".waio_section .waio_heading-h2", ".waio_section .waio_heading-display", ".waio_cta_head"];
+  var COPY = [".waio_section .waio_eyebrow", ".waio_section .waio_body", ".waio_section .waio_button", ".waio_footer_top"];
+  var BLOCK = [".waio_slider_viewport", ".waio_slider_tabs", ".waio_proof_card", ".waio_offers", ".waio_runs_visual",
+    ".waio_step", ".waio_fit_console", ".waio_ask_grid", ".waio_footer_cols"];
+  var REVEAL = HEAD.concat(COPY, BLOCK).join(",");
+  var FROM = {
+    head:  { autoAlpha: 0, y: 28, filter: "blur(14px)", transition: "none" },
+    copy:  { autoAlpha: 0, y: 18, filter: "blur(4px)", transition: "none" },
+    block: { autoAlpha: 0, y: 48, transition: "none" }
+  };
+  var TO = {
+    head:  { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.25, ease: "power3.out" },
+    copy:  { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out" },
+    block: { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out" }
+  };
+  function kind(el) {
+    if (el.matches(BLOCK.join(","))) return "block";
+    return el.matches(HEAD.join(",")) ? "head" : "copy";
+  }
   function reveal(root, gsap) {
     if (reduced()) return { destroy: function () {} };
     var els = [].slice.call(root.querySelectorAll(REVEAL)).filter(function (el) {
-      return !el.closest(".waio_hero, .waio_slide, .waio_offers_stack, .waio_fit_console, .waio_ask_grid, .waio_scene");
+      if (el.closest(".waio_hero")) return false;
+      // copy inside an animated block or a board scene keeps the board's own motion
+      return kind(el) === "block" || !el.closest(".waio_slide, .waio_offers, .waio_fit_console, .waio_ask_grid, .waio_scene, .waio_step, .waio_proof_card");
     });
     if (!els.length) return { destroy: function () {} };
-    els.forEach(function (el) { el.setAttribute("data-waio-reveal", ""); });
-    gsap.set(els, { autoAlpha: 0, y: 16 });
+    els.forEach(function (el) { var k = kind(el); el.setAttribute("data-waio-reveal", k); gsap.set(el, FROM[k]); });
     var batch = window.ScrollTrigger.batch(els, {
-      start: "top 90%", once: true,
-      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: DUR.l, ease: EASE, stagger: 0.08, overwrite: true }); }
+      start: "top 88%", once: true,
+      onEnter: function (b) {
+        b.forEach(function (el, i) {
+          var k = el.getAttribute("data-waio-reveal") || "copy";
+          gsap.to(el, Object.assign({}, TO[k], { delay: i * 0.09, overwrite: true, clearProps: "transform,filter,transition" }));
+        });
+      }
     });
     // anything already above the fold on load (deep links, refresh mid-page)
     window.ScrollTrigger.refresh();
@@ -1448,6 +1474,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.1"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.2"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

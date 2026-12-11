@@ -65,6 +65,22 @@ const askPatches = [
   ['a.href = "#"; a.innerHTML = cta', 'a.href = href; a.innerHTML = cta'],
 ];
 for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask patch missing: ' + a); js = js.split(a).join(b); }
+// Six disciplines slider (v0.1.2): keep the track aligned.
+//  - off-screen slides are taken out of the tab order, so focus can never scroll the clipped section sideways
+//  - the section snaps back if anything scrolls it anyway
+//  - a drag that is cancelled (trackpad gesture, native image or link drag, release outside the window)
+//    snaps back instead of leaving the track following the pointer
+const sliderPatches = [
+  ['s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });',
+   's.setAttribute("aria-hidden", k === cur ? "false" : "true"); s.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(function (f) { if (k === cur) { if (f.hasAttribute("data-waio-tab")) { f.removeAttribute("tabindex"); f.removeAttribute("data-waio-tab"); } } else if (!f.hasAttribute("data-waio-tab")) { f.setAttribute("data-waio-tab", ""); f.setAttribute("tabindex", "-1"); } }); });'],
+  ['drag = { x: e.clientX, moved: false }; });',
+   'drag = { x: e.clientX, moved: false, id: e.pointerId }; });\n  vp.addEventListener("dragstart", function (e) { e.preventDefault(); });\n  root.addEventListener("scroll", function () { if (root.scrollLeft) root.scrollLeft = 0; });\n  window.addEventListener("pointercancel", onCancel);'],
+  ['function onMove(e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { drag.moved = true; vp.classList.add("waio-sc_drag"); }',
+   'function onCancel() { if (!drag) return; vp.classList.remove("waio-sc_drag"); var d = drag; go(cur); setTimeout(function () { if (drag === d) drag = null; }, 0); }\n  function onMove(e) { if (!drag) return; if (e.pointerType === "mouse" && e.buttons === 0) { onUp(e); return; } var dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !drag.moved) { drag.moved = true; vp.classList.add("waio-sc_drag"); try { vp.setPointerCapture(drag.id); } catch (err) {} }'],
+  ['window.removeEventListener("pointerup", onUp);',
+   'window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel);'],
+];
+for (const [a, b] of sliderPatches) { const n = js.split(a).length - 1; if (n !== 1) throw new Error('slider patch matched ' + n + 'x: ' + a.slice(0, 60)); js = js.split(a).join(b); }
 const core = `/*! waio.js v${VERSION} · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
