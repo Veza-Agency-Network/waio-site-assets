@@ -150,3 +150,89 @@
 .waio_section.is-dark { background: radial-gradient(50% 45% at 88% 35%, rgba(124,58,237,0.07), rgba(124,58,237,0) 70%), linear-gradient(180deg, var(--_waio---color--background, #05050f) 0, #0a081f 180px, var(--_waio---color--background, #05050f) 100%) }
 .waio_page .waio_runs_scene:not(.waio_globe) .waio_scene.is-embed { border-color: transparent; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 85%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 85%, transparent 100%), linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect }
 .waio_page .waio_statement_aurora { display: none }
+
+/* T10 (v0.3.5) Book a Call (/waio/book-a-call-new, data-waio="book"). WAIO hero with the HubSpot form in a glass panel,
+   results as proof cards, client stories (Testimonial Grid component, CMS) and the FAQ restyled in WAIO type.
+   The HubSpot form (Book a Call Form component) keeps its own CSS; only its colour tokens are set for the dark panel. */
+.waio_page[data-waio="book"] .waio-bk_hero { padding: 152px 0 96px; overflow: hidden }
+.waio_page[data-waio="book"] .waio-bk_glow { top: -120px; bottom: auto; left: 50%; width: 1500px; height: 1000px; background: radial-gradient(30% 36% at 74% 34%, rgba(124,58,237,0.2), rgba(124,58,237,0) 70%), radial-gradient(36% 42% at 62% 52%, rgba(40,32,255,0.22), rgba(40,32,255,0) 70%) }
+.waio_page[data-waio="book"] .waio-bk_grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: start; position: relative }
+.waio_page[data-waio="book"] .waio-bk_proof { display: inline-flex; align-items: center; gap: 16px; padding: 10px 16px 10px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: rgba(255,255,255,0.03) }
+.waio_page[data-waio="book"] .waio-bk_badge { height: 22px; width: auto; display: block }
+.waio_page[data-waio="book"] .waio-bk_rule { width: 1px; height: 18px; background: rgba(255,255,255,0.16) }
+.waio_page[data-waio="book"] .waio-bk_rating { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--_waio---font--mono, "IBM Plex Mono"), ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78) }
+.waio_page[data-waio="book"] .waio-bk_rating svg { color: #a5f3fc }
+.waio_page[data-waio="book"] .waio-bk_title { margin: 32px 0 0; max-width: 13ch; font-size: 72px }
+.waio_page[data-waio="book"] .waio-bk_lead { margin-top: 24px; max-width: 38ch; font-size: 20px }
+.waio_page[data-waio="book"] .waio-bk_cover { margin-top: 56px }
+.waio_page[data-waio="book"] .waio-bk_label { margin: 0 0 8px }
+.waio_page[data-waio="book"] .waio-bk_list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .waio-bk_item { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .waio-bk_num { font-size: 12px; letter-spacing: 0.08em; color: #a5f3fc }
+.waio_page[data-waio="book"] .waio-bk_text { font-size: 18px; line-height: 1.45; color: rgba(255,255,255,0.9) }
+.waio_page[data-waio="book"] .waio-bk_advisor { display: flex; align-items: center; gap: 20px; margin-top: 40px }
+.waio_page[data-waio="book"] .waio-bk_avatars { display: flex; flex: none }
+.waio_page[data-waio="book"] .waio-bk_avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #05050f; box-shadow: 0 0 0 1px rgba(192,132,252,0.35); display: block }
+.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px }
+.waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
+.waio_page[data-waio="book"] .waio-bk_advisor-body { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut) }
+.waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 112px }
+.waio_page[data-waio="book"] .waio-bk_panel { position: relative; overflow: hidden; padding: 36px; border-radius: 16px; border: 1px solid transparent; background: radial-gradient(70% 60% at 90% 0%, rgba(124,58,237,0.1), rgba(124,58,237,0) 70%), linear-gradient(180deg, #100d2e, #0a0a1e) padding-box, linear-gradient(160deg, rgba(192,132,252,0.7), rgba(34,211,238,0.25) 40%, rgba(255,255,255,0.08)) border-box; box-shadow: 0 40px 120px -40px rgba(40,32,255,0.9) }
+.waio_page[data-waio="book"] .waio-bk_panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .waio-bk_step { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55) }
+.waio_page[data-waio="book"] .waio-bk_step-dot { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.16) }
+.waio_page[data-waio="book"] .waio-bk_step-dot.is-on { background: linear-gradient(90deg, #2820ff, #a5f3fc) }
+.waio_page[data-waio="book"] .waio-bk_step-dot:last-of-type { margin-right: 6px }
+/* HubSpot form colours on the dark panel */
+.waio_page[data-waio="book"] .vd-hs-form { --t: #ffffff; --t2: rgba(255,255,255,0.62); --s: rgba(255,255,255,0.04); --b: rgba(255,255,255,0.14); --a: #2820ff; --at: #ffffff; --f: #a5f3fc }
+.waio_page[data-waio="book"] .vd-hs-form a { color: #a5f3fc }
+.waio_page[data-waio="book"] .vd-hs-form .hs-input:not([type=radio]):not([type=checkbox]) { background-color: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.14); color: #fff }
+.waio_page[data-waio="book"] .vd-hs-form .hs-input:not([type=radio]):not([type=checkbox]):focus { border-color: #a5f3fc }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display { background-color: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85) }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display:hover { border-color: rgba(192,132,252,0.6) }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display:has(input:checked) { background-color: #2820ff; border-color: #2820ff; color: #fff }
+/* Results */
+.waio_page[data-waio="book"] .waio-bk_head { max-width: 46rem }
+.waio_page[data-waio="book"] .waio-bk_head .waio_heading-h2 { margin-top: 16px }
+.waio_page[data-waio="book"] .waio-bk_head-sub { margin-top: 18px; max-width: 52ch }
+.waio_page[data-waio="book"] .waio-bk_metrics .waio_proof_card { min-height: 220px }
+.waio_page[data-waio="book"] .waio-bk_metrics .waio_proof_card:hover { transform: none; border-color: rgba(255,255,255,0.1); box-shadow: none }
+/* Client stories: Testimonial Grid component, restyled */
+.waio_page[data-waio="book"] .testimonial-grid { padding: 120px 0; background: transparent; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 64px }
+.waio_page[data-waio="book"] .testimonial-grid_header { max-width: 46rem; margin: 0 0 48px; text-align: left }
+.waio_page[data-waio="book"] .testimonial-grid_label { display: inline-flex; align-items: center; width: max-content; max-width: 100%; margin: 0; padding: 8px 14px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1px rgba(255,255,255,0.1), 0 8px 24px -12px rgba(0,0,0,0.6); font: 400 14px/1 var(--_waio---font--sans, "Neue Montreal"), Inter, Arial, sans-serif; letter-spacing: 0; text-transform: none; color: #e3deff }
+.waio_page[data-waio="book"] .testimonial-grid_heading { margin: 16px 0 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 400; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.025); box-shadow: none; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_quote { margin: 0; padding: 0; border: 0; font-size: 22px; line-height: 1.4; letter-spacing: -0.01em; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_quote::before { content: "\201C"; display: block; margin-bottom: 12px; font-size: 40px; line-height: 0.6; color: #a5f3fc }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_name { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #fff }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_check { color: #a5f3fc; font-size: 12px }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_role { display: block; margin-top: 4px; font: 500 11px/1.3 var(--_waio---font--mono, "IBM Plex Mono"), ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55) }
+.waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_logo { height: 22px; width: auto; max-width: 110px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.6 }
+/* FAQ: Score FAQ design, sits on the page background */
+.waio_page[data-waio="book"] .waio-sc_fq { padding: 120px 0 160px }
+@media (max-width: 991px) {
+  .waio_page[data-waio="book"] .waio-bk_hero { padding: 128px 0 72px }
+  .waio_page[data-waio="book"] .waio-bk_grid { grid-template-columns: 1fr; gap: 48px }
+  .waio_page[data-waio="book"] .waio-bk_side { position: static }
+  .waio_page[data-waio="book"] .waio-bk_title { font-size: 56px }
+  .waio_page[data-waio="book"] .testimonial-grid_inner { padding: 0 40px }
+  .waio_page[data-waio="book"] .testimonial-grid_list { grid-template-columns: 1fr }
+  .waio_page[data-waio="book"] .waio_proof.is-three { grid-template-columns: 1fr }
+}
+@media (max-width: 767px) {
+  .waio_page[data-waio="book"] .waio-bk_hero { padding: 112px 0 56px }
+  .waio_page[data-waio="book"] .waio-bk_title { font-size: 42px }
+  .waio_page[data-waio="book"] .waio-bk_lead { font-size: 18px }
+  .waio_page[data-waio="book"] .waio-bk_proof { flex-wrap: wrap; border-radius: 16px }
+  .waio_page[data-waio="book"] .waio-bk_panel { padding: 24px }
+  .waio_page[data-waio="book"] .waio-bk_text { font-size: 16px }
+  .waio_page[data-waio="book"] .testimonial-grid { padding: 80px 0 }
+  .waio_page[data-waio="book"] .testimonial-grid_inner { padding: 0 20px }
+  .waio_page[data-waio="book"] .testimonial-grid_heading { font-size: 34px }
+  .waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_quote { font-size: 19px }
+  .waio_page[data-waio="book"] .waio-sc_fq { padding: 80px 0 112px }
+}

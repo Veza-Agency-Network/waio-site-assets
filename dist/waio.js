@@ -1,4 +1,4 @@
-/*! waio.js v0.3.4 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.5 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -884,7 +884,7 @@ function boot(root) {
   root.querySelectorAll("[data-orb]").forEach(function (o) { ks.push(initOrb(o)); });
   // WAIO Score widget (front end only, sample data)
   var wg = root.querySelector(".waio-sc_wg");
-  if (wg) {
+  if (wg && wg.querySelector("#u")) {
     var st = wg.querySelectorAll(".waio-sc_st"), url = wg.querySelector("#u"), br = wg.querySelector("#br"), timers = [];
     function show(n) { st.forEach(function (s) { s.classList.toggle("is-on", s.getAttribute("data-st") === n); }); }
     url.addEventListener("input", function () { var m = url.value.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[./]/)[0]; if (m && !br.dataset.touched) br.value = m.charAt(0).toUpperCase() + m.slice(1); });
@@ -1669,6 +1669,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.4"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.5"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

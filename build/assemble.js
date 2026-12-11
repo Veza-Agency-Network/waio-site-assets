@@ -100,6 +100,8 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
 }
 // Readable scene (v0.3.3): replaced from src/waio.readable.js (no chip, even spacing, level rows, quieter reading line)
 js = cut(js, '// Readable. One page next to', '// Page wiring:', fs.readFileSync(SRC + '/waio.readable.js', 'utf8'));
+// v0.3.5: the Score widget only boots when its URL field is there (Book a Call has a different card)
+js = js.replace('var wg = root.querySelector(".waio-sc_wg");\n  if (wg) {', 'var wg = root.querySelector(".waio-sc_wg");\n  if (wg && wg.querySelector("#u")) {');
 // Score widget (v0.3.1): the board port turned the attribute name data-st into a class name; restore it
 if (js.split('getAttribute("waio-sc_data-st")').length !== 2) throw new Error('score widget patch');
 js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")');

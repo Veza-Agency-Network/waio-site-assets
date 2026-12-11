@@ -44,7 +44,7 @@ for (const p of PAGES) {
 }
 function scopeSel(sel, pages) {
   const sc = pages.length === 3 && PAGES.length === 3 ? ':where([data-waio="foundations"],[data-waio="growth"],[data-waio="agents"])'
-                                 : ':where(' + pages.map(p => `[data-waio="${p}"]`).join(',') + ')';
+                                 : ':where(' + pages.map(p => p === 'score' ? '[data-waio="score"],[data-waio="book"]' : `[data-waio="${p}"]`).join(',') + ')'; // book: Book a Call reuses the Score layer (hero, card, FAQ)
   return sel.split(/,(?![^(]*\))/).map(s => {
     s = s.trim();
     if (/^\.waio_page(?![\w-])/.test(s)) return s.replace(/^\.waio_page/, '.waio_page' + sc);
