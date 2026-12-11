@@ -19,7 +19,7 @@ STYLE2CLS = {  # inline style -> class added (waio.template.css section 1)
   'width: 410px': 'is-paths-title', 'margin-top:16px': 'is-paths-text', 'font-size:15px': 'is-small', 'top:78%': 'is-layer-1', 'top:50%': 'is-layer-2', 'top:22%': 'is-layer-3', 'margin-top:18px;max-width:46ch': 'is-intro',
 }
 # 1 components and stand-ins out
-for sel in ['header.waio_mock-nav', '.waio_subnav', 'footer.waio_footer']:
+for sel in ['header.waio_mock-nav', '.waio_subnav', 'footer.waio_footer', '.waio-sc_note']:  # .waio-sc_note: board annotations, not page copy
     for e in page.select(sel): e.decompose()
 logos = page.select_one('.waio_logos_marquee'); logos_sec = logos.find_parent('section') if logos else None
 fit = page.select_one('section[data-fit]')

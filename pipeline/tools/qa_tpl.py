@@ -47,7 +47,7 @@ with sync_playwright() as p:
             act('paths_layer', pl, '.waio-sc_pb >> nth=2', pl)
             fit = "()=>[...document.querySelectorAll('.waio_fit_option')].map(e=>(e.getAttribute('aria-checked')||e.getAttribute('aria-pressed')||'')+e.className.replace('waio_fit_option','')).join('|')+' :: '+(document.querySelector('.waio_fit_status')||{}).textContent"
             act('fit_option', fit, '.waio_fit_option >> nth=1', fit)
-            ask = "()=>document.querySelector('.waio_ask_messages').textContent.trim().slice(-80)"
+            ask = "()=>location.pathname+' :: '+((document.querySelector('.waio_ask_messages')||{}).textContent||'NO ASK').trim().slice(-80)"
             act('ask_question', ask, '.waio_ask_question >> nth=1', ask)
             pg.wait_for_timeout(4000); t['ask_after_typing'] = pg.evaluate(ask)
             pg.screenshot(path=f'{out}/after-interact-{w}.png')

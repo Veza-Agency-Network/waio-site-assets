@@ -24,7 +24,7 @@ const root = postcss.parse(css);
 root.walkRules(r => {
   try { sp(s => { s.each(sel => sel.each(()=>{})); s.walkClasses(c => { const p = c.prev(); note(c.value, !(p && p.type === 'class')); }); }).processSync(r.selector); } catch (e) {}
 });
-markup.replace(/class="([^"]*)"/g, (_, v) => noteList(v));
+markup.replace(/class="([^"]*)"/g, (_, v) => noteList(v)); markup.replace(/class='([^']*)'/g, (_, v) => noteList(v));
 
 const ast = acorn.parse(js, { ecmaVersion: 'latest', sourceType: 'script', locations: false });
 const jsEdits = []; // {node, kind}
@@ -117,7 +117,7 @@ root.walkDecls(/^(animation|animation-name)$/, d => { for (const [a, b] of kf) d
 let outCss = root.toString();
 
 // ---------- markup ----------
-let outMarkup = markup.replace(/class="([^"]*)"/g, (_, v) => `class="${renameList(v)}"`);
+let outMarkup = markup.replace(/class="([^"]*)"/g, (_, v) => `class="${renameList(v)}"`).replace(/class='([^']*)'/g, (_, v) => `class="${renameList(v)}"`);
 
 // ---------- JS ----------
 const ms = new MagicString(js);
