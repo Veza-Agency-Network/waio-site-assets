@@ -98,6 +98,12 @@ html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
 .waio_page .waio_offers_item.is-on .waio_offers_desc { color: rgba(255,255,255,.88); }
 .waio_page .waio_offers_item.is-on .waio_button { background: var(--_waio---color--blue, #2820ff); border-color: rgba(196,190,255,.55); }
 
+/* 4c How it runs (v0.1.4): the scene keeps ~26% empty space above its cards at every width
+      (about 14.5% of the container width), so pull it up by that and leave a steady gap under the heading. */
+.waio_runs_head { position: relative; z-index: 1; }
+.waio_page .waio_runs_visual { margin-top: calc(4rem - 14.5%); }
+@media (max-width: 767px) { .waio_page .waio_runs_visual { margin-top: calc(2.5rem - 14.5%); } }
+
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }

@@ -1,4 +1,4 @@
-/*! waio.js v0.1.3 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.1.4 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1504,6 +1504,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.3"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.4"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
