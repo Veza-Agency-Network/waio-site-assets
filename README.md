@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.2.0: Phones get a light 2D canvas wave hero instead of the three.js scene (not loaded on phones).
 - v0.1.9: Tighter hero intro (copy 0.5s after the scene, never after 1.2s) to bring LCP back.
 - v0.1.8: No floating tag labels in the hero scene on narrow screens.
 - v0.1.7: Lighthouse pass: lazy board scenes, off-screen canvases and marquee pause, Ask note contrast.
