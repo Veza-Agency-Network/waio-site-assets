@@ -96,10 +96,12 @@ var WAIO_MOTION = (function () {
       if (done) return; done = true; clearTimeout(cap);
       gsap.to(els, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out", stagger: 0.12, delay: Math.max(0, delay), clearProps: "transform,filter" });
     }
-    function onHero(e) { run(e.detail && e.detail.poster ? 0.1 : 1.4); }
+    // 1.4s after the scene starts, but never past 2.6s after navigation, so a slow scene cannot hold up the headline
+    function at(heroAt, poster) { return poster ? 0.1 : (Math.min(heroAt + 1400, Math.max(2600, performance.now())) - performance.now()) / 1000; }
+    function onHero(e) { run(at((window.WAIO || {}).heroAt || performance.now(), e.detail && e.detail.poster)); }
     var W = window.WAIO || {};
     if (!root.querySelector("[data-bc]")) run(0.15);
-    else if (W.heroAt != null) run(W.heroPoster ? 0.1 : (W.heroAt + 1400 - performance.now()) / 1000);
+    else if (W.heroAt != null) run(at(W.heroAt, W.heroPoster));
     else window.addEventListener("waio:hero", onHero, { once: true });
     cap = setTimeout(function () { run(0); }, Math.max(0, 2600 - performance.now()));
     return { destroy: function () { clearTimeout(cap); window.removeEventListener("waio:hero", onHero); } };
