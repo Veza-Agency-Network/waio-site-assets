@@ -1,0 +1,98 @@
+/* WAIO motion (GSAP). One easing and duration scale for the whole set.
+   Uses the GSAP that Webflow already ships sitewide (3.15.0); loads ScrollTrigger
+   from Webflow's own CDN at the same version when it is missing. */
+var WAIO_MOTION = (function () {
+  var GSAP_BASE = "https://cdn.prod.website-files.com/gsap/3.15.0/";
+  var EASE = "power4.out";            // closest built-in to the board's cubic-bezier(.22,1,.36,1)
+  var DUR = { s: 0.45, m: 0.7, l: 0.9 };
+  var ICON = {
+    pause: "M9.5 15V9M14.5 15V9M22 12C22 17.5228 17.5228 22 12 22C6.4771 22 2 17.5228 2 12C2 6.4771 6.4771 2 12 2C17.5228 2 22 6.4771 22 12Z",
+    play: "M22 12C22 17.5228 17.5228 22 12 22C6.4771 22 2 17.5228 2 12C2 6.4771 6.4771 2 12 2C17.5228 2 22 6.4771 22 12ZM10.7326 15.7076L15.4532 12.6729C15.8016 12.449 15.9758 12.337 16.0359 12.1946C16.0885 12.0702 16.0885 11.9298 16.0359 11.8054C15.9758 11.663 15.8016 11.551 15.4532 11.3271L10.7326 8.2924C10.3311 8.0343 10.1304 7.9052 9.9644 7.9171C9.8197 7.9274 9.6867 8.0001 9.5997 8.1162C9.5 8.2494 9.5 8.4881 9.5 8.9653V15.0347C9.5 15.512 9.5 15.7506 9.5997 15.8838C9.6867 15.9999 9.8197 16.0726 9.9644 16.0829C10.1304 16.0948 10.3311 15.9657 10.7326 15.7076Z"
+  };
+  function reduced() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function ready() {
+    var p = window.gsap ? Promise.resolve() : load(GSAP_BASE + "gsap.min.js");
+    return p.then(function () { return window.ScrollTrigger ? null : load(GSAP_BASE + "ScrollTrigger.min.js"); })
+      .then(function () { window.gsap.registerPlugin(window.ScrollTrigger); return window.gsap; });
+  }
+
+  // Nav: the WAIO sub nav becomes the pill past 140px; the Veza nav hides on the way down
+  // and drops back in on the way up. Never hidden while a megamenu or the drawer is open.
+  function nav(root, gsap) {
+    var html = document.documentElement, site = document.querySelector(".site-nav");
+    function menuOpen() { return !!(site && (site.querySelector('[aria-expanded="true"]') || site.contains(document.activeElement))); }
+    var st = window.ScrollTrigger.create({
+      start: 0, end: "max",
+      onUpdate: function (self) {
+        var y = self.scroll(), pill = y > 140, down = pill && self.direction === 1 && !menuOpen();
+        root.classList.toggle("is-nav-pill", pill);
+        root.classList.toggle("is-nav-down", down);
+        html.classList.toggle("is-waio-nav-hidden", down);
+      }
+    });
+    return { destroy: function () { st.kill(); html.classList.remove("is-waio-nav-hidden"); } };
+  }
+
+  // Scroll reveal: copy and figures ease up once as they enter. Hero copy is excluded
+  // (it is the LCP and must paint at once).
+  var REVEAL = [
+    ".waio_section .waio_eyebrow", ".waio_section .waio_heading-h2", ".waio_section .waio_heading-display",
+    ".waio_section .waio_body", ".waio_section .waio_button", ".waio_proof_card", ".waio_step",
+    ".waio_offers_head .waio_heading-h2", ".waio_cta_head", ".waio_footer_top"
+  ].join(",");
+  function reveal(root, gsap) {
+    if (reduced()) return { destroy: function () {} };
+    var els = [].slice.call(root.querySelectorAll(REVEAL)).filter(function (el) {
+      return !el.closest(".waio_hero, .waio_slide, .waio_offers_stack, .waio_fit_console, .waio_ask_grid, .waio_scene");
+    });
+    els.forEach(function (el) { el.setAttribute("data-waio-reveal", ""); });
+    gsap.set(els, { autoAlpha: 0, y: 16 });
+    var batch = window.ScrollTrigger.batch(els, {
+      start: "top 90%", once: true,
+      onEnter: function (b) { gsap.to(b, { autoAlpha: 1, y: 0, duration: DUR.l, ease: EASE, stagger: 0.08, overwrite: true }); }
+    });
+    // anything already above the fold on load (deep links, refresh mid-page)
+    window.ScrollTrigger.refresh();
+    return { destroy: function () { batch.forEach(function (t) { t.kill(); }); gsap.set(els, { clearProps: "all" }); } };
+  }
+
+  // Logo marquee: one set plus copies (aria-hidden), looped with GSAP at about 34px/s,
+  // paused on hover and focus, with a visible pause/play button (WCAG 2.2.2).
+  function marquee(root, gsap) {
+    var kills = [];
+    root.querySelectorAll(".waio_logos_marquee").forEach(function (x) {
+      if (reduced() || x.querySelector(".waio_logos_track")) return;
+      var t = document.createElement("div"), kids = [].slice.call(x.children); t.className = "waio_logos_track";
+      kids.forEach(function (k) { t.appendChild(k); });
+      x.appendChild(t);
+      var setW = t.scrollWidth; if (!setW) return;
+      var n = 1; while (t.scrollWidth < x.clientWidth + setW && n < 8) { kids.forEach(function (k) { var c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.removeAttribute("role"); c.removeAttribute("aria-label"); t.appendChild(c); }); n++; }
+      t.style.animation = "none";
+      var tw = gsap.to(t, { x: -setW, duration: setW / 34, ease: "none", repeat: -1 });
+      var user = false;
+      x.addEventListener("mouseenter", function () { tw.pause(); });
+      x.addEventListener("mouseleave", function () { if (!user) tw.play(); });
+      var wrap = document.createElement("div"), b = document.createElement("button");
+      wrap.className = "waio_motion-toggle"; b.type = "button"; b.className = "waio_motion-button";
+      function draw(p) { b.setAttribute("aria-label", p ? "Play logos" : "Pause logos"); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + (p ? ICON.play : ICON.pause) + '"/></svg>'; }
+      b.addEventListener("click", function () { user = !user; user ? tw.pause() : tw.play(); draw(user); });
+      draw(false); wrap.appendChild(b); x.after(wrap);
+      kills.push(function () { tw.kill(); wrap.remove(); });
+    });
+    return { destroy: function () { kills.forEach(function (k) { k(); }); } };
+  }
+
+  function init(root) {
+    var ks = [];
+    return ready().then(function (gsap) {
+      ks.push(nav(root, gsap), marquee(root, gsap), reveal(root, gsap));
+      return ks;
+    }).catch(function () {
+      // GSAP unreachable: show everything, keep the page usable.
+      root.querySelectorAll("[data-waio-reveal]").forEach(function (el) { el.style.opacity = 1; });
+      return ks;
+    });
+  }
+  return { init: init, EASE: EASE, DUR: DUR };
+})();

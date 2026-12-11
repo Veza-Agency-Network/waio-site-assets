@@ -1,0 +1,170 @@
+/* ==========================================================================
+   WAIO layers (hand-written). Appended after the ported board CSS.
+   1 Site integration  2 Nav  3 Former inline styles  4 Motion hooks
+   5 Responsive: 1180 / 991 / 767 / 479   6 Reduced motion
+   Tokens are the WAIO variable collection in Webflow (--_waio---*), with the
+   board value as fallback so the Designer canvas and staging always render.
+   ========================================================================== */
+
+/* 1 Site integration ------------------------------------------------------ */
+.waio_main { display: block; background: var(--_waio---color--background, #05050f); }
+.waio_page { overflow: clip; }
+.waio_page .waio_container {
+  max-width: var(--_waio---space--container, 90rem);
+  padding-left: var(--_waio---space--page-margin, 4rem);
+  padding-right: var(--_waio---space--page-margin, 4rem);
+}
+.waio_sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.waio_page :focus-visible { outline: 2px solid var(--_waio---color--cyan-soft, #a5f3fc); outline-offset: 3px; }
+.waio_page button { font: inherit; color: inherit; }
+
+/* 2 Nav: the site's sticky Veza nav stays as built; the WAIO sub nav sticks under it,
+      becomes the centred glass pill on scroll, and the Veza nav hides on the way down. */
+.site-nav { transition: transform 550ms cubic-bezier(.22,1,.36,1); }
+html.is-waio-nav-hidden .site-nav { transform: translateY(-100%); }
+.waio_page .waio_subnav { top: var(--_sizing---size--header-height, 4.5rem); }
+.waio_page.is-nav-pill .waio_subnav { top: calc(var(--_sizing---size--header-height, 4.5rem) + .75rem); }
+.waio_page.is-nav-pill.is-nav-down .waio_subnav { top: .875rem; }
+.waio_subnav_brand { display: flex; align-items: center; flex: none; color: var(--_waio---color--text, #fff); }
+.waio_subnav_logo { display: block; width: auto; height: 1.125rem; }
+.waio_subnav_link { text-decoration: none; white-space: nowrap; }
+
+/* 3 Former inline styles, now classes ------------------------------------- */
+.waio_grid.is-align-end { align-items: end; }
+.waio_col-9-12.is-end { justify-self: end; }
+.waio_heading-h2.is-spaced { margin-top: 1rem; }
+.waio_heading-h2.is-slider-title { margin-top: 1rem; max-width: 30.25rem; }
+.waio_heading-h2.is-fit-title { margin-top: 1rem; max-width: 36.8rem; }
+.waio_body.is-slide { margin-top: 1rem; max-width: 30ch; }
+.waio_text-link.is-slide { margin-top: 1.75rem; }
+.waio_text-link.is-small { font-size: .9375rem; }
+.waio_tile_note { max-width: 22ch; }
+.waio_offers_plane.is-top { top: .625rem; z-index: 3; }
+.waio_offers_plane.is-mid { top: 10.625rem; z-index: 2; }
+.waio_offers_plane.is-base { top: 20.625rem; z-index: 1; }
+.waio_offers_beam { top: 11.875rem; height: 20rem; }
+.waio_offers_item.is-agents { --c: #22d3ee; }
+.waio_offers_item.is-growth { --c: #a78bfa; }
+.waio_offers_item.is-foundations { --c: #4d45ff; }
+.waio_offers_heading { margin: 0; font: inherit; }
+.waio_runs_head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.waio_fit_signal-label { position: absolute; left: 1.5rem; top: 1.125rem; }
+.waio_fit_signal .waio_fit_status { position: absolute; right: 1.5rem; top: 1.125rem; }
+.waio_fit_meter-label { display: block; margin-top: .625rem; }
+.waio_cta_mark { display: block; width: 9.375rem; height: auto; filter: drop-shadow(0 0 18px rgba(143,139,255,.4)); }
+.waio_footer_logo { display: block; width: auto; height: 1.375rem; color: var(--_waio---color--text, #fff); }
+.waio_footer_nav { display: grid; gap: .6875rem; font-size: .9375rem; }
+.waio_footer_nav a { color: inherit; text-decoration: none; }
+.waio_page .waio_footer_nav a { color: rgba(255,255,255,.62); transition: color 300ms ease; }
+.waio_page .waio_footer_nav a:hover { color: #fff; }
+.waio_footer_heading { margin: 0 0 1rem; }
+.waio_ask_input { flex: 1; min-width: 0; }
+
+/* 4 Motion hooks: marquee control (WCAG 2.2.2) and the reveal start state ---- */
+.waio_motion-toggle { display: flex; justify-content: center; margin-top: .25rem; }
+.waio_motion-button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
+  border: 1px solid var(--_waio---color--line-strong, rgba(255,255,255,.16)); background: rgba(255,255,255,.04); color: rgba(255,255,255,.72); cursor: pointer; transition: color 300ms ease, border-color 300ms ease; }
+.waio_motion-button:hover { color: #fff; border-color: rgba(255,255,255,.32); }
+.waio_motion-button svg { width: 1.25rem; height: 1.25rem; }
+html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
+.waio_hero_poster { position: absolute; inset: 0; display: none; align-items: flex-start; justify-content: center; padding-top: 6rem; pointer-events: none; }
+.waio_hero.is-poster .waio_hero_poster { display: flex; }
+.waio_hero.is-poster canvas { display: none; }
+.waio_hero_poster svg { width: min(78%, 62rem); height: auto; opacity: .9; filter: drop-shadow(0 0 30px rgba(124,58,237,.45)); }
+
+/* 5 Responsive ------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }
+}
+
+@media (max-width: 991px) {
+  .waio_page .waio_section { padding-top: var(--_waio---space--section, 4rem); padding-bottom: var(--_waio---space--section, 4rem); }
+  .waio_page .waio_grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+  .waio_page .waio_grid > [class*="waio_col-"] { grid-column: 1 / -1; justify-self: start; }
+  .waio_page .waio_heading-h2 { font-size: var(--_waio---type--h2, 2.25rem); }
+  .waio_page .waio_heading-display { font-size: var(--_waio---type--display, 2.75rem) !important; max-width: none !important; }
+  .waio_page .waio_hero_content h1 { font-size: var(--_waio---type--hero, 3rem); }
+  .waio_page .waio_heading-h2.is-slider-title, .waio_page .waio_heading-h2.is-fit-title { max-width: none; }
+  .waio_page .waio_body { font-size: var(--_waio---type--body, 1rem); }
+
+  /* sub nav */
+  .waio_page .waio_subnav { padding: 0 var(--_waio---space--page-margin, 2.5rem); gap: 1rem; }
+  .waio_page .waio_subnav nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .waio_page .waio_subnav nav::-webkit-scrollbar { display: none; }
+  .waio_page.is-nav-pill .waio_subnav { max-width: calc(100% - 1.5rem); padding: 0 .375rem 0 1rem; }
+
+  /* six disciplines slider: text over the scene */
+  .waio_page .waio_slide { width: calc(100% - 2 * var(--_waio---space--page-margin, 2.5rem)); grid-template-columns: minmax(0, 1fr); }
+  .waio_page .waio_slide_text { padding: 1.75rem; gap: 1.5rem; }
+  .waio_page .waio_slide_title { font-size: var(--_waio---type--h3-large, 2rem); }
+  .waio_page .waio_slider_tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    max-width: calc(100% - 2 * var(--_waio---space--page-margin, 2.5rem)); }
+  .waio_page .waio_slider_tabs::-webkit-scrollbar { display: none; }
+  .waio_page .waio_slider_tab { flex: none; }
+
+  /* proof */
+  .waio_page .waio_proof.is-three { grid-template-columns: minmax(0, 1fr); }
+  .waio_page .waio_proof .waio_proof_card { min-height: 0; }
+  .waio_page .waio_proof .waio_proof_value { white-space: normal; }
+
+  /* how it runs: 2 x 2, descriptions always shown (no hover on touch) */
+  .waio_page .waio_steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 2.5rem; }
+  .waio_page .waio_step .waio_body-small { opacity: 1; transform: none; filter: none; }
+
+  /* fit check: questions, then the readout */
+  .waio_page .waio_fit_console { grid-template-columns: minmax(0, 1fr); }
+  .waio_page [data-fit] .waio_fit_verdict { font-size: var(--_waio---type--h3-large, 2rem); }
+  .waio_page .waio_fit_signal { height: 8.5rem; }
+
+  /* ask */
+  .waio_page .waio_ask_head { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .waio_page .waio_ask_note { white-space: normal; }
+
+  /* closing CTA */
+  .waio_page .waio_cta_head h2 { font-size: var(--_waio---type--cta, 2.75rem); }
+
+  /* footer */
+  .waio_page .waio_footer_top { flex-direction: column; align-items: flex-start; gap: 1.75rem; }
+  .waio_page .waio_footer_tagline { font-size: var(--_waio---type--h3-large, 1.75rem); }
+  .waio_page .waio_footer_cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); row-gap: 2.5rem; }
+  .waio_page .waio_footer_mark { max-width: 100%; }
+}
+
+@media (max-width: 767px) {
+  .waio_page .waio_hero { height: auto; min-height: 46rem; padding-bottom: 3.5rem; }
+  .waio_page .waio_tile { width: 100%; }
+  .waio_page .waio_hero_content { padding-left: var(--_waio---space--page-margin, 1.5rem); padding-right: var(--_waio---space--page-margin, 1.5rem); }
+  .waio_page .waio_logos_marquee .waio_logos_track .waio_logos_item { margin-right: 3.5rem; }
+  .waio_page .waio_slide_text { padding: 1.5rem; }
+  .waio_page .waio_steps::before, .waio_page .waio_steps::after { display: none; }
+  .waio_page .waio_fit_question { padding: 1.25rem 1.25rem; }
+  .waio_page .waio_fit_question:first-child { padding-top: 1.5rem; }
+  .waio_page .waio_fit_output { padding: 1.5rem 1.25rem 1.5rem; }
+  .waio_page .is-presence canvas { min-height: 13rem; }
+  .waio_page .waio_ask_messages { height: 15rem; }
+  .waio_page .waio_ask_form { margin: 0 .5rem .5rem; }
+  .waio_page .waio_ask_try { padding: 0 1rem 1rem; }
+  .waio_page .waio_cta { height: 38rem; }
+  .waio_page .waio_cta_head { padding-left: var(--_waio---space--page-margin, 1.5rem); padding-right: var(--_waio---space--page-margin, 1.5rem); }
+  .waio_page .waio_cta_orb, .waio_page .waio_cta_zone { top: 26rem; }
+  .waio_page .waio_footer_cta { flex-wrap: wrap; gap: 1rem; }
+  .waio_page .waio_footer_cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .waio_page .waio_footer_ai { grid-column: 1 / -1; }
+  .waio_page .waio_footer_base { flex-direction: column; gap: .75rem; margin-top: 0; }
+  .waio_page .waio_footer_links { flex-wrap: wrap; gap: 1rem; }
+}
+
+@media (max-width: 479px) {
+  .waio_page .waio_steps { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+  .waio_page .waio_fit_options { grid-template-columns: minmax(0, 1fr); }
+  .waio_page .waio_fit_option { font-size: .9375rem; min-height: 2.75rem; }
+  .waio_page .waio_ask_question { align-items: flex-start; }
+}
+
+/* 6 Reduced motion: end states, no loops ----------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav { transition: none; }
+  html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
+  .waio_motion-toggle { display: none; }
+}
