@@ -77,6 +77,13 @@ const sliderPatches = [
    'drag = { x: e.clientX, moved: false, id: e.pointerId }; });\n  vp.addEventListener("dragstart", function (e) { e.preventDefault(); });\n  root.addEventListener("scroll", function () { if (root.scrollLeft) root.scrollLeft = 0; });\n  window.addEventListener("pointercancel", onCancel);'],
   ['function onMove(e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { drag.moved = true; vp.classList.add("waio-sc_drag"); }',
    'function onCancel() { if (!drag) return; vp.classList.remove("waio-sc_drag"); var d = drag; go(cur); setTimeout(function () { if (drag === d) drag = null; }, 0); }\n  function onMove(e) { if (!drag) return; if (e.pointerType === "mouse" && e.buttons === 0) { onUp(e); return; } var dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !drag.moved) { drag.moved = true; vp.classList.add("waio-sc_drag"); try { vp.setPointerCapture(drag.id); } catch (err) {} }'],
+  // mobile browsers fire resize when the address bar shows or hides during a scroll: only re-place the track
+  // when the width really changed, and never re-run the cross-fade for it (that was the flicker)
+  ['  function onResize() { go(cur); }',
+   '  var lastW = vp.clientWidth;\n  function onResize() { if (vp.clientWidth === lastW) return; lastW = vp.clientWidth; tr.style.transition = "none"; tr.style.opacity = "1"; tr.style.transform = "translateX(" + off(cur) + "px)"; }'],
+  // keep the active tab in view: when the tab row scrolls (phones), centre the active tab so its neighbours show
+  ['    dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });',
+   '    dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });\n    var tb = dots[cur] && dots[cur].parentNode; if (tb && tb.scrollWidth > tb.clientWidth + 1) { var dl = dots[cur].offsetLeft - (tb.clientWidth - dots[cur].offsetWidth) / 2; tb.scrollTo({ left: Math.max(0, dl), behavior: tr.dataset.ready && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" }); }'],
   ['window.removeEventListener("pointerup", onUp);',
    'window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel);'],
 ];

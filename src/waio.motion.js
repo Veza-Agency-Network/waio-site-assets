@@ -196,6 +196,10 @@ var WAIO_MOTION = (function () {
   function init(root) {
     var ks = [], hero = null;
     current(root);
+    // how it runs: on phones the steps are a swipe row; make it a labelled, keyboard-scrollable region
+    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps").forEach(function (st) {
+      st.setAttribute("role", "region"); st.setAttribute("aria-label", "How it runs, four steps"); st.setAttribute("tabindex", "0");
+    });
     // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of
     // waiting for ScrollTrigger: the headline is the LCP element
     ks.push(liteHero(root));

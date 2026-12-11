@@ -1,4 +1,4 @@
-/*! waio.js v0.2.1 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.2.2 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1012,6 +1012,7 @@ function initSlider(root) {
     cur = Math.max(0, Math.min(n - 1, i));
     sl.forEach(function (s, k) { s.classList.toggle("is-on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); s.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(function (f) { if (k === cur) { if (f.hasAttribute("data-waio-tab")) { f.removeAttribute("tabindex"); f.removeAttribute("data-waio-tab"); } } else if (!f.hasAttribute("data-waio-tab")) { f.setAttribute("data-waio-tab", ""); f.setAttribute("tabindex", "-1"); } }); });
     dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });
+    var tb = dots[cur] && dots[cur].parentNode; if (tb && tb.scrollWidth > tb.clientWidth + 1) { var dl = dots[cur].offsetLeft - (tb.clientWidth - dots[cur].offsetWidth) / 2; tb.scrollTo({ left: Math.max(0, dl), behavior: tr.dataset.ready && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" }); }
     btn[0].disabled = cur === 0; btn[1].disabled = cur === n - 1;
     var tx = "translateX(" + off(cur) + "px)";
     if (!tr.dataset.ready || (drag && drag.moved)) { tr.dataset.ready = "1"; tr.style.transform = tx; return; }
@@ -1031,7 +1032,8 @@ function initSlider(root) {
   function onCancel() { if (!drag) return; vp.classList.remove("waio-sc_drag"); var d = drag; go(cur); setTimeout(function () { if (drag === d) drag = null; }, 0); }
   function onMove(e) { if (!drag) return; if (e.pointerType === "mouse" && e.buttons === 0) { onUp(e); return; } var dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !drag.moved) { drag.moved = true; vp.classList.add("waio-sc_drag"); try { vp.setPointerCapture(drag.id); } catch (err) {} } if (drag.moved) tr.style.transform = "translateX(" + (off(cur) + dx) + "px)"; }
   function onUp(e) { if (!drag) return; var dx = e.clientX - drag.x, d = drag; vp.classList.remove("waio-sc_drag"); go(cur + (dx < -80 ? 1 : dx > 80 ? -1 : 0)); setTimeout(function () { if (drag === d) drag = null; }, 0); }
-  function onResize() { go(cur); }
+  var lastW = vp.clientWidth;
+  function onResize() { if (vp.clientWidth === lastW) return; lastW = vp.clientWidth; tr.style.transition = "none"; tr.style.opacity = "1"; tr.style.transform = "translateX(" + off(cur) + "px)"; }
   window.addEventListener("resize", onResize);
   go(0);
   return { destroy: function () { window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel); window.removeEventListener("resize", onResize); } };
@@ -1569,6 +1571,10 @@ var WAIO_MOTION = (function () {
   function init(root) {
     var ks = [], hero = null;
     current(root);
+    // how it runs: on phones the steps are a swipe row; make it a labelled, keyboard-scrollable region
+    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps").forEach(function (st) {
+      st.setAttribute("role", "region"); st.setAttribute("aria-label", "How it runs, four steps"); st.setAttribute("tabindex", "0");
+    });
     // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of
     // waiting for ScrollTrigger: the headline is the LCP element
     ks.push(liteHero(root));
@@ -1595,6 +1601,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.2.1"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.2.2"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

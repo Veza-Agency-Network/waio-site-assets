@@ -132,6 +132,17 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 .waio_hero.is-lite .waio_hero_poster svg { width: 84%; filter: drop-shadow(0 0 18px rgba(124,58,237,.4)); animation: waio-liteMark 700ms cubic-bezier(.22,1,.36,1) 200ms both; }
 @keyframes waio-liteMark { from { opacity: 0; transform: translateY(8px); } to { opacity: .9; transform: none; } }
 
+/* 4g Mobile refinements (v0.2.2) */
+@container (max-width: 620px) {
+  /* three stages: a compact stack so the planes and the cards share one screen */
+  .waio_page .waio_offers { padding-top: 30rem; }
+  .waio_page .waio_offers .waio_offers_plane { scale: .55; translate: 0 1.25rem; }
+  .waio_page .waio_offers_plane.is-top { top: .625rem; }
+  .waio_page .waio_offers_plane.is-mid { top: 6.125rem; }
+  .waio_page .waio_offers_plane.is-base { top: 11.625rem; }
+  .waio_page .waio_offers_beam { top: 11.875rem; height: 11rem; translate: 0 1.25rem; }
+}
+
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }
@@ -191,8 +202,22 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 }
 
 @media (max-width: 767px) {
+  /* six disciplines tabs: a full-width row of readable chips; waio.js keeps the active one centred (v0.2.2) */
+  .waio_page .waio_slider_tabs { width: auto; max-width: none; margin: 1.75rem calc(-1 * var(--_waio---space--page-margin, 1.25rem)) 0; padding: .25rem var(--_waio---space--page-margin, 1.25rem);
+    gap: .5rem; border-radius: 0; background: none; box-shadow: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--_waio---space--page-margin, 1.25rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent); }
+  .waio_page .waio_slider_tab { min-height: 2.75rem; padding: 0 1.125rem; font-size: .9375rem; scroll-snap-align: center; color: rgba(255,255,255,.72); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  /* tighter space around the logo strip (v0.2.2) */
+  .waio_page .waio_section.is-plain.is-tight-top { padding-top: .5rem; padding-bottom: .5rem; }
+  .waio_page .waio_section.is-shift { padding-top: 3.5rem; }
+  /* how it runs: the four steps become a swipe row with the next one peeking in (v0.2.2) */
+  .waio_page .waio_steps { display: flex; grid-template-columns: none; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-right: calc(-1 * var(--_waio---space--page-margin, 1.25rem)); padding-right: var(--_waio---space--page-margin, 1.25rem); padding-bottom: .25rem; overscroll-behavior-x: contain; }
+  .waio_page .waio_steps::-webkit-scrollbar { display: none; }
+  .waio_page .waio_steps .waio_step { flex: 0 0 78%; scroll-snap-align: start; padding: 3rem 1.25rem 1.25rem; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; background: rgba(255,255,255,.03); }
+  .waio_page .waio_steps .waio_step::before { left: 1.25rem; top: 1.25rem; }
   .waio_page .waio_subnav nav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .waio_page .waio_hero { height: auto; min-height: 46rem; padding-bottom: 3.5rem; }
+  .waio_page .waio_hero { height: auto; min-height: 0; padding-bottom: 2.5rem; }
   .waio_page .waio_tile { width: 100%; }
   .waio_page .waio_hero_content { padding-left: var(--_waio---space--page-margin, 1.5rem); padding-right: var(--_waio---space--page-margin, 1.5rem); }
   .waio_page .waio_logos_marquee .waio_logos_track .waio_logos_item { margin-right: 3.5rem; }
@@ -216,7 +241,6 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 }
 
 @media (max-width: 479px) {
-  .waio_page .waio_steps { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
   .waio_page .waio_fit_options { grid-template-columns: minmax(0, 1fr); }
   .waio_page .waio_fit_option { font-size: .9375rem; min-height: 2.75rem; }
   .waio_page .waio_ask_question { align-items: flex-start; }
