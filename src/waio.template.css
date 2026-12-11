@@ -173,12 +173,9 @@
 .waio_page[data-waio="book"] .waio-bk_advisor { display: flex; align-items: center; gap: 20px; margin-top: 40px }
 .waio_page[data-waio="book"] .waio-bk_avatars { display: flex; flex: none }
 .waio_page[data-waio="book"] .waio-bk_avatar { position: relative; width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; background-color: #0b0b21; border: 2px solid #07071a; display: block }
-/* Avatars open spaced apart, then slowly draw together into an overlapping row */
-.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px; animation: waio-bk-gather 2.2s cubic-bezier(0.45, 0, 0.2, 1) 1.1s both }
-@keyframes waio-bk-gather { from { margin-left: 0 } to { margin-left: -12px } }
+.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -3px }
 /* The middle photo is framed wider than the others: zoom it 14% inside the same circle */
 .waio_page[data-waio="book"] .waio-bk_avatars > .waio-bk_avatar:nth-child(3) { transform: scale(1.14); clip-path: circle(40.5% at 50% 50%) }
-@media (prefers-reduced-motion: reduce) { .waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { animation: none } }
 .waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
 .waio_page[data-waio="book"] .waio-bk_advisor-body { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut) }
 .waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 112px }

@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.12: Book a Call avatars: no animation; fixed 3px overlap.
 - v0.3.11: Book a Call avatars: circle fill closer to the page background, shorter draw-in (each moves 12px), middle photo zoomed 14% inside its circle to match the others.
 - v0.3.10: Book a Call avatars draw together more slowly (2.6s, gentle ease in and out, after 1.1s).
 - v0.3.9: Book a Call avatars: solid dark blue circles, open spaced apart on load and slowly draw together into an overlapping row (none with reduced motion).
