@@ -154,7 +154,7 @@
 /* T10 (v0.3.5) Book a Call (/waio/book-a-call-new, data-waio="book"). WAIO hero with the HubSpot form in a glass panel,
    results as proof cards, client stories (Testimonial Grid component, CMS) and the FAQ restyled in WAIO type.
    The HubSpot form (Book a Call Form component) keeps its own CSS; only its colour tokens are set for the dark panel. */
-.waio_page[data-waio="book"] .waio-bk_hero { padding: 152px 0 96px; overflow: hidden }
+.waio_page[data-waio="book"] .waio-bk_hero { padding: 40px 0 96px; overflow: hidden }
 .waio_page[data-waio="book"] .waio-bk_glow { top: -120px; bottom: auto; left: 50%; width: 1500px; height: 1000px; background: radial-gradient(30% 36% at 74% 34%, rgba(124,58,237,0.2), rgba(124,58,237,0) 70%), radial-gradient(36% 42% at 62% 52%, rgba(40,32,255,0.22), rgba(40,32,255,0) 70%) }
 .waio_page[data-waio="book"] .waio-bk_grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: start; position: relative }
 .waio_page[data-waio="book"] .waio-bk_proof { display: inline-flex; align-items: center; gap: 16px; padding: 10px 16px 10px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: rgba(255,255,255,0.03) }
@@ -178,9 +178,9 @@
 .waio_page[data-waio="book"] .waio-bk_avatars > .waio-bk_avatar:nth-child(3) { transform: scale(1.14); clip-path: circle(40.5% at 50% 50%) }
 .waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
 .waio_page[data-waio="book"] .waio-bk_advisor-body { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut) }
-.waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 112px }
+.waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 96px }
 .waio_page[data-waio="book"] .waio-bk_panel { position: relative; overflow: hidden; padding: 36px; border-radius: 16px; border: 1px solid transparent; background: radial-gradient(70% 60% at 90% 0%, rgba(124,58,237,0.1), rgba(124,58,237,0) 70%), linear-gradient(180deg, #100d2e, #0a0a1e) padding-box, linear-gradient(160deg, rgba(192,132,252,0.7), rgba(34,211,238,0.25) 40%, rgba(255,255,255,0.08)) border-box; box-shadow: 0 40px 120px -40px rgba(40,32,255,0.9) }
-.waio_page[data-waio="book"] .waio-bk_panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .waio-bk_panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08) }
 .waio_page[data-waio="book"] .waio-bk_step { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55) }
 .waio_page[data-waio="book"] .waio-bk_step-dot { width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.16) }
 .waio_page[data-waio="book"] .waio-bk_step-dot.is-on { background: linear-gradient(90deg, #2820ff, #a5f3fc) }
@@ -210,6 +210,32 @@
 /* v0.3.7 reCAPTCHA keeps running; its badge is hidden and the page shows "This site is protected by reCAPTCHA." (Google FAQ, rules from April 2026) */
 .waio_page[data-waio="book"] .vd-hs-form .hs_recaptcha { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); visibility: hidden }
 .waio_page[data-waio="book"] .vd-hs-form form { position: relative }
+/* v0.3.13 panel glow: the hub fit console border, spinning while the form is in use */
+.waio_page[data-waio="book"] .waio-bk_panel { padding: 28px 28px 26px }
+.waio_page[data-waio="book"] .waio-bk_panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--fa), rgba(143,139,255,0) 0deg, rgba(143,139,255,0) 190deg, rgba(124,58,237,0.9) 250deg, #8f8bff 290deg, #22d3ee 325deg, rgba(255,255,255,0.95) 345deg, rgba(143,139,255,0) 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 800ms ease; animation: waio-fitSpin 7s linear infinite; animation-play-state: paused; pointer-events: none; z-index: 3 }
+.waio_page[data-waio="book"] .waio-bk_panel:hover::after, .waio_page[data-waio="book"] .waio-bk_panel:focus-within::after { opacity: 1; animation-play-state: running }
+@media (prefers-reduced-motion: reduce) { .waio_page[data-waio="book"] .waio-bk_panel::after { animation: none } }
+/* v0.3.13 condensed form: email and website share a row, smaller fields, chips and message box */
+.waio_page[data-waio="book"] .vd-hs-form form { grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 14px }
+.waio_page[data-waio="book"] .vd-hs-form form > * { grid-column: 1 / -1; max-width: none }
+.waio_page[data-waio="book"] .vd-hs-form form > fieldset:has(.hs_email), .waio_page[data-waio="book"] .vd-hs-form form > fieldset:has([class*="website"]) { grid-column: auto }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-field { gap: 6px }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-field > label { font-size: 13px; line-height: 1.4 }
+.waio_page[data-waio="book"] .vd-hs-form .hs-input:not([type=radio]):not([type=checkbox]):not(textarea) { height: 42px; min-height: 0 }
+.waio_page[data-waio="book"] .vd-hs-form textarea.hs-input { height: 56px; min-height: 56px; padding-top: 9px; padding-bottom: 9px; font-size: 14px; line-height: 1.4 }
+.waio_page[data-waio="book"] .vd-hs-form .hs-input:not([type=radio]):not([type=checkbox]) { font-size: 14px }
+.waio_page[data-waio="book"] .vd-hs-form .hs-input::placeholder { font-size: 14px }
+.waio_page[data-waio="book"] .vd-hs-form .inputs-list:has(.hs-form-radio) { gap: 6px }
+.waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display { height: 34px; min-height: 0; padding: 0 12px; font-size: 13px }
+.waio_page[data-waio="book"] .vd-hs-form .hs_submit .hs-button, .waio_page[data-waio="book"] .vd-hs-form input[type=submit] { height: 46px }
+/* v0.3.13 text: nothing under the button; one privacy line; consent small and grouped */
+.waio_page[data-waio="book"] .vd-hs-form .vd-hs-form_note, .waio_page[data-waio="book"] .waio-bk_note { display: none }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container { margin: 0; font-size: 12px; color: rgba(255,255,255,0.5) }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-richtext { font-size: 12px; margin: 0 0 6px }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-field { margin: 0 0 8px }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container > .hs-richtext:nth-last-child(-n+2) { display: inline; margin: 0 }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container > .hs-richtext:last-child::before { content: " " }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container::after { content: "This site is protected by reCAPTCHA."; display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.4) }
 .waio_page[data-waio="book"] .waio-bk_note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.45) }
 /* Results */
 .waio_page[data-waio="book"] .waio-bk_head { max-width: 46rem }
@@ -235,7 +261,7 @@
 /* FAQ: Score FAQ design, sits on the page background */
 .waio_page[data-waio="book"] .waio-sc_fq { padding: 120px 0 160px }
 @media (max-width: 991px) {
-  .waio_page[data-waio="book"] .waio-bk_hero { padding: 128px 0 72px }
+  .waio_page[data-waio="book"] .waio-bk_hero { padding: 48px 0 72px }
   .waio_page[data-waio="book"] .waio-bk_grid { grid-template-columns: 1fr; gap: 48px }
   .waio_page[data-waio="book"] .waio-bk_side { position: static }
   .waio_page[data-waio="book"] .waio-bk_title { font-size: 56px }
@@ -244,12 +270,13 @@
   .waio_page[data-waio="book"] .waio_proof.is-three { grid-template-columns: 1fr }
 }
 @media (max-width: 767px) {
-  .waio_page[data-waio="book"] .waio-bk_hero { padding: 112px 0 56px }
+  .waio_page[data-waio="book"] .waio-bk_hero { padding: 40px 0 56px }
   .waio_page[data-waio="book"] .waio-bk_title { font-size: 42px }
   .waio_page[data-waio="book"] .waio-bk_lead { font-size: 18px }
   .waio_page[data-waio="book"] .waio-bk_proof { flex-wrap: wrap; border-radius: 16px }
   .waio_page[data-waio="book"] .waio-bk_rule { display: none }
-  .waio_page[data-waio="book"] .waio-bk_panel { padding: 24px }
+  .waio_page[data-waio="book"] .waio-bk_panel { padding: 22px 20px }
+  .waio_page[data-waio="book"] .vd-hs-form form > fieldset:has(.hs_email), .waio_page[data-waio="book"] .vd-hs-form form > fieldset:has([class*="website"]) { grid-column: 1 / -1 }
   .waio_page[data-waio="book"] .waio-bk_text { font-size: 16px }
   .waio_page[data-waio="book"] .testimonial-grid { padding: 80px 0 }
   .waio_page[data-waio="book"] .testimonial-grid_inner { padding: 0 20px }

@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.13: Book a Call: form panel starts higher (hero top padding 40px), hub fit-console border glow spins on the panel while the form is hovered or in use, condensed form (email and website share a row, 42px fields, 34px chips, 56px message box, tighter gaps), nothing under the button (the form component notes are hidden on this page), consent text 12px with the privacy and processing lines grouped, reCAPTCHA notice moved into the consent group.
 - v0.3.12: Book a Call avatars: no animation; fixed 3px overlap.
 - v0.3.11: Book a Call avatars: circle fill closer to the page background, shorter draw-in (each moves 12px), middle photo zoomed 14% inside its circle to match the others.
 - v0.3.10: Book a Call avatars draw together more slowly (2.6s, gentle ease in and out, after 1.1s).
