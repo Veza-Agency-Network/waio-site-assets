@@ -5,7 +5,7 @@ Served from tagged releases through jsDelivr, with SRI hashes, and loaded on WAI
 
 | File | Loaded on | What it is |
 |---|---|---|
-| `dist/waio.min.css` | all WAIO pages (WAIO Assets component) | Ported board CSS (tokenised to the WAIO variable collection) + `src/waio.layers.css` |
+| `dist/waio.min.css` | all WAIO pages (WAIO Assets component) | Ported board CSS (tokenised to the WAIO variable collection) + template layer + `src/waio.layers.css` + `src/waio.template.css` |
 | `dist/waio.min.js` | all WAIO pages (page footer code) | Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark) + GSAP motion layer |
 | `dist/waio-hub.min.js` | hub only | three.js broadcast hero (three tree-shaken and bundled), lite mode and poster fallback |
 
@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.0: Template pages (Foundations, Growth, Agents). Template CSS layer generated from the boards and scoped to `[data-waio=foundations|growth|agents]` (hub unchanged), `src/waio.template.css` (former inline styles, service links renamed from the board's `.sl` so they no longer clash with the hub slide, tablet and phone layouts for covers, steps, proof and the paths stack). Growth globe layout options. Sub nav marks the right tab on `-new` pages. Steps region labelled on phones for the template pages too.
 - v0.2.3: Six disciplines slider on Swiper 14.5 (loaded near the slider, pinned with SRI); tabs and arrows keep the cross-fade. Pin to the second v0.2.3 commit (the first was minified by jsDelivr).
 - v0.2.2: Mobile refinements: tighter logo strip, compact three stages, how-it-runs swipe row, six disciplines no longer flickers on scroll, tab row as full-width chips that keep the active tab centred.
 - v0.2.1: Mobile wave drawn once and moved by CSS (no per-frame JavaScript).

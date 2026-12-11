@@ -12,7 +12,8 @@ let css = fs.readFileSync(`${B}/${name}.clean.css`, 'utf8');
 let markup = fs.readFileSync(`${B}/${name}.markup.html`, 'utf8');
 let js = fs.readFileSync(`${B}/${name}.js`, 'utf8');
 
-const manual = JSON.parse(fs.readFileSync(path.join(__dirname, 'classmap.json'), 'utf8'));
+const manual = JSON.parse(fs.readFileSync(process.env.MAP || path.join(__dirname, 'classmap.json'), 'utf8'));
+if (process.env.MAP && name !== 'hub' && name !== 'score') manual.sl = 'waio_service-link'; // template .sl is a link chip, not the hub slide
 const SITE_RESERVED = new Set(['is-fallback', 'is-inset', 'is-looping', 'is-paused']);
 const seen = new Set(), modPos = new Map(); // name -> {first:n, later:n}
 const note = (c, first) => { seen.add(c); const m = modPos.get(c) || { first: 0, later: 0 }; first ? m.first++ : m.later++; modPos.set(c, m); };

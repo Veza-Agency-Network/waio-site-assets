@@ -19,6 +19,8 @@ const TOK = {
 };
 const tokRe = new RegExp('(' + Object.keys(TOK).map(k => k.replace(/[().]/g, '\\$&')).join('|') + ')(?![0-9a-fA-F])', 'gi');
 let css = fs.readFileSync(PORT + '/hub.css', 'utf8');
+// template pages (Foundations, Growth, Agents): rules their boards add or change, scoped to those pages (build/tpl_layer.js)
+if (fs.existsSync(PORT + '/template.css')) css += '\n' + fs.readFileSync(PORT + '/template.css', 'utf8');
 const root = postcss.parse(css);
 let tokenised = 0;
 root.walkRules(r => {
@@ -39,7 +41,7 @@ root.walkAtRules('media', a => { if (!a.nodes || !a.nodes.length) a.remove(); })
 const header = `/*! waio.css v${VERSION} · WAIO pages on vezadigital.com · Veza Digital · built ${new Date().toISOString().slice(0, 10)}
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */\n`;
-const outCss = header + root.toString() + '\n' + fs.readFileSync(SRC + '/waio.layers.css', 'utf8');
+const outCss = header + root.toString() + '\n' + fs.readFileSync(SRC + '/waio.layers.css', 'utf8') + '\n' + fs.readFileSync(SRC + '/waio.template.css', 'utf8');
 fs.writeFileSync(DIST + '/waio.css', outCss);
 
 // ---------------- JS ----------------
@@ -65,6 +67,14 @@ const askPatches = [
   ['a.href = "#"; a.innerHTML = cta', 'a.href = href; a.innerHTML = cta'],
 ];
 for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask patch missing: ' + a); js = js.split(a).join(b); }
+// Template pages (v0.3.0): the Growth board's globe takes layout options (gx, gy, r, cs, cl, label, soft) so it can sit
+// under the Growth statement. Defaults match the hub board, so scenes without options are unchanged.
+{
+  const gsrc = fs.readFileSync(PORT + '/growth.js', 'utf8');
+  const a = gsrc.indexOf('// Globe.'), b = gsrc.indexOf('// Pipeline.', a);
+  if (a < 0 || b < 0) throw new Error('growth globe markers not found');
+  js = cut(js, '// Globe.', '// Pipeline.', gsrc.slice(a, b));
+}
 // Six disciplines slider (v0.2.3): the board's slider is replaced by src/waio.slider.js (Swiper for drag and
 // swipe, board cross-fade for tabs and arrows). Replaces the v0.1.2/v0.2.2 patches to the old slider.
 js = cut(js, 'function initSlider(root) {', 'function initFit2(root) {', fs.readFileSync(SRC + '/waio.slider.js', 'utf8'));

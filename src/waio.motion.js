@@ -185,9 +185,12 @@ var WAIO_MOTION = (function () {
 
   // Sub nav is one shared component: mark the current page from the URL, not in the markup.
   function current(root) {
-    var here = location.pathname.replace(/\/$/, "") || "/";
-    root.querySelectorAll(".waio_subnav_link").forEach(function (a) {
-      var on = (a.pathname.replace(/\/$/, "") || "/") === here;
+    var here = location.pathname.replace(/\/$/, "") || "/", links = root.querySelectorAll(".waio_subnav_link");
+    function path(a) { return a.pathname.replace(/\/$/, "") || "/"; }
+    // pages built beside the live one (/waio/foundations-new) mark the tab of the page they will replace
+    if (![].some.call(links, function (a) { return path(a) === here; })) here = here.replace(/-new$/, "");
+    links.forEach(function (a) {
+      var on = path(a) === here;
       a.classList.toggle("is-current", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -197,7 +200,7 @@ var WAIO_MOTION = (function () {
     var ks = [], hero = null;
     current(root);
     // how it runs: on phones the steps are a swipe row; make it a labelled, keyboard-scrollable region
-    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps").forEach(function (st) {
+    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps, .waio-sc_stp[data-stp]").forEach(function (st) {
       st.setAttribute("role", "region"); st.setAttribute("aria-label", "How it runs, four steps"); st.setAttribute("tabindex", "0");
     });
     // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of

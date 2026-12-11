@@ -1,0 +1,68 @@
+/* ==========================================================================
+   WAIO template pages (Foundations, Growth, Agents): hand-written layer.
+   The generated template layer (rules the template boards add or change against the hub board)
+   comes before this file in waio.css and is scoped to [data-waio=foundations|growth|agents].
+   ========================================================================== */
+
+/* T1 Former inline styles, now classes ------------------------------------ */
+.waio_page .is-gap-l { margin-top: 1.5rem; }
+.waio_page .waio_grid.is-covers { margin-top: 3rem; align-items: center; }
+.waio_page .waio_runs_scene { margin-top: 3.5rem; }
+.waio_page .waio_heading-h2.is-paths-title { width: 25.625rem; max-width: 100%; }
+.waio_page .waio_body.is-paths-text { margin-top: 1rem; }
+.waio_page .waio-sc_pl.is-layer-1 { top: 78%; }
+.waio_page .waio-sc_pl.is-layer-2 { top: 50%; }
+.waio_page .waio-sc_pl.is-layer-3 { top: 22%; }
+
+/* T2 Service links in "What it covers" (the board's .sl chip; renamed so it no longer clashes with the hub slide) */
+.waio_page .waio-sc_sls .waio_service-link { display: inline-block; font-size: .9375rem; line-height: 1.3; white-space: nowrap; color: #c9c4ff; text-decoration: none; transition: color 400ms ease; }
+.waio_page .waio-sc_sls .waio_service-link::first-letter { text-transform: uppercase; }
+.waio_page .waio-sc_sls .waio_service-link::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translateY(-1px) rotate(45deg); opacity: .55; transition: transform 500ms cubic-bezier(.22,1,.36,1), opacity 400ms ease; }
+.waio_page .waio-sc_sls .waio_service-link:hover { color: #fff; }
+.waio_page .waio-sc_sls .waio_service-link:hover::after { transform: translate(3px, -1px) rotate(45deg); opacity: 1; }
+
+/* T3 Responsive (the template boards are drawn at 1440 only) -------------- */
+@media (max-width: 1180px) {
+  /* three offers, one path: a taller stage so the open layer card never covers the one above it */
+  .waio_page .waio-sc_p9s .waio_scene.is-embed { aspect-ratio: 16 / 10.5; }
+}
+@media (max-width: 991px) {
+  /* what it covers: list, then the scene full width */
+  .waio_page .waio_grid.is-covers > [class*="waio_col-"] { justify-self: stretch; }
+  .waio_page .waio_grid.is-covers { row-gap: 2.5rem; }
+
+  /* proof: 2 x 2 */
+  .waio_page .waio_proof.is-n4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .waio_page .waio_proof.is-n4 .waio_proof_card { min-height: 0; padding: 1.5rem; row-gap: .75rem; }
+
+  /* three offers, one path: heading, stack scene, then the three layers as a list (top layer first) */
+  .waio_page .waio-sc_p9s { display: flex; flex-direction: column; }
+  .waio_page .waio-sc_p9s .waio_paths-stack_head { position: static; width: auto; order: 0; }
+  .waio_page .waio-sc_p9s .waio_scene.is-embed { order: 1; width: 100%; max-width: 36rem; margin: 1.5rem auto .5rem; aspect-ratio: 16 / 9; }
+  .waio_page .waio-sc_p9s .waio-sc_pl { position: static; width: auto; left: auto; top: auto; transform: none; margin-top: .75rem; }
+  .waio_page .waio-sc_p9s .waio-sc_pl.is-layer-3 { order: 2; }
+  .waio_page .waio-sc_p9s .waio-sc_pl.is-layer-2 { order: 3; }
+  .waio_page .waio-sc_p9s .waio-sc_pl.is-layer-1 { order: 4; }
+  .waio_page .waio-sc_p9s .waio_paths-stack_hint { display: none; }
+}
+
+@media (max-width: 767px) {
+  /* how it runs: the four steps become a swipe row with the next one peeking in, every description shown
+     (same pattern as the hub's steps, v0.2.2); the active step keeps its gradient border */
+  .waio_page .waio-sc_stp[data-stp] { height: auto; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-right: calc(-1 * var(--_waio---space--page-margin, 1.25rem)); padding-right: var(--_waio---space--page-margin, 1.25rem); padding-bottom: .25rem; }
+  .waio_page .waio-sc_stp[data-stp]::-webkit-scrollbar { display: none; }
+  .waio_page .waio-sc_stp[data-stp] .waio-sc_st4, .waio_page .waio-sc_stp[data-stp] .waio-sc_st4.is-on { flex: 0 0 78%; min-height: 15rem; scroll-snap-align: start; padding: 1.25rem; justify-content: flex-start; gap: 1rem; }
+  .waio_page .waio-sc_stp[data-stp] .waio_run-step_title, .waio_page .waio-sc_stp[data-stp] .waio-sc_st4.is-on .waio_run-step_title { font-size: 1.625rem; white-space: normal; }
+  .waio_page .waio-sc_stp[data-stp] .waio_run-step_detail { opacity: 1; transform: none; pointer-events: auto; }
+  .waio_page .waio-sc_stp[data-stp] .waio_run-step_detail .waio_body { font-size: 1rem; }
+  .waio_page .waio_runs_scene { margin-top: 2rem; }
+
+  /* statement */
+  .waio_page .waio_statement { font-size: 1.375rem; }
+}
+
+@media (max-width: 479px) {
+  .waio_page .waio_proof.is-n4 { grid-template-columns: minmax(0, 1fr); }
+  .waio_page .waio-sc_p9s .waio_scene.is-embed { aspect-ratio: 4 / 3; }
+}

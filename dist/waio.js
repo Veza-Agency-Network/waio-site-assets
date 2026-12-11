@@ -1,4 +1,4 @@
-/*! waio.js v0.2.3 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.0 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -425,7 +425,7 @@ SCENES.answer = function (k, o) {
 // Globe. Each locale page is routed to its market; the globe turns to meet it. Drag to spin.
 SCENES.globe = function (k, o) {
   k.base = [0.64, 0.5];
-  var GX = 960, GY = 405, R = 300, TILT = 0.38;
+  var GX = o.gx || 960, GY = o.gy || 405, R = o.r || 300, TILT = 0.38, CS = o.cs || 1, CL = o.cl || 150, AX = o.cs ? CL + 150 * CS + 8 : 300;
   var M = o.markets || [
     { code: "EN-US", path: "/en-us/", lat: 40.7, lon: -74, city: "New York" },
     { code: "DE-DE", path: "/de-de/", lat: 52.5, lon: 13.4, city: "Berlin" },
@@ -452,11 +452,11 @@ SCENES.globe = function (k, o) {
 
   var chip = k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, icon("globe", 16) + '<span>Hreflang</span><b>' + (M.length + EXTRA.length) + ' markets · 0 conflicts</b>', { left: 40, top: 36 });
   if (o.hint !== false) k.el("div", "waio-sc_hint waio-sc_mono", k.stage, "Hover a locale · drag the globe");
-  k.el("div", "waio-sc_lbl waio-sc_mono", k.stage, "<b>WAIO</b> · International SEO", { left: GX - 160, top: GY + R + 34, width: 320 });
+  if (o.label !== false) k.el("div", "waio-sc_lbl waio-sc_mono", k.stage, "<b>WAIO</b> · International SEO", { left: GX - 160, top: GY + R + 34, width: 320 });
 
   var CT = [110, 334, 558];
   M.forEach(function (m, i) {
-    m.el = k.el("div", "waio-sc_g waio-sc_lcard", k.stage, '<div class="waio-sc_pv"></div><div class="waio-sc_mono waio-sc_code">' + m.code + '</div><div class="waio-sc_bar" style="top:118px;width:96px"></div><div class="waio-sc_bar" style="top:134px;width:72px"></div><div class="waio-sc_mono waio-sc_pth">' + m.path + '</div>', { left: 150, top: CT[i], width: 150, height: 176 });
+    m.el = k.el("div", "waio-sc_g waio-sc_lcard", k.stage, '<div class="waio-sc_pv"></div><div class="waio-sc_mono waio-sc_code">' + m.code + '</div><div class="waio-sc_bar" style="top:118px;width:96px"></div><div class="waio-sc_bar" style="top:134px;width:72px"></div><div class="waio-sc_mono waio-sc_pth">' + m.path + '</div>', { left: CL, top: CT[i], width: 150, height: 176 });
     m.lab = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_glab", k.stage, m.code + " · Indexed");
     m.y = CT[i] + 88;
     m.el.addEventListener("mouseenter", function () { activate(i, true); });
@@ -468,7 +468,7 @@ SCENES.globe = function (k, o) {
     var y2 = y * Math.cos(TILT) - z * Math.sin(TILT), z2 = y * Math.sin(TILT) + z * Math.cos(TILT);
     return [GX + x * R, GY - y2 * R, z2];
   }
-  function link(m) { var p = proj(m.lat * Math.PI / 180, m.lon * Math.PI / 180); return { a: [300, m.y], c1: [470, m.y], c2: [p[0] - 150, p[1]], b: [p[0], p[1]], z: p[2] }; }
+  function link(m) { var p = proj(m.lat * Math.PI / 180, m.lon * Math.PI / 180); return { a: [AX, m.y], c1: [AX + 170, m.y], c2: [p[0] - 150, p[1]], b: [p[0], p[1]], z: p[2] }; }
   function bez(L, u) { var v = 1 - u; return [v * v * v * L.a[0] + 3 * v * v * u * L.c1[0] + 3 * v * u * u * L.c2[0] + u * u * u * L.b[0], v * v * v * L.a[1] + 3 * v * v * u * L.c1[1] + 3 * v * u * u * L.c2[1] + u * u * u * L.b[1]]; }
 
   function activate(i, user) {
@@ -493,12 +493,12 @@ SCENES.globe = function (k, o) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, 1440, 810);
     // sphere
     var g = ctx.createRadialGradient(GX - 90, GY - 110, 20, GX, GY, R);
-    g.addColorStop(0, "rgba(77,69,255,0.95)"); g.addColorStop(0.55, "rgba(40,32,255,0.82)"); g.addColorStop(1, "rgba(124,58,237,0.8)");
-    var halo = ctx.createRadialGradient(GX, GY, R * 0.8, GX, GY, R * 1.5);
-    halo.addColorStop(0, "rgba(40,32,255,0.45)"); halo.addColorStop(1, "rgba(40,32,255,0)");
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(GX, GY, R * 1.5, 0, 6.283); ctx.fill();
+    if (o.soft) { g.addColorStop(0, "rgba(77,69,255,0.78)"); g.addColorStop(0.5, "rgba(40,32,255,0.5)"); g.addColorStop(1, "rgba(124,58,237,0.16)"); } else { g.addColorStop(0, "rgba(77,69,255,0.95)"); g.addColorStop(0.55, "rgba(40,32,255,0.82)"); g.addColorStop(1, "rgba(124,58,237,0.8)"); }
+    var HR = o.soft ? 1.3 : 1.5, halo = ctx.createRadialGradient(GX, GY, R * 0.8, GX, GY, R * HR);
+    halo.addColorStop(0, o.soft ? "rgba(40,32,255,0.3)" : "rgba(40,32,255,0.45)"); halo.addColorStop(1, "rgba(40,32,255,0)");
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(GX, GY, R * HR, 0, 6.283); ctx.fill();
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(GX, GY, R, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(201,199,255,0.45)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = o.soft ? "rgba(201,199,255,0.2)" : "rgba(201,199,255,0.45)"; ctx.lineWidth = 1; ctx.stroke();
     // equator ring, back half then front half
     for (var half = 0; half < 2; half++) {
       ctx.beginPath(); var started = false;
@@ -1611,9 +1611,12 @@ var WAIO_MOTION = (function () {
 
   // Sub nav is one shared component: mark the current page from the URL, not in the markup.
   function current(root) {
-    var here = location.pathname.replace(/\/$/, "") || "/";
-    root.querySelectorAll(".waio_subnav_link").forEach(function (a) {
-      var on = (a.pathname.replace(/\/$/, "") || "/") === here;
+    var here = location.pathname.replace(/\/$/, "") || "/", links = root.querySelectorAll(".waio_subnav_link");
+    function path(a) { return a.pathname.replace(/\/$/, "") || "/"; }
+    // pages built beside the live one (/waio/foundations-new) mark the tab of the page they will replace
+    if (![].some.call(links, function (a) { return path(a) === here; })) here = here.replace(/-new$/, "");
+    links.forEach(function (a) {
+      var on = path(a) === here;
       a.classList.toggle("is-current", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -1623,7 +1626,7 @@ var WAIO_MOTION = (function () {
     var ks = [], hero = null;
     current(root);
     // how it runs: on phones the steps are a swipe row; make it a labelled, keyboard-scrollable region
-    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps").forEach(function (st) {
+    if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps, .waio-sc_stp[data-stp]").forEach(function (st) {
       st.setAttribute("role", "region"); st.setAttribute("aria-label", "How it runs, four steps"); st.setAttribute("tabindex", "0");
     });
     // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of
@@ -1652,6 +1655,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.2.3"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.0"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
