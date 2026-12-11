@@ -1414,8 +1414,19 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { kills.forEach(function (k) { k(); }); } };
   }
 
+  // Sub nav is one shared component: mark the current page from the URL, not in the markup.
+  function current(root) {
+    var here = location.pathname.replace(/\/$/, "") || "/";
+    root.querySelectorAll(".waio_subnav_link").forEach(function (a) {
+      var on = (a.pathname.replace(/\/$/, "") || "/") === here;
+      a.classList.toggle("is-current", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+
   function init(root) {
     var ks = [];
+    current(root);
     return ready().then(function (gsap) {
       ks.push(nav(root, gsap), marquee(root, gsap), reveal(root, gsap));
       return ks;
