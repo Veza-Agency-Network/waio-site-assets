@@ -1,4 +1,4 @@
-/*! waio.js v0.1.8 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.1.9 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1454,7 +1454,7 @@ var WAIO_MOTION = (function () {
   }
 
   // Hero intro: the copy (eyebrow, headline, text, tiles) and the logo strip blur-fade up after the wave
-  // and the mark: 1.4s after the 3D scene starts, at once on the poster, and never later than 2.6s
+  // and the mark: 0.5s after the 3D scene starts, at once on the poster, and never later than 1.2s
   // after navigation. html.waio-intro (set in the page head) keeps them hidden until this takes over.
   function heroIntro(root, gsap) {
     var html = document.documentElement, hero = root.querySelector(".waio_hero");
@@ -1467,16 +1467,16 @@ var WAIO_MOTION = (function () {
     var done = false, cap = 0;
     function run(delay) {
       if (done) return; done = true; clearTimeout(cap);
-      gsap.to(els, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out", stagger: 0.12, delay: Math.max(0, delay), clearProps: "transform,filter" });
+      gsap.to(els, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, delay: Math.max(0, delay), clearProps: "transform,filter" });
     }
-    // 1.4s after the scene starts, but never past 2.6s after navigation, so a slow scene cannot hold up the headline
-    function at(heroAt, poster) { return poster ? 0.1 : (Math.min(heroAt + 1400, Math.max(2600, performance.now())) - performance.now()) / 1000; }
+    // 0.5s after the scene starts, but never past 1.2s after navigation (the headline is the LCP element)
+    function at(heroAt, poster) { return poster ? 0.1 : (Math.min(heroAt + 500, Math.max(1200, performance.now())) - performance.now()) / 1000; }
     function onHero(e) { run(at((window.WAIO || {}).heroAt || performance.now(), e.detail && e.detail.poster)); }
     var W = window.WAIO || {};
     if (!root.querySelector("[data-bc]")) run(0.15);
     else if (W.heroAt != null) run(at(W.heroAt, W.heroPoster));
     else window.addEventListener("waio:hero", onHero, { once: true });
-    cap = setTimeout(function () { run(0); }, Math.max(0, 2600 - performance.now()));
+    cap = setTimeout(function () { run(0); }, Math.max(0, 1200 - performance.now()));
     return { destroy: function () { clearTimeout(cap); window.removeEventListener("waio:hero", onHero); } };
   }
 
@@ -1519,10 +1519,14 @@ var WAIO_MOTION = (function () {
   }
 
   function init(root) {
-    var ks = [];
+    var ks = [], hero = null;
     current(root);
+    // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of
+    // waiting for ScrollTrigger: the headline is the LCP element
+    if (window.gsap) { hero = heroIntro(root, window.gsap); ks.push(hero); }
     return ready().then(function (gsap) {
-      ks.push(nav(root, gsap), heroIntro(root, gsap), marquee(root, gsap), reveal(root, gsap));
+      if (!hero) ks.push(heroIntro(root, gsap));
+      ks.push(nav(root, gsap), marquee(root, gsap), reveal(root, gsap));
       return ks;
     }).catch(function () {
       // GSAP unreachable: show everything, keep the page usable.
@@ -1542,6 +1546,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.8"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.9"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -168,11 +168,11 @@ let heroSrc = hero
   .replace('R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))', 'R.setPixelRatio(Math.min(window.devicePixelRatio || 1, WAIO_DPR))')
   .replace('try { this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true }); } catch (e) { return; }',
            'try { this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: !WAIO_LITE, powerPreference: "high-performance" }); } catch (e) { this.hero.classList.add("is-poster"); return; }');
-// Intro order (v0.1.5): the wave fades in first (0 to 1.1s, with the camera glide), then the WAIO mark (0.8 to 2s);
+// Intro order (v0.1.9, tightened for LCP): the wave fades in first (0 to 0.7s, with the camera glide), then the WAIO mark (0.2 to 0.9s);
 // the hero copy follows from waio.js once the scene says it has started.
 const heroIntro = [
   ['var intro = this.reduced ? 1 : Math.min(1, t / 2.8), e = 1 - Math.pow(1 - intro, 3);',
-   'var intro = this.reduced ? 1 : Math.min(1, t / 2.8), e = 1 - Math.pow(1 - intro, 3);\n    var wv = this.reduced ? 1 : Math.min(1, t / 1.1); wv = 1 - Math.pow(1 - wv, 3);\n    var lg = this.reduced ? 1 : Math.min(1, Math.max(0, (t - 0.8) / 1.2)); lg = lg * lg * (3 - 2 * lg);'],
+   'var intro = this.reduced ? 1 : Math.min(1, t / 2.8), e = 1 - Math.pow(1 - intro, 3);\n    var wv = this.reduced ? 1 : Math.min(1, t / 0.7); wv = 1 - Math.pow(1 - wv, 3);\n    var lg = this.reduced ? 1 : Math.min(1, Math.max(0, (t - 0.2) / 0.7)); lg = lg * lg * (3 - 2 * lg);'],
   ['L.material.opacity = (0.1 + 0.5 * Math.sin(near * Math.PI * 0.9)) * glow * (narrow ? 0.55 : 1);',
    'L.material.opacity = (0.1 + 0.5 * Math.sin(near * Math.PI * 0.9)) * glow * (narrow ? 0.55 : 1) * wv;'],
   ['LL.material.opacity = 0.14 * glow * (narrow ? 0.5 : 1);', 'LL.material.opacity = 0.14 * glow * (narrow ? 0.5 : 1) * wv;'],
