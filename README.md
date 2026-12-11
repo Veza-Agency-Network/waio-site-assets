@@ -20,3 +20,14 @@ Served from tagged releases through jsDelivr, with SRI hashes, and loaded on WAI
 node build/port.js hub        # board -> namespaced CSS/markup/JS (needs the board files, not in this repo)
 node build/assemble.js 0.1.0  # -> dist/
 ```
+
+## Changelog
+- v0.1.4: How it runs scene sits 4rem under its heading.
+- v0.1.3: Three stages connectors, fixed card column, gradient active card.
+- v0.1.2: Blur fade-up reveals, centred sub nav, slider stays aligned.
+- v0.1.1: Client logos as image assets, reveal guard.
+- v0.1.0: Shared CSS/JS and hub hero.
+
+Pin pages to a commit SHA, and only request a new SHA from jsDelivr once GitHub serves the file
+(raw.githubusercontent.com). A request that beats GitHub makes jsDelivr cache its own minified
+copy for that SHA permanently, and the SRI hash will not match.
