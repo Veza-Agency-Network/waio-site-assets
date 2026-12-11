@@ -1,4 +1,4 @@
-/*! waio.css v0.3.8 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.3.9 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1627,8 +1627,11 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 .waio_page[data-waio="book"] .waio-bk_text { font-size: 18px; line-height: 1.45; color: rgba(255,255,255,0.9) }
 .waio_page[data-waio="book"] .waio-bk_advisor { display: flex; align-items: center; gap: 20px; margin-top: 40px }
 .waio_page[data-waio="book"] .waio-bk_avatars { display: flex; flex: none }
-.waio_page[data-waio="book"] .waio-bk_avatar { width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; border: 2px solid #07071a; display: block }
-.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -10px }
+.waio_page[data-waio="book"] .waio-bk_avatar { position: relative; width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; background-color: #17174a; border: 2px solid #07071a; display: block }
+/* Avatars open spaced apart, then slowly draw together into an overlapping row */
+.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px; animation: waio-bk-gather 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both }
+@keyframes waio-bk-gather { from { margin-left: 6px } to { margin-left: -12px } }
+@media (prefers-reduced-motion: reduce) { .waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { animation: none } }
 .waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
 .waio_page[data-waio="book"] .waio-bk_advisor-body { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut) }
 .waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 112px }

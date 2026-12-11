@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.9: Book a Call avatars: solid dark blue circles, open spaced apart on load and slowly draw together into an overlapping row (none with reduced motion).
 - v0.3.8: Book a Call: hidden reCAPTCHA badge taken out of the form flow (no gap above the button); consent checkbox 16px.
 - v0.3.7: Book a Call: advisor avatars 52px without the purple ring (sharper, no ring crossing the next face); consent block tighter (13px, checkbox on the first line, HubSpot 20px indent removed, dark custom checkbox); reCAPTCHA badge hidden while reCAPTCHA keeps running, with the "This site is protected by reCAPTCHA." note under the form.
 - v0.3.6: Ask WAIO orb settles smoothly: a critically damped follow in seconds (no overshoot or wobble when it returns to the ball, same speed on 60Hz and 120Hz screens) and a gentler idle surface. Scene tiles and the closing orb are unchanged. Book a Call: the divider in the hero proof pill hides on phones, where the pill wraps.
