@@ -179,6 +179,8 @@ const heroIntro = [
   ['this.markMat.opacity = Math.min(1, (0.88 + PU * 0.12) * glow * e);', 'this.markMat.opacity = Math.min(1, (0.88 + PU * 0.12) * glow * lg);'],
   ['this.glowMat.opacity = Math.min(1, (0.3 + PU * 0.6) * glow * e);', 'this.glowMat.opacity = Math.min(1, (0.3 + PU * 0.6) * glow * lg);'],
   ['this.mirrorMat.opacity = (0.14 + PU * 0.14) * e;', 'this.mirrorMat.opacity = (0.14 + PU * 0.14) * lg;'],
+  // v0.1.8: no floating tag labels when the hero is narrower than it is tall (phones, portrait tablets); beacons stay
+  ['showTags = p.showTags !== false;', 'showTags = p.showTags !== false && cam.aspect >= 1;'],
 ];
 for (const [a, b] of heroIntro) { const n = heroSrc.split(a).length - 1; if (n !== 1) throw new Error('hero intro patch matched ' + n + 'x: ' + a.slice(0, 60)); heroSrc = heroSrc.split(a).join(b); }
 if (!heroSrc.includes('THREE_NS') || !heroSrc.includes('WAIO_DPR') || !heroSrc.includes('is-poster')) throw new Error('hero patch failed');
