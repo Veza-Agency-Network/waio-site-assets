@@ -172,8 +172,8 @@
 .waio_page[data-waio="book"] .waio-bk_text { font-size: 18px; line-height: 1.45; color: rgba(255,255,255,0.9) }
 .waio_page[data-waio="book"] .waio-bk_advisor { display: flex; align-items: center; gap: 20px; margin-top: 40px }
 .waio_page[data-waio="book"] .waio-bk_avatars { display: flex; flex: none }
-.waio_page[data-waio="book"] .waio-bk_avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #05050f; box-shadow: 0 0 0 1px rgba(192,132,252,0.35); display: block }
-.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px }
+.waio_page[data-waio="book"] .waio-bk_avatar { width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; border: 2px solid #07071a; display: block }
+.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -10px }
 .waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
 .waio_page[data-waio="book"] .waio-bk_advisor-body { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut) }
 .waio_page[data-waio="book"] .waio-bk_side { position: sticky; top: 112px }
@@ -191,6 +191,23 @@
 .waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display { background-color: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85) }
 .waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display:hover { border-color: rgba(192,132,252,0.6) }
 .waio_page[data-waio="book"] .vd-hs-form .hs-form-radio-display:has(input:checked) { background-color: #2820ff; border-color: #2820ff; color: #fff }
+/* v0.3.7 consent block: tighter type, checkbox on the first line, no HubSpot 20px indent */
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.56) }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-richtext { margin: 0 0 8px; font-size: 13px; line-height: 1.5 }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-richtext p { margin: 0 }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-field { margin: 0 0 10px }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .inputs-list { margin: 0; padding: 0; list-style: none }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox { margin: 0; padding: 0 }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display > span { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 400; color: rgba(255,255,255,0.86) }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display > span a { font-weight: 400 }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; border: 1px solid rgba(255,255,255,0.32); border-radius: 4px; background: rgba(255,255,255,0.04) center / 10px 10px no-repeat; cursor: pointer }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display input[type=checkbox]:checked { background-color: #2820ff; border-color: #2820ff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-form-booleancheckbox-display input[type=checkbox]:focus-visible { outline: 2px solid #a5f3fc; outline-offset: 2px }
+.waio_page[data-waio="book"] .vd-hs-form .legal-consent-container .hs-error-msgs { margin: 6px 0 0 26px; padding: 0; list-style: none; font-size: 12px }
+/* v0.3.7 reCAPTCHA keeps running; its badge is hidden and the page shows "This site is protected by reCAPTCHA." (Google FAQ, rules from April 2026) */
+.waio_page[data-waio="book"] .vd-hs-form .hs_recaptcha { visibility: hidden; height: 0; margin: 0; padding: 0; overflow: hidden }
+.waio_page[data-waio="book"] .waio-bk_note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.45) }
 /* Results */
 .waio_page[data-waio="book"] .waio-bk_head { max-width: 46rem }
 .waio_page[data-waio="book"] .waio-bk_head .waio_heading-h2 { margin-top: 16px }
