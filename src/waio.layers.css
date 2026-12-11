@@ -115,6 +115,9 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 .waio_page .waio_motion-button { position: absolute; left: 50%; top: .5rem; transform: translateX(-50%); opacity: 0; pointer-events: none; }
 .waio_page .waio_motion-button:focus-visible { opacity: 1; pointer-events: auto; }
 
+/* 4e Lighthouse (v0.1.7): the Ask demo note meets 4.5:1 contrast */
+.waio_page .waio_ask_note { color: rgba(255,255,255,.66); }
+
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }

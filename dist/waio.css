@@ -1,4 +1,4 @@
-/*! waio.css v0.1.6 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.1.7 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1088,6 +1088,9 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 .waio_page .waio_motion-toggle { position: relative; height: 0; margin: 0; }
 .waio_page .waio_motion-button { position: absolute; left: 50%; top: .5rem; transform: translateX(-50%); opacity: 0; pointer-events: none; }
 .waio_page .waio_motion-button:focus-visible { opacity: 1; pointer-events: auto; }
+
+/* 4e Lighthouse (v0.1.7): the Ask demo note meets 4.5:1 contrast */
+.waio_page .waio_ask_note { color: rgba(255,255,255,.66); }
 
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {

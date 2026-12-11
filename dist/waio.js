@@ -1,4 +1,4 @@
-/*! waio.js v0.1.6 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.1.7 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -796,7 +796,13 @@ SCENES.readable = function (k, o) {
 // Page wiring: scenes, tabs linked to the stack, FAQ accordion, the WAIO Score widget demo.
 function boot(root) {
   var ks = [], byId = {};
-  root.querySelectorAll("[data-scene]").forEach(function (el) { var k = mountScene(el); ks.push(k); if (el.id) byId[el.id] = k; });
+  root.querySelectorAll("[data-scene]").forEach(function (el) {
+    var linked = el.id && root.querySelector('[data-stack="' + el.id + '"],[data-path="' + el.id + '"],[data-path2="' + el.id + '"]');
+    if (linked || !window.IntersectionObserver) { var k = mountScene(el); ks.push(k); if (el.id) byId[el.id] = k; return; }
+    var h = { k: null, destroy: function () { io.disconnect(); if (h.k && h.k.destroy) h.k.destroy(); } };
+    var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); h.k = mountScene(el); }, { rootMargin: "100% 50%" });
+    io.observe(el); ks.push(h);
+  });
   // tabs (data-stack points at a stack scene to keep in sync)
   root.querySelectorAll("[data-tabs]").forEach(function (box) {
     var tabs = box.querySelectorAll(".waio-sc_tab"), pans = box.querySelectorAll(".waio-sc_panel"), sk = byId[box.getAttribute("data-stack")];
@@ -970,7 +976,7 @@ function initFit(root) {
   opts.forEach(function (o) { o.addEventListener("click", function () { a[+o.dataset.q] = +o.dataset.o; paint(); }); });
   rs.addEventListener("click", function () { a = [-1, -1, -1]; paint(); });
   function draw(now) {
-    if (!alive) return; raf = requestAnimationFrame(draw);
+    if (!alive) return; raf = requestAnimationFrame(draw); if (cv.__waioOff) return;
     var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -994,6 +1000,7 @@ function initFit(root) {
     }
   }
   paint(); raf = requestAnimationFrame(draw);
+  if (window.IntersectionObserver) { var vio = new IntersectionObserver(function (es) { cv.__waioOff = !es[0].isIntersecting; }, { rootMargin: "120px" }); vio.observe(cv); }
   return { destroy: function () { alive = false; cancelAnimationFrame(raf); } };
 }
 
@@ -1047,7 +1054,7 @@ function initFit2(root) {
   its.forEach(function (b, i) { b.addEventListener("click", function () { on[i] = !on[i]; paint(); }); });
   rs.addEventListener("click", function () { on = [false, false, false]; paint(); });
   function draw(now) {
-    if (!alive) return; raf = requestAnimationFrame(draw);
+    if (!alive) return; raf = requestAnimationFrame(draw); if (cv.__waioOff) return;
     var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -1070,6 +1077,7 @@ function initFit2(root) {
     }
   }
   paint(); raf = requestAnimationFrame(draw);
+  if (window.IntersectionObserver) { var vio = new IntersectionObserver(function (es) { cv.__waioOff = !es[0].isIntersecting; }, { rootMargin: "120px" }); vio.observe(cv); }
   return { destroy: function () { alive = false; cancelAnimationFrame(raf); } };
 }
 
@@ -1486,6 +1494,8 @@ var WAIO_MOTION = (function () {
       t.style.animation = "none";
       var tw = gsap.to(t, { x: -setW, duration: setW / 34, ease: "none", repeat: -1 });
       var user = false;
+      // stop the loop while the strip is off screen (Lighthouse: less main-thread work)
+      var st = window.ScrollTrigger.create({ trigger: x, start: "top bottom", end: "bottom top", onToggle: function (self) { if (self.isActive && !user) tw.play(); else tw.pause(); } });
       x.addEventListener("mouseenter", function () { tw.pause(); });
       x.addEventListener("mouseleave", function () { if (!user) tw.play(); });
       var wrap = document.createElement("div"), b = document.createElement("button");
@@ -1493,7 +1503,7 @@ var WAIO_MOTION = (function () {
       function draw(p) { b.setAttribute("aria-label", p ? "Play logos" : "Pause logos"); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + (p ? ICON.play : ICON.pause) + '"/></svg>'; }
       b.addEventListener("click", function () { user = !user; user ? tw.pause() : tw.play(); draw(user); });
       draw(false); wrap.appendChild(b); x.after(wrap);
-      kills.push(function () { tw.kill(); wrap.remove(); });
+      kills.push(function () { tw.kill(); st.kill(); wrap.remove(); });
     });
     return { destroy: function () { kills.forEach(function (k) { k(); }); } };
   }
@@ -1532,6 +1542,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.6"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.7"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

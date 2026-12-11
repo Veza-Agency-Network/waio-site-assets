@@ -124,6 +124,23 @@ const ofsPatches = [
    '  return { destroy: function () { clearInterval(tm); if (io) io.disconnect(); if (ro) ro.disconnect(); window.removeEventListener("resize", follow); cancelAnimationFrame(fr); svg.remove(); } };\n}\n\n// ---- v99: Ask WAIO.'],
 ];
 for (const [a, b] of ofsPatches) { const n = js.split(a).length - 1; if (n !== 1) throw new Error('offers patch matched ' + n + 'x: ' + a.slice(0, 60)); js = js.split(a).join(b); }
+// Lighthouse (v0.1.7): below-the-fold work waits until it is near the screen.
+//  - board scenes mount when within one screen of the viewport (unless a tab/path control drives them)
+//  - the two fit-check canvases stop drawing while off screen
+const lazyPatches = [
+  ['  root.querySelectorAll("[data-scene]").forEach(function (el) { var k = mountScene(el); ks.push(k); if (el.id) byId[el.id] = k; });',
+   `  root.querySelectorAll("[data-scene]").forEach(function (el) {
+    var linked = el.id && root.querySelector('[data-stack="' + el.id + '"],[data-path="' + el.id + '"],[data-path2="' + el.id + '"]');
+    if (linked || !window.IntersectionObserver) { var k = mountScene(el); ks.push(k); if (el.id) byId[el.id] = k; return; }
+    var h = { k: null, destroy: function () { io.disconnect(); if (h.k && h.k.destroy) h.k.destroy(); } };
+    var io = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; io.disconnect(); h.k = mountScene(el); }, { rootMargin: "100% 50%" });
+    io.observe(el); ks.push(h);
+  });`, 1],
+  ['if (!alive) return; raf = requestAnimationFrame(draw);', 'if (!alive) return; raf = requestAnimationFrame(draw); if (cv.__waioOff) return;', 2],
+  ['paint(); raf = requestAnimationFrame(draw);',
+   'paint(); raf = requestAnimationFrame(draw);\n  if (window.IntersectionObserver) { var vio = new IntersectionObserver(function (es) { cv.__waioOff = !es[0].isIntersecting; }, { rootMargin: "120px" }); vio.observe(cv); }', 2],
+];
+for (const [a, b, want] of lazyPatches) { const n = js.split(a).length - 1; if (n !== want) throw new Error('lazy patch matched ' + n + 'x (want ' + want + '): ' + a.slice(0, 60)); js = js.split(a).join(b); }
 const core = `/*! waio.js v${VERSION} · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */

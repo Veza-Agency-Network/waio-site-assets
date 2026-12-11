@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.1.7: Lighthouse pass: lazy board scenes, off-screen canvases and marquee pause, Ask note contrast.
 - v0.1.6: Hero copy never waits past 2.6s for a late 3D scene.
 - v0.1.5: Hero intro order (wave, mark, copy), logo strip lower, pause control shown on keyboard focus only.
 - v0.1.4: How it runs scene sits 4rem under its heading.

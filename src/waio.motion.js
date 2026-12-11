@@ -121,6 +121,8 @@ var WAIO_MOTION = (function () {
       t.style.animation = "none";
       var tw = gsap.to(t, { x: -setW, duration: setW / 34, ease: "none", repeat: -1 });
       var user = false;
+      // stop the loop while the strip is off screen (Lighthouse: less main-thread work)
+      var st = window.ScrollTrigger.create({ trigger: x, start: "top bottom", end: "bottom top", onToggle: function (self) { if (self.isActive && !user) tw.play(); else tw.pause(); } });
       x.addEventListener("mouseenter", function () { tw.pause(); });
       x.addEventListener("mouseleave", function () { if (!user) tw.play(); });
       var wrap = document.createElement("div"), b = document.createElement("button");
@@ -128,7 +130,7 @@ var WAIO_MOTION = (function () {
       function draw(p) { b.setAttribute("aria-label", p ? "Play logos" : "Pause logos"); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + (p ? ICON.play : ICON.pause) + '"/></svg>'; }
       b.addEventListener("click", function () { user = !user; user ? tw.pause() : tw.play(); draw(user); });
       draw(false); wrap.appendChild(b); x.after(wrap);
-      kills.push(function () { tw.kill(); wrap.remove(); });
+      kills.push(function () { tw.kill(); st.kill(); wrap.remove(); });
     });
     return { destroy: function () { kills.forEach(function (k) { k(); }); } };
   }
