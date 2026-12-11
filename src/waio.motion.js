@@ -46,6 +46,7 @@ var WAIO_MOTION = (function () {
     var els = [].slice.call(root.querySelectorAll(REVEAL)).filter(function (el) {
       return !el.closest(".waio_hero, .waio_slide, .waio_offers_stack, .waio_fit_console, .waio_ask_grid, .waio_scene");
     });
+    if (!els.length) return { destroy: function () {} };
     els.forEach(function (el) { el.setAttribute("data-waio-reveal", ""); });
     gsap.set(els, { autoAlpha: 0, y: 16 });
     var batch = window.ScrollTrigger.batch(els, {

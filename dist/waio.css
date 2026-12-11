@@ -1,4 +1,4 @@
-/*! waio.css v0.1.0 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.1.1 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1033,6 +1033,9 @@ html.is-waio-nav-hidden .site-nav { transform: translateY(-100%); }
 .waio_page .waio_footer_nav a:hover { color: #fff; }
 .waio_footer_heading { margin: 0 0 1rem; }
 .waio_ask_input { flex: 1; min-width: 0; }
+
+/* Client logos are image assets (editable in the Designer), drawn at the board's 19px height */
+.waio_page .waio_logos_img { display: block; width: auto; height: 1.1875rem; max-width: none; }
 
 /* 4 Motion hooks: marquee control (WCAG 2.2.2) and the reveal start state ---- */
 .waio_motion-toggle { display: flex; justify-content: center; margin-top: .25rem; }
