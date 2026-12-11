@@ -174,7 +174,7 @@
 .waio_page[data-waio="book"] .waio-bk_avatars { display: flex; flex: none }
 .waio_page[data-waio="book"] .waio-bk_avatar { position: relative; width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; background-color: #17174a; border: 2px solid #07071a; display: block }
 /* Avatars open spaced apart, then slowly draw together into an overlapping row */
-.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px; animation: waio-bk-gather 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both }
+.waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { margin-left: -12px; animation: waio-bk-gather 2.6s cubic-bezier(0.45, 0, 0.2, 1) 1.1s both }
 @keyframes waio-bk-gather { from { margin-left: 6px } to { margin-left: -12px } }
 @media (prefers-reduced-motion: reduce) { .waio_page[data-waio="book"] .waio-bk_avatar + .waio-bk_avatar { animation: none } }
 .waio_page[data-waio="book"] .waio-bk_advisor-title { margin: 0; font-size: 16px; line-height: 1.4; color: #fff }
