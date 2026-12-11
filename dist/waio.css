@@ -1,4 +1,4 @@
-/*! waio.css v0.2.2 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.2.3 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1229,3 +1229,9 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
   html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
   .waio_motion-toggle { display: none; }
 }
+
+/* 7 Six disciplines on Swiper (v0.2.3): Swiper sets the gap (spaceBetween) and the transition duration;
+      the board's track gap would double it. */
+.waio_page [data-slider].is-swiper .waio_slider_track { gap: 0; }
+.waio_page [data-slider].is-swiper .waio_slider_viewport { cursor: grab; }
+.waio_page [data-slider].is-swiper .waio_slider_viewport:active { cursor: grabbing; }

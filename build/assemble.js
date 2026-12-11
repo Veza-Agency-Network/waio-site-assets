@@ -65,29 +65,9 @@ const askPatches = [
   ['a.href = "#"; a.innerHTML = cta', 'a.href = href; a.innerHTML = cta'],
 ];
 for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask patch missing: ' + a); js = js.split(a).join(b); }
-// Six disciplines slider (v0.1.2): keep the track aligned.
-//  - off-screen slides are taken out of the tab order, so focus can never scroll the clipped section sideways
-//  - the section snaps back if anything scrolls it anyway
-//  - a drag that is cancelled (trackpad gesture, native image or link drag, release outside the window)
-//    snaps back instead of leaving the track following the pointer
-const sliderPatches = [
-  ['s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });',
-   's.setAttribute("aria-hidden", k === cur ? "false" : "true"); s.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(function (f) { if (k === cur) { if (f.hasAttribute("data-waio-tab")) { f.removeAttribute("tabindex"); f.removeAttribute("data-waio-tab"); } } else if (!f.hasAttribute("data-waio-tab")) { f.setAttribute("data-waio-tab", ""); f.setAttribute("tabindex", "-1"); } }); });'],
-  ['drag = { x: e.clientX, moved: false }; });',
-   'drag = { x: e.clientX, moved: false, id: e.pointerId }; });\n  vp.addEventListener("dragstart", function (e) { e.preventDefault(); });\n  root.addEventListener("scroll", function () { if (root.scrollLeft) root.scrollLeft = 0; });\n  window.addEventListener("pointercancel", onCancel);'],
-  ['function onMove(e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { drag.moved = true; vp.classList.add("waio-sc_drag"); }',
-   'function onCancel() { if (!drag) return; vp.classList.remove("waio-sc_drag"); var d = drag; go(cur); setTimeout(function () { if (drag === d) drag = null; }, 0); }\n  function onMove(e) { if (!drag) return; if (e.pointerType === "mouse" && e.buttons === 0) { onUp(e); return; } var dx = e.clientX - drag.x; if (Math.abs(dx) > 6 && !drag.moved) { drag.moved = true; vp.classList.add("waio-sc_drag"); try { vp.setPointerCapture(drag.id); } catch (err) {} }'],
-  // mobile browsers fire resize when the address bar shows or hides during a scroll: only re-place the track
-  // when the width really changed, and never re-run the cross-fade for it (that was the flicker)
-  ['  function onResize() { go(cur); }',
-   '  var lastW = vp.clientWidth;\n  function onResize() { if (vp.clientWidth === lastW) return; lastW = vp.clientWidth; tr.style.transition = "none"; tr.style.opacity = "1"; tr.style.transform = "translateX(" + off(cur) + "px)"; }'],
-  // keep the active tab in view: when the tab row scrolls (phones), centre the active tab so its neighbours show
-  ['    dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });',
-   '    dots.forEach(function (d, k) { d.classList.toggle("is-on", k === cur); d.setAttribute("aria-current", k === cur ? "true" : "false"); });\n    var tb = dots[cur] && dots[cur].parentNode; if (tb && tb.scrollWidth > tb.clientWidth + 1) { var dl = dots[cur].offsetLeft - (tb.clientWidth - dots[cur].offsetWidth) / 2; tb.scrollTo({ left: Math.max(0, dl), behavior: tr.dataset.ready && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "smooth" : "auto" }); }'],
-  ['window.removeEventListener("pointerup", onUp);',
-   'window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel);'],
-];
-for (const [a, b] of sliderPatches) { const n = js.split(a).length - 1; if (n !== 1) throw new Error('slider patch matched ' + n + 'x: ' + a.slice(0, 60)); js = js.split(a).join(b); }
+// Six disciplines slider (v0.2.3): the board's slider is replaced by src/waio.slider.js (Swiper for drag and
+// swipe, board cross-fade for tabs and arrows). Replaces the v0.1.2/v0.2.2 patches to the old slider.
+js = cut(js, 'function initSlider(root) {', 'function initFit2(root) {', fs.readFileSync(SRC + '/waio.slider.js', 'utf8'));
 // Three stages (v0.1.3): the card column stays put; an elbow connector runs from each plane's corner
 // to its card's header, and the active one lights up. Redrawn from the live layout every frame while
 // a card opens or closes, and on resize.

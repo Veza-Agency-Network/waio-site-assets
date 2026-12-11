@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.2.3: Six disciplines slider on Swiper 14.5 (loaded near the slider, pinned with SRI); tabs and arrows keep the cross-fade.
 - v0.2.2: Mobile refinements: tighter logo strip, compact three stages, how-it-runs swipe row, six disciplines no longer flickers on scroll, tab row as full-width chips that keep the active tab centred.
 - v0.2.1: Mobile wave drawn once and moved by CSS (no per-frame JavaScript).
 - v0.2.0: Phones get a light 2D canvas wave hero instead of the three.js scene (not loaded on phones).

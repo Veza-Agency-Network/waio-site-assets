@@ -255,3 +255,9 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
   html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
   .waio_motion-toggle { display: none; }
 }
+
+/* 7 Six disciplines on Swiper (v0.2.3): Swiper sets the gap (spaceBetween) and the transition duration;
+      the board's track gap would double it. */
+.waio_page [data-slider].is-swiper .waio_slider_track { gap: 0; }
+.waio_page [data-slider].is-swiper .waio_slider_viewport { cursor: grab; }
+.waio_page [data-slider].is-swiper .waio_slider_viewport:active { cursor: grabbing; }
