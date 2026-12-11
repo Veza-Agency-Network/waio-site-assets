@@ -155,6 +155,29 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { clearTimeout(cap); window.removeEventListener("waio:hero", onHero); } };
   }
 
+  // Book a Call intro (v0.3.14): the hub hero blur-fade on the Book a Call hero. The headline colours in
+  // from lavender to white as it sharpens, then the call list rows and the advisor row fade up one by one;
+  // the form panel eases in beside them. Hidden before paint by html.waio-intro (page head script).
+  function bookIntro(root, gsap) {
+    var html = document.documentElement, hero = root.querySelector(".waio-bk_hero");
+    if (!hero) return { destroy: function () {} };
+    var top = [].slice.call(hero.querySelectorAll(".waio-bk_proof, .waio-bk_title, .waio-bk_lead, .waio-bk_label"));
+    var rows = [].slice.call(hero.querySelectorAll(".waio-bk_item, .waio-bk_advisor"));
+    var side = hero.querySelector(".waio-bk_side"), title = hero.querySelector(".waio-bk_title");
+    if (reduced()) { html.classList.remove("waio-intro"); return { destroy: function () {} }; }
+    var blur = top.concat(rows);
+    gsap.set(blur, { autoAlpha: 0, y: 24, filter: "blur(12px)" });
+    if (side) gsap.set(side, { autoAlpha: 0, y: 24 });
+    if (title) gsap.set(title, { color: "#8f8bff" });
+    html.classList.remove("waio-intro");
+    var tl = gsap.timeline({ delay: 0.15 });
+    tl.to(top, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, clearProps: "transform,filter" }, 0);
+    if (title) tl.to(title, { color: "#ffffff", duration: 1.4, ease: "power2.out", clearProps: "color" }, 0.1);
+    if (side) tl.to(side, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform" }, 0.25);
+    tl.to(rows, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.12, clearProps: "transform,filter" }, 0.5);
+    return { destroy: function () { tl.kill(); gsap.set(blur.concat(side ? [side] : []), { clearProps: "all" }); } };
+  }
+
   // Logo marquee: one set plus copies (aria-hidden), looped with GSAP at about 34px/s,
   // paused on hover and focus, with a visible pause/play button (WCAG 2.2.2).
   function marquee(root, gsap) {
@@ -206,9 +229,9 @@ var WAIO_MOTION = (function () {
     // the hero intro only needs GSAP (already on the page from Webflow), so it starts at once instead of
     // waiting for ScrollTrigger: the headline is the LCP element
     ks.push(liteHero(root));
-    if (window.gsap) { hero = heroIntro(root, window.gsap); ks.push(hero); }
+    if (window.gsap) { hero = heroIntro(root, window.gsap); ks.push(hero, bookIntro(root, window.gsap)); }
     return ready().then(function (gsap) {
-      if (!hero) ks.push(heroIntro(root, gsap));
+      if (!hero) ks.push(heroIntro(root, gsap), bookIntro(root, gsap));
       ks.push(nav(root, gsap), marquee(root, gsap), reveal(root, gsap));
       return ks;
     }).catch(function () {

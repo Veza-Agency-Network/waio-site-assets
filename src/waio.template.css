@@ -165,9 +165,9 @@
 .waio_page[data-waio="book"] .waio-bk_title { margin: 32px 0 0; max-width: 13ch; font-size: 72px }
 .waio_page[data-waio="book"] .waio-bk_lead { margin-top: 24px; max-width: 38ch; font-size: 20px }
 .waio_page[data-waio="book"] .waio-bk_cover { margin-top: 56px }
-.waio_page[data-waio="book"] .waio-bk_label { margin: 0 0 8px }
-.waio_page[data-waio="book"] .waio-bk_list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.08) }
-.waio_page[data-waio="book"] .waio-bk_item { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.08) }
+.waio_page[data-waio="book"] .waio-bk_label { margin: 0 0 12px }
+.waio_page[data-waio="book"] .waio-bk_list { list-style: none; margin: 0; padding: 0 }
+.waio_page[data-waio="book"] .waio-bk_item { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; padding: 7px 0 }
 .waio_page[data-waio="book"] .waio-bk_num { font-size: 12px; letter-spacing: 0.08em; color: #a5f3fc }
 .waio_page[data-waio="book"] .waio-bk_text { font-size: 18px; line-height: 1.45; color: rgba(255,255,255,0.9) }
 .waio_page[data-waio="book"] .waio-bk_advisor { display: flex; align-items: center; gap: 20px; margin-top: 40px }
@@ -284,3 +284,7 @@
   .waio_page[data-waio="book"] .testimonial-grid_list > .w-dyn-item > .testimonial-card .testimonial-card_quote { font-size: 19px }
   .waio_page[data-waio="book"] .waio-sc_fq { padding: 80px 0 112px }
 }
+
+/* v0.3.14 Book a Call intro: hero pieces stay hidden until waio.js runs the intro (head script sets html.waio-intro, 3.5s safety net) */
+html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .waio-bk_title, .waio-bk_lead, .waio-bk_label, .waio-bk_item, .waio-bk_advisor, .waio-bk_side) { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .waio-bk_title, .waio-bk_lead, .waio-bk_label, .waio-bk_item, .waio-bk_advisor, .waio-bk_side) { opacity: 1 } }
