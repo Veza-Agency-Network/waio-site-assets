@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.1.5: Hero intro order (wave, mark, copy), logo strip lower, pause control shown on keyboard focus only.
 - v0.1.4: How it runs scene sits 4rem under its heading.
 - v0.1.3: Three stages connectors, fixed card column, gradient active card.
 - v0.1.2: Blur fade-up reveals, centred sub nav, slider stays aligned.

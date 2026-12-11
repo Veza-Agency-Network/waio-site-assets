@@ -151,6 +151,19 @@ let heroSrc = hero
   .replace('R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))', 'R.setPixelRatio(Math.min(window.devicePixelRatio || 1, WAIO_DPR))')
   .replace('try { this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: true }); } catch (e) { return; }',
            'try { this.renderer = new T.WebGLRenderer({ canvas: this.canvas, antialias: !WAIO_LITE, powerPreference: "high-performance" }); } catch (e) { this.hero.classList.add("is-poster"); return; }');
+// Intro order (v0.1.5): the wave fades in first (0 to 1.1s, with the camera glide), then the WAIO mark (0.8 to 2s);
+// the hero copy follows from waio.js once the scene says it has started.
+const heroIntro = [
+  ['var intro = this.reduced ? 1 : Math.min(1, t / 2.8), e = 1 - Math.pow(1 - intro, 3);',
+   'var intro = this.reduced ? 1 : Math.min(1, t / 2.8), e = 1 - Math.pow(1 - intro, 3);\n    var wv = this.reduced ? 1 : Math.min(1, t / 1.1); wv = 1 - Math.pow(1 - wv, 3);\n    var lg = this.reduced ? 1 : Math.min(1, Math.max(0, (t - 0.8) / 1.2)); lg = lg * lg * (3 - 2 * lg);'],
+  ['L.material.opacity = (0.1 + 0.5 * Math.sin(near * Math.PI * 0.9)) * glow * (narrow ? 0.55 : 1);',
+   'L.material.opacity = (0.1 + 0.5 * Math.sin(near * Math.PI * 0.9)) * glow * (narrow ? 0.55 : 1) * wv;'],
+  ['LL.material.opacity = 0.14 * glow * (narrow ? 0.5 : 1);', 'LL.material.opacity = 0.14 * glow * (narrow ? 0.5 : 1) * wv;'],
+  ['this.markMat.opacity = Math.min(1, (0.88 + PU * 0.12) * glow * e);', 'this.markMat.opacity = Math.min(1, (0.88 + PU * 0.12) * glow * lg);'],
+  ['this.glowMat.opacity = Math.min(1, (0.3 + PU * 0.6) * glow * e);', 'this.glowMat.opacity = Math.min(1, (0.3 + PU * 0.6) * glow * lg);'],
+  ['this.mirrorMat.opacity = (0.14 + PU * 0.14) * e;', 'this.mirrorMat.opacity = (0.14 + PU * 0.14) * lg;'],
+];
+for (const [a, b] of heroIntro) { const n = heroSrc.split(a).length - 1; if (n !== 1) throw new Error('hero intro patch matched ' + n + 'x: ' + a.slice(0, 60)); heroSrc = heroSrc.split(a).join(b); }
 if (!heroSrc.includes('THREE_NS') || !heroSrc.includes('WAIO_DPR') || !heroSrc.includes('is-poster')) throw new Error('hero patch failed');
 const used = [...new Set([...heroSrc.matchAll(/\bT\.([A-Z][A-Za-z0-9]*)/g)].map(m => m[1]))].sort();
 const hubEntry = `import { ${used.join(', ')} } from "three";
@@ -160,16 +173,19 @@ var WAIO_LOWPOWER = !!(conn.saveData || (navigator.hardwareConcurrency && naviga
 var WAIO_LITE = WAIO_LOWPOWER || window.matchMedia("(max-width: 767px)").matches;
 var WAIO_DPR = WAIO_LITE ? 1.25 : 2;
 ${heroSrc}
+function heroStarted(poster) {
+  window.WAIO = window.WAIO || {}; window.WAIO.heroAt = performance.now(); window.WAIO.heroPoster = poster;
+  window.dispatchEvent(new CustomEvent("waio:hero", { detail: { poster: poster } }));
+}
 function startHero() {
   document.querySelectorAll("[data-bc]").forEach(function (sec) {
     if (sec.__waioBc) return;
-    if (WAIO_LOWPOWER) { sec.classList.add("is-poster"); sec.__waioBc = true; return; }
-    sec.__waioBc = initBc(sec);
+    if (WAIO_LOWPOWER) { sec.classList.add("is-poster"); sec.__waioBc = true; heroStarted(true); return; }
+    sec.__waioBc = initBc(sec); heroStarted(sec.classList.contains("is-poster"));
   });
 }
-// after first paint, so the hero copy (the LCP) is never held up by the 3D scene
-function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(startHero, { timeout: 1500 }); }
-if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+// start as soon as the script runs: the hero copy waits for the wave (capped in waio.js), so a late start would hold it up
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startHero); else startHero();
 `;
 fs.writeFileSync(path.join(__dirname, 'hub-entry.js'), hubEntry);
 

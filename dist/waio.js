@@ -1,4 +1,4 @@
-/*! waio.js v0.1.4 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.1.5 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1445,6 +1445,31 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { batch.forEach(function (t) { t.kill(); }); gsap.set(els, { clearProps: "all" }); } };
   }
 
+  // Hero intro: the copy (eyebrow, headline, text, tiles) and the logo strip blur-fade up after the wave
+  // and the mark: 1.4s after the 3D scene starts, at once on the poster, and never later than 2.6s
+  // after navigation. html.waio-intro (set in the page head) keeps them hidden until this takes over.
+  function heroIntro(root, gsap) {
+    var html = document.documentElement, hero = root.querySelector(".waio_hero");
+    var els = hero ? [].slice.call(hero.querySelectorAll(".waio_hero_content > *")) : [];
+    var lg = root.querySelector(".waio_logos");
+    if (lg && lg.getBoundingClientRect().top < window.innerHeight) els.push(lg);
+    if (!els.length || reduced()) { html.classList.remove("waio-intro"); return { destroy: function () {} }; }
+    gsap.set(els, { autoAlpha: 0, y: 24, filter: "blur(12px)" });
+    html.classList.remove("waio-intro");
+    var done = false, cap = 0;
+    function run(delay) {
+      if (done) return; done = true; clearTimeout(cap);
+      gsap.to(els, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out", stagger: 0.12, delay: Math.max(0, delay), clearProps: "transform,filter" });
+    }
+    function onHero(e) { run(e.detail && e.detail.poster ? 0.1 : 1.4); }
+    var W = window.WAIO || {};
+    if (!root.querySelector("[data-bc]")) run(0.15);
+    else if (W.heroAt != null) run(W.heroPoster ? 0.1 : (W.heroAt + 1400 - performance.now()) / 1000);
+    else window.addEventListener("waio:hero", onHero, { once: true });
+    cap = setTimeout(function () { run(0); }, Math.max(0, 2600 - performance.now()));
+    return { destroy: function () { clearTimeout(cap); window.removeEventListener("waio:hero", onHero); } };
+  }
+
   // Logo marquee: one set plus copies (aria-hidden), looped with GSAP at about 34px/s,
   // paused on hover and focus, with a visible pause/play button (WCAG 2.2.2).
   function marquee(root, gsap) {
@@ -1485,10 +1510,11 @@ var WAIO_MOTION = (function () {
     var ks = [];
     current(root);
     return ready().then(function (gsap) {
-      ks.push(nav(root, gsap), marquee(root, gsap), reveal(root, gsap));
+      ks.push(nav(root, gsap), heroIntro(root, gsap), marquee(root, gsap), reveal(root, gsap));
       return ks;
     }).catch(function () {
       // GSAP unreachable: show everything, keep the page usable.
+      document.documentElement.classList.remove("waio-intro");
       root.querySelectorAll("[data-waio-reveal]").forEach(function (el) { el.style.opacity = 1; });
       return ks;
     });
@@ -1504,6 +1530,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.4"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.1.5"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

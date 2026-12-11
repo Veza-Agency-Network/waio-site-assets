@@ -104,6 +104,17 @@ html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
 .waio_page .waio_runs_visual { margin-top: calc(4rem - 14.5%); }
 @media (max-width: 767px) { .waio_page .waio_runs_visual { margin-top: calc(2.5rem - 14.5%); } }
 
+/* 4d Hero intro and logo strip (v0.1.5). html.waio-intro is set by a one-line script in the page head and
+      removed by waio.js when it takes over (or after 3.5s, by the same head script, as a safety net). */
+html.waio-intro .waio_hero_content > *, html.waio-intro .waio_logos { opacity: 0; }
+/* the board's own CSS entrance on the hero copy would override the GSAP intro (animations beat inline styles) */
+html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio_hero_content > * { animation: none; }
+.waio_page .waio_section.is-plain.is-tight-top { padding-top: 5rem; }
+/* the logo pause control stays for keyboard users (WCAG 2.2.2) but is only shown when it has focus */
+.waio_page .waio_motion-toggle { position: relative; height: 0; margin: 0; }
+.waio_page .waio_motion-button { position: absolute; left: 50%; top: .5rem; transform: translateX(-50%); opacity: 0; pointer-events: none; }
+.waio_page .waio_motion-button:focus-visible { opacity: 1; pointer-events: auto; }
+
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }
@@ -197,6 +208,7 @@ html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
 /* 6 Reduced motion: end states, no loops ----------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .site-nav { transition: none; }
+  html.waio-intro .waio_hero_content > *, html.waio-intro .waio_logos { opacity: 1; }
   .waio_offers_link-flow { animation: none; opacity: 0; }
   html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
   .waio_motion-toggle { display: none; }
