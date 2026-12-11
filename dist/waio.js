@@ -1,4 +1,4 @@
-/*! waio.js v0.3.2 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.3 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -747,48 +747,55 @@ SCENES.stack = function (k, o) {
   run();
 };
 
-// Readable. One page next to what a machine reads from it. Illustration only, no client name.
+// Readable. One page next to what a machine reads from it. (v0.3.3: no Illustration chip, even block spacing,
+// each machine row sits level with its block so the links run straight, and a quiet reading line that sweeps
+// through each block instead of a glowing bar.)
 SCENES.readable = function (k, o) {
   k.base = [0.5, 0.55];
-  k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, '<span class="waio_dot-live"></span><span>Illustration</span>', { left: 40, top: 36 });
-  var page = k.el("div", "waio-sc_g waio-sc_rpage", k.stage, '<div class="waio-sc_rbar"><i></i><i></i><i></i><span class="waio-sc_mono">yourdomain.com</span></div>', { left: 120, top: 112, width: 540, height: 600 });
-  var mach = k.el("div", "waio-sc_g waio-sc_rmach", k.stage, '<div class="waio-sc_mono waio-sc_rh">What a machine reads</div><div class="waio-sc_rule"></div>', { left: 820, top: 112, width: 500, height: 600 });
-  var status = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_rstat", k.stage, "Readable", { left: 820, top: 734 });
-  // page blocks: [top, height, kind]
+  var TOP = 100, PH = 640, PX = 120, PW = 540, MX = 820, MW = 500;
+  var page = k.el("div", "waio-sc_g waio-sc_rpage", k.stage, '<div class="waio-sc_rbar"><i></i><i></i><i></i><span class="waio-sc_mono">yourdomain.com</span></div>', { left: PX, top: TOP, width: PW, height: PH });
+  var mach = k.el("div", "waio-sc_g waio-sc_rmach", k.stage, '<div class="waio-sc_mono waio-sc_rh">What a machine reads</div><div class="waio-sc_rule"></div>', { left: MX, top: TOP, width: MW, height: PH });
+  var status = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_rstat", mach, "Readable", { right: 24, top: 16 });
+  // page blocks: [top, height, kind], 30px apart
   var B = [
-    { t: 70, h: 64, k: "h", m: ["h1", "Page title, one per page"] },
-    { t: 156, h: 70, k: "p", m: ["section", "Answer block a model can lift"] },
-    { t: 248, h: 120, k: "img", m: ["JSON-LD", "Organization, Service, FAQPage"] },
-    { t: 390, h: 112, k: "faq", m: ["FAQPage", "Questions with answers in the HTML"] },
-    { t: 524, h: 46, k: "cta", m: ["MCP action", "book_call, readable by agents"] }
+    { t: 72, h: 64, k: "h", m: ["h1", "Page title, one per page"] },
+    { t: 166, h: 70, k: "p", m: ["section", "Answer block a model can lift"] },
+    { t: 266, h: 108, k: "img", m: ["JSON-LD", "Organization, Service, FAQPage"] },
+    { t: 404, h: 120, k: "faq", m: ["FAQPage", "Questions with answers in the HTML"] },
+    { t: 554, h: 46, k: "cta", m: ["MCP action", "book_call, readable by agents"] }
   ];
   B.forEach(function (b, i) {
     var inner = b.k === "h" ? '<i class="waio-sc_l" style="width:78%;height:22px"></i><i class="waio-sc_l" style="width:46%;height:10px;margin-top:12px"></i>' :
       b.k === "p" ? '<i class="waio-sc_l" style="width:92%"></i><i class="waio-sc_l" style="width:84%"></i><i class="waio-sc_l" style="width:66%"></i>' :
       b.k === "img" ? '<i class="waio-sc_im"></i>' :
       b.k === "faq" ? '<i class="waio-sc_q"></i><i class="waio-sc_q"></i><i class="waio-sc_q"></i>' : '<i class="waio-sc_btn"></i>';
-    b.el = k.el("div", "waio-sc_rblk " + {"h":"is-h","p":"is-p","img":"is-img","faq":"waio-sc_faq","cta":"is-cta"}[b.k], page, inner, { left: 28, top: b.t, width: 484, height: b.h });
-    b.row = k.el("div", "waio-sc_rrow", mach, '<span class="waio-sc_mono">' + b.m[0] + "</span><b>" + b.m[1] + "</b>", { top: 74 + i * 100 });
-    var y1 = 112 + b.t + b.h / 2, y2 = 112 + 74 + i * 100 + 34;
-    b.path = k.path("M662 " + y1 + " C 740 " + y1 + ", 740 " + y2 + ", 818 " + y2, "waio-sc_dash");
+    b.el = k.el("div", "waio-sc_rblk " + {"h":"is-h","p":"is-p","img":"is-img","faq":"is-faq","cta":"is-cta"}[b.k], page, inner, { left: 28, top: b.t, width: PW - 56, height: b.h });
+    var mid = b.t + b.h / 2;
+    b.row = k.el("div", "waio-sc_rrow", mach, '<span class="waio-sc_mono">' + b.m[0] + "</span><b>" + b.m[1] + "</b>", { top: mid - 34 });
+    var y = TOP + mid;
+    b.path = k.path("M" + (PX + PW + 2) + " " + y + " L " + (MX - 2) + " " + y, "waio-sc_dash");
     function hi(on) { b.el.classList.toggle("waio-sc_hov", on); b.row.classList.toggle("waio-sc_hov", on); }
     b.el.addEventListener("mouseenter", function () { hi(true); }); b.el.addEventListener("mouseleave", function () { hi(false); });
     b.row.addEventListener("mouseenter", function () { hi(true); }); b.row.addEventListener("mouseleave", function () { hi(false); });
   });
   var scan = k.el("div", "waio-sc_rscan", page, "");
+  function to(y, ms, fn) { scan.style.transition = "top " + ms + "ms " + fn + ", opacity 400ms ease"; scan.style.top = y + "px"; }
   async function run() {
     while (true) {
       B.forEach(function (b) { b.el.classList.remove("is-on"); b.row.classList.remove("is-on"); k.show(b.path, false); });
-      k.show(status, false); scan.style.transition = "none"; scan.style.top = "50px"; scan.style.opacity = 0;
+      k.show(status, false); scan.style.transition = "none"; scan.style.top = B[0].t + "px"; scan.style.opacity = 0;
       await k.wait(900);
       for (var i = 0; i < B.length; i++) {
         var b = B[i];
-        scan.style.transition = "top 900ms cubic-bezier(.6,0,.2,1), opacity 400ms ease"; scan.style.opacity = 1; scan.style.top = (b.t + b.h / 2) + "px";
-        await k.wait(950);
+        // glide to the top of the block, then read down through it
+        scan.style.opacity = 1; to(b.t, 520, "cubic-bezier(.6,0,.2,1)");
+        await k.wait(540);
+        to(b.t + b.h, 760, "cubic-bezier(.4,0,.6,1)");
+        await k.wait(780);
         b.el.classList.add("is-on"); k.show(b.path);
-        await k.packet(b.path, 800);
+        await k.packet(b.path, 700);
         b.row.classList.add("is-on");
-        await k.wait(500);
+        await k.wait(360);
       }
       scan.style.opacity = 0;
       k.show(status);
@@ -1662,6 +1669,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.2"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.3"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -98,6 +98,8 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
   for (const [x, y] of gp) { if (globe.split(x).length !== 2) throw new Error('globe patch: ' + x); globe = globe.split(x).join(y); }
   js = cut(js, '// Globe.', '// Pipeline.', globe);
 }
+// Readable scene (v0.3.3): replaced from src/waio.readable.js (no chip, even spacing, level rows, quieter reading line)
+js = cut(js, '// Readable. One page next to', '// Page wiring:', fs.readFileSync(SRC + '/waio.readable.js', 'utf8'));
 // Score widget (v0.3.1): the board port turned the attribute name data-st into a class name; restore it
 if (js.split('getAttribute("waio-sc_data-st")').length !== 2) throw new Error('score widget patch');
 js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")');
