@@ -1,4 +1,4 @@
-/*! waio.js v0.3.1 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.2 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -450,16 +450,20 @@ SCENES.globe = function (k, o) {
   var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = 1440 * dpr; cv.height = 810 * dpr;
 
-  var chip = k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, icon("globe", 16) + '<span>' + (o.chip || "Hreflang") + '</span><b>' + (o.chipValue || ((M.length + EXTRA.length) + ' markets · 0 conflicts')) + '</b>', { left: 40, top: 36 });
+  var chip = k.el("div", "waio-sc_g waio-sc_chip waio-sc_mono", k.stage, icon("globe", 16) + '<span>' + (o.chip || "Hreflang") + '</span><b>' + (o.chipValue || ((M.length + EXTRA.length) + ' markets · 0 conflicts')) + '</b>', o.chipAt ? { left: o.chipAt[0], top: o.chipAt[1] } : { left: 40, top: 36 });
   if (o.hint !== false) k.el("div", "waio-sc_hint waio-sc_mono", k.stage, "Hover a locale · drag the globe");
   if (o.label !== false) k.el("div", "waio-sc_lbl waio-sc_mono", k.stage, "<b>WAIO</b> · International SEO", { left: GX - 160, top: GY + R + 34, width: 320 });
 
-  var CT = [110, 334, 558];
+  var CT = o.ct || [110, 334, 558];
   M.forEach(function (m, i) {
     m.el = k.el("div", "waio-sc_g waio-sc_lcard", k.stage, '<div class="waio-sc_pv"></div><div class="waio-sc_mono waio-sc_code">' + m.code + '</div><div class="waio-sc_bar" style="top:118px;width:96px"></div><div class="waio-sc_bar" style="top:134px;width:72px"></div><div class="waio-sc_mono waio-sc_pth">' + m.path + '</div>', { left: CL, top: CT[i], width: 150, height: 176 });
     m.lab = k.el("div", "waio-sc_tag waio-sc_mono waio-sc_glab", k.stage, m.code + " · " + (o.tag || "Indexed"));
     m.y = CT[i] + 88;
-    m.el.addEventListener("mouseenter", function () { activate(i, true); });
+    if (o.click) {
+      m.el.setAttribute("role", "button"); m.el.setAttribute("tabindex", "0"); m.el.setAttribute("aria-pressed", "false");
+      m.el.addEventListener("click", function () { activate(i, true); });
+      m.el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(i, true); } });
+    } else m.el.addEventListener("mouseenter", function () { activate(i, true); });
   });
 
   var rot = 0, rv = 0, target = 0, act = -1, drag = null, hold = 0, pk = null, rings = [];
@@ -475,6 +479,7 @@ SCENES.globe = function (k, o) {
     if (i === act) return;
     if (act >= 0) { M[act].el.classList.remove("is-on"); k.show(M[act].lab, false); }
     act = i; var m = M[i]; m.el.classList.add("is-on");
+    if (o.click) M.forEach(function (q, j) { q.el.setAttribute("aria-pressed", j === i ? "true" : "false"); });
     target = -m.lon * Math.PI / 180 - 0.42;
     while (target - rot > Math.PI) target -= Math.PI * 2; while (target - rot < -Math.PI) target += Math.PI * 2;
     pk = { m: m, t0: performance.now() + 500, d: 1300 };
@@ -489,7 +494,7 @@ SCENES.globe = function (k, o) {
   k.fr.push(function (t, dt) {
     var now = performance.now();
     if (!drag && now > hold) { rv = rv * 0.86 + (target - rot) * 0.012; rot += rv; target += 0.0006; }
-    if (now > cycleAt) { cycleAt = now + 5200; activate((act + 1) % M.length); }
+    if (!o.click && now > cycleAt) { cycleAt = now + 5200; activate((act + 1) % M.length); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, 1440, 810);
     // sphere
     var g = ctx.createRadialGradient(GX - 90, GY - 110, 20, GX, GY, R);
@@ -1657,6 +1662,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.1"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.2"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

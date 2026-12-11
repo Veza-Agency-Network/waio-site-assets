@@ -63,6 +63,8 @@ if left: print('LINKS LEFT:', left)
 # 3b Growth globe (Steve, 11 Dec): keep the globe, relabel the data to a listed Growth service. Proposal: AI answers
 #    citing the page in each market (answer engine optimization), still labelled Sample data. Needs Steve's sign-off.
 GLOBE = {'chip': 'AI answers', 'chipValue': '3 engines · 9 markets', 'tag': 'Cited',
+         # v0.3.2: click to switch, card scale 1.08 with even 30px gaps, chip aligned to the cards
+         'click': True, 'cs': 1.08, 'ct': [119, 339, 559], 'chipAt': [96, 48],
          'markets': [{'code': 'ChatGPT', 'path': 'New York', 'lat': 40.7, 'lon': -74, 'city': 'New York'},
                      {'code': 'Perplexity', 'path': 'Berlin', 'lat': 52.5, 'lon': 13.4, 'city': 'Berlin'},
                      {'code': 'Gemini', 'path': 'Tokyo', 'lat': 35.7, 'lon': 139.7, 'city': 'Tokyo'}]}

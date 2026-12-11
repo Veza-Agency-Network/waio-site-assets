@@ -1,4 +1,4 @@
-/*! waio.css v0.3.1 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.3.2 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1574,3 +1574,17 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
   .waio_page .waio-sc_fq .waio-sc_qa.is-on button { font-size: 1.25rem; padding-top: 1.25rem; }
   .waio_page .waio-sc_fq .waio-sc_qa .waio-sc_a p { margin: 0 1rem 1.25rem 1rem; font-size: 1rem; }
 }
+
+/* T6 (v0.3.2) Growth globe: full 16:9 stage so the market column fits with even gaps, softer top and bottom fade,
+   cards at 1.08 (was 1.24), aligned chip, click to switch (no hover), no sideways nudge on the active card. */
+.waio_page:where([data-waio="growth"]) .waio_globe .waio_scene.is-embed { aspect-ratio: 16/9 !important; -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 86%,transparent 100%); mask-image: linear-gradient(180deg,transparent 0,#000 6%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0,#000 4%,#000 86%,transparent 100%) }
+.waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_lcard { scale: 1.08 }
+.waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_lcard.is-on { transform: none }
+.waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_lcard:not(.is-on):hover { border-color: rgba(201,199,255,0.6); background: rgba(30,27,70,0.9) }
+.waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_lcard:focus-visible { outline: 2px solid #a5f3fc; outline-offset: 4px }
+.waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_chip { scale: 1; translate: none }
+
+/* T7 (v0.3.2) Proof cards, all WAIO pages including the hub: no fades. Flat card fill and solid white figures
+   (the section band already carries the colour). Hover lift, border and shadow are unchanged. */
+.waio_page .waio_proof .waio_proof_card, .waio_page .waio_proof .waio_proof_card + .waio_proof_card { background: rgba(255,255,255,0.025) }
+.waio_page .waio_proof .waio_proof_value { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff }

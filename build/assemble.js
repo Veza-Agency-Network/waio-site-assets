@@ -80,6 +80,20 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
     [`'<span>Hreflang</span><b>' + (M.length + EXTRA.length) + ' markets · 0 conflicts</b>'`,
      `'<span>' + (o.chip || "Hreflang") + '</span><b>' + (o.chipValue || ((M.length + EXTRA.length) + ' markets · 0 conflicts')) + '</b>'`],
     [`m.code + " · Indexed"`, `m.code + " · " + (o.tag || "Indexed")`],
+    // v0.3.2: Growth sets the card tops (ct) and the chip position (chipAt) so the column has even gaps
+    [`var CT = [110, 334, 558];`, `var CT = o.ct || [110, 334, 558];`],
+    [`, { left: 40, top: 36 });`, `, o.chipAt ? { left: o.chipAt[0], top: o.chipAt[1] } : { left: 40, top: 36 });`],
+    // v0.3.2: click mode (Growth). Cards are buttons: click, Enter or Space picks a market; no hover switch, no auto cycle
+    [`    m.el.addEventListener("mouseenter", function () { activate(i, true); });`,
+     `    if (o.click) {
+      m.el.setAttribute("role", "button"); m.el.setAttribute("tabindex", "0"); m.el.setAttribute("aria-pressed", "false");
+      m.el.addEventListener("click", function () { activate(i, true); });
+      m.el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(i, true); } });
+    } else m.el.addEventListener("mouseenter", function () { activate(i, true); });`],
+    [`act = i; var m = M[i]; m.el.classList.add("is-on");`,
+     `act = i; var m = M[i]; m.el.classList.add("is-on");
+    if (o.click) M.forEach(function (q, j) { q.el.setAttribute("aria-pressed", j === i ? "true" : "false"); });`],
+    [`if (now > cycleAt) {`, `if (!o.click && now > cycleAt) {`],
   ];
   for (const [x, y] of gp) { if (globe.split(x).length !== 2) throw new Error('globe patch: ' + x); globe = globe.split(x).join(y); }
   js = cut(js, '// Globe.', '// Pipeline.', globe);
