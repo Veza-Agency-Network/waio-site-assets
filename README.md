@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.6: Ask WAIO orb settles smoothly: a critically damped follow in seconds (no overshoot or wobble when it returns to the ball, same speed on 60Hz and 120Hz screens) and a gentler idle surface. Scene tiles and the closing orb are unchanged. Book a Call: the divider in the hero proof pill hides on phones, where the pill wraps.
 - v0.3.5: Book a Call page (`data-waio="book"`): two-column hero with sticky glass form panel, dark HubSpot form, results cards, restyled client stories grid and FAQ. Score widget boot now skips pages without the score input.
 - v0.3.4: Edges blend into the page on every WAIO page: band sections fade their fill in and out over 160px with glows kept inside the section, dark sections start from the page colour, How it runs scene panels fade at their edges, intro statement aurora removed.
 - v0.3.3: Readable scene (hub and template pages): Illustration chip removed, page blocks 30px apart, each machine row sits level with its block so the links run straight, quieter 1px reading line that sweeps through each block (was a 2px glowing bar), FAQ block no longer picks up the FAQ section border, Readable tag in the machine panel header. Source in `src/waio.readable.js`.

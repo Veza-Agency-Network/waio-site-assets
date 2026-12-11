@@ -102,6 +102,25 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
 js = cut(js, '// Readable. One page next to', '// Page wiring:', fs.readFileSync(SRC + '/waio.readable.js', 'utf8'));
 // v0.3.5: the Score widget only boots when its URL field is there (Book a Call has a different card)
 js = js.replace('var wg = root.querySelector(".waio-sc_wg");\n  if (wg) {', 'var wg = root.querySelector(".waio-sc_wg");\n  if (wg && wg.querySelector("#u")) {');
+// v0.3.6: Ask orb settles smoothly. Opt-in "smooth" mode on MiniPresence: a critically damped
+// spring stepped in seconds (no overshoot, same on 60Hz and 120Hz screens) and a gentler idle
+// surface. Only the Ask section turns it on; scene tiles and the closing orb keep their motion.
+{
+  const mp = [
+    // gentler idle surface: 1.5% slow swell instead of a 5% ripple
+    [`r = q < 0.12 ? 0.08 * Math.cbrt(b) : 0.36 * (1 + 0.05 * Math.sin(t * 1.6 + ph * 3));`,
+     `r = q < 0.12 ? 0.08 * Math.cbrt(b) : 0.36 * (1 + (this.smooth ? 0.015 * Math.sin(t * 0.8 + ph * 2) : 0.05 * Math.sin(t * 1.6 + ph * 3)));`],
+    // critically damped follow (velocity in units per second)
+    [`    var k = (0.05 + this.q[i] * 0.04) * (this.since > this.q[i] * 0.4 ? 1 : 0.2);`,
+     `    if (this.smooth) {\n      var w0 = (5 + this.q[i] * 2) * (this.since > this.q[i] * 0.5 ? 1 : 0.45), st = Math.min(dt, 0.033);\n      for (var ax = 0; ax < 3; ax++) { var ia = i3 + ax; V[ia] += ((o[ax] - P[ia]) * w0 * w0 - 2 * w0 * V[ia]) * st; P[ia] += V[ia] * st; }\n      var vx = V[i3] * st, vy = V[i3 + 1] * st;\n    } else {\n    var k = (0.05 + this.q[i] * 0.04) * (this.since > this.q[i] * 0.4 ? 1 : 0.2);`],
+    [`    P[i3] += V[i3]; P[i3 + 1] += V[i3 + 1]; P[i3 + 2] += V[i3 + 2];\n`,
+     `    P[i3] += V[i3]; P[i3 + 1] += V[i3 + 1]; P[i3 + 2] += V[i3 + 2];\n    var vx = V[i3], vy = V[i3 + 1];\n    }\n`],
+    [`(Math.abs(V[i3]) + Math.abs(V[i3 + 1])) * 20);`, `(Math.abs(vx) + Math.abs(vy)) * (this.smooth ? 8 : 20));`],
+    // Ask turns it on
+    [`  var mp = new MiniPresence(cv, 1400);\n`, `  var mp = new MiniPresence(cv, 1400); mp.smooth = true;\n`],
+  ];
+  for (const [x, y] of mp) { if (js.split(x).length !== 2) throw new Error('presence patch: ' + x.slice(0, 60)); js = js.split(x).join(y); }
+}
 // Score widget (v0.3.1): the board port turned the attribute name data-st into a class name; restore it
 if (js.split('getAttribute("waio-sc_data-st")').length !== 2) throw new Error('score widget patch');
 js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")');

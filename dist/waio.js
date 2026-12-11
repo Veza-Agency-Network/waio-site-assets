@@ -1,4 +1,4 @@
-/*! waio.js v0.3.5 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.6 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -40,7 +40,7 @@ MiniPresence.prototype.set = function (id) { if (id !== this.id) { this.id = id;
 MiniPresence.prototype.target = function (i, t, o) {
   var a = this.a[i], b = this.b[i], q = this.q[i], id = this.id, x, y, z, br = 0.8;
   if (id === "idle" || (id === "listening" && q < 0.3) || (id === "thinking" && q < 0.25)) {
-    var ph = Math.acos(1 - 2 * a), th = b * 6.283 + t * 0.3, r = q < 0.12 ? 0.08 * Math.cbrt(b) : 0.36 * (1 + 0.05 * Math.sin(t * 1.6 + ph * 3));
+    var ph = Math.acos(1 - 2 * a), th = b * 6.283 + t * 0.3, r = q < 0.12 ? 0.08 * Math.cbrt(b) : 0.36 * (1 + (this.smooth ? 0.015 * Math.sin(t * 0.8 + ph * 2) : 0.05 * Math.sin(t * 1.6 + ph * 3)));
     if (id !== "idle") r *= q < 0.12 ? 1 : 0.32;
     x = r * Math.sin(ph) * Math.cos(th); y = r * Math.cos(ph); z = r * Math.sin(ph) * Math.sin(th); br = q < 0.12 ? 1.2 : 0.75;
   } else if (id === "listening") {
@@ -80,14 +80,21 @@ MiniPresence.prototype.frame = function (t, dt, scale) {
   var ry = this.mx * 0.5 + Math.sin(t * 0.3) * 0.1, rx = this.my * 0.3, cyr = Math.cos(ry), syr = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx);
   for (var i = 0; i < this.n; i++) {
     var i3 = i * 3; this.target(i, t, o);
+    if (this.smooth) {
+      var w0 = (5 + this.q[i] * 2) * (this.since > this.q[i] * 0.5 ? 1 : 0.45), st = Math.min(dt, 0.033);
+      for (var ax = 0; ax < 3; ax++) { var ia = i3 + ax; V[ia] += ((o[ax] - P[ia]) * w0 * w0 - 2 * w0 * V[ia]) * st; P[ia] += V[ia] * st; }
+      var vx = V[i3] * st, vy = V[i3 + 1] * st;
+    } else {
     var k = (0.05 + this.q[i] * 0.04) * (this.since > this.q[i] * 0.4 ? 1 : 0.2);
     var fx = (o[0] - P[i3]) * k, fy = (o[1] - P[i3 + 1]) * k, fz = (o[2] - P[i3 + 2]) * k;
     if (this.kick > 0.01) { var d = Math.hypot(P[i3], P[i3 + 1]) || 1; fx += P[i3] / d * this.kick * 0.02; fy += P[i3 + 1] / d * this.kick * 0.02; }
     V[i3] = V[i3] * 0.84 + fx; V[i3 + 1] = V[i3 + 1] * 0.84 + fy; V[i3 + 2] = V[i3 + 2] * 0.84 + fz;
     P[i3] += V[i3]; P[i3 + 1] += V[i3 + 1]; P[i3 + 2] += V[i3 + 2];
+    var vx = V[i3], vy = V[i3 + 1];
+    }
     var x = P[i3] * cyr + P[i3 + 2] * syr, z = -P[i3] * syr + P[i3 + 2] * cyr, y = P[i3 + 1] * cxr - z * sxr; z = P[i3 + 1] * sxr + z * cxr;
     var pr = 1 / (1 + z * 0.9), sx = cx + x * S * pr, sy = cy - y * S * pr;
-    var br = Math.min(1, o[3] * 0.95 + (Math.abs(V[i3]) + Math.abs(V[i3 + 1])) * 20);
+    var br = Math.min(1, o[3] * 0.95 + (Math.abs(vx) + Math.abs(vy)) * (this.smooth ? 8 : 20));
     ctx.globalAlpha = br; ctx.fillStyle = this.col[i];
     var r = this.sz[i] * Math.max(0.6, S / 300) * pr;
     ctx.fillRect(sx - r / 2, sy - r / 2, r, r);
@@ -1393,7 +1400,7 @@ function initAsk2(sec) {
   var WAVE = '<svg width="14" height="8" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M1 6c2.5-4 5-4 7 0s4.5 4 7 0 4.5-4 6 0" stroke="#22d3ee" stroke-width="1.8"/></svg>';
   var ARR = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>';
   var QA = qs.map(function (b) { return { el: b, q: b.lastElementChild.textContent, a: b.nextElementSibling.textContent.trim(), flow: (b.getAttribute("data-flow") || "thinking").split(","), cta: b.getAttribute("data-cta") || "", href: b.getAttribute("data-cta-href") || "/waio/book-a-call" }; });
-  var mp = new MiniPresence(cv, 1400);
+  var mp = new MiniPresence(cv, 1400); mp.smooth = true;
   function mode(id) { mp.set(id); st.lastElementChild.textContent = STATUS[id] || "Ready"; st.style.setProperty("--d", DOT[id] || "#34d399"); cv.setAttribute("aria-label", "The WAIO agent, " + (STATUS[id] || "Ready").toLowerCase()); }
   function push(cls, html) { var d = document.createElement("div"); d.className = cls; d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
   function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
@@ -1669,6 +1676,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.5"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.6"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

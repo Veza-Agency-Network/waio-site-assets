@@ -1,4 +1,4 @@
-/*! waio.css v0.3.5 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.3.6 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1683,6 +1683,7 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
   .waio_page[data-waio="book"] .waio-bk_title { font-size: 42px }
   .waio_page[data-waio="book"] .waio-bk_lead { font-size: 18px }
   .waio_page[data-waio="book"] .waio-bk_proof { flex-wrap: wrap; border-radius: 16px }
+  .waio_page[data-waio="book"] .waio-bk_rule { display: none }
   .waio_page[data-waio="book"] .waio-bk_panel { padding: 24px }
   .waio_page[data-waio="book"] .waio-bk_text { font-size: 16px }
   .waio_page[data-waio="book"] .testimonial-grid { padding: 80px 0 }
