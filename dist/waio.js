@@ -1,4 +1,4 @@
-/*! waio.js v0.2.0 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.2.1 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1453,52 +1453,52 @@ var WAIO_MOTION = (function () {
     return { destroy: function () { batch.forEach(function (t) { t.kill(); }); gsap.set(els, { clearProps: "all" }); } };
   }
 
-  // Mobile hero (v0.2.0): phones skip the three.js scene (its script is not even loaded, see the hub footer
-  // loader) and get a light 2D canvas wave instead: drifting lines in the brand gradient, no interaction.
-  // Pauses off screen; one still frame with reduced motion. Tells the copy intro when it has started.
+  // Mobile hero (v0.2.1): phones skip the three.js scene (its script is not even loaded, see the hub footer
+  // loader) and get a light wave instead: lines in the brand gradient, drawn once, moved by CSS on the
+  // compositor. No interaction; still with reduced motion. Tells the copy intro when it has started.
   var LITE_MQ = "(max-width: 767px)";
   function liteHero(root) {
     var hero = root.querySelector(".waio_hero[data-bc]");
     if (!hero || !window.matchMedia || !window.matchMedia(LITE_MQ).matches) return { destroy: function () {} };
     hero.classList.add("is-lite");
-    var cv = document.createElement("canvas"); cv.className = "waio_hero_wave"; cv.setAttribute("aria-hidden", "true");
-    hero.insertBefore(cv, hero.firstChild);
-    var ctx = cv.getContext("2d"), still = reduced(), raf = 0, vis = true, t0 = performance.now(), W = 0, H = 0;
-    var ROWS = 26, STEP = 6;
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function draw(now) {
-      var t = (now - t0) / 1000, k = still ? 1 : Math.min(1, t / 0.7); k = 1 - Math.pow(1 - k, 3);
-      ctx.clearRect(0, 0, W, H);
-      var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, "#7c3aed"); g.addColorStop(0.45, "#4d45ff"); g.addColorStop(1, "#22d3ee");
-      ctx.strokeStyle = g; ctx.lineWidth = 1;
-      var cy = H * 0.52, band = H * 0.36, tt = still ? 2 : t;
-      for (var i = 0; i < ROWS; i++) {
-        var z = i / (ROWS - 1), y0 = cy + (Math.pow(z, 1.7) - 0.35) * band, amp = 3 + 16 * z;
-        ctx.globalAlpha = k * (0.06 + 0.55 * Math.sin(z * Math.PI * 0.92));
-        ctx.beginPath();
-        for (var x = -STEP; x <= W + STEP; x += STEP) {
-          var u = x / W;
-          var y = y0 + amp * Math.sin(u * 5.2 + tt * 0.55 + i * 0.32) + amp * 0.55 * Math.sin(u * 11 - tt * 0.38 + i * 0.18) - Math.sin(u * Math.PI) * 10 * z;
-          if (x === -STEP) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    // two seamless strips, each two screens wide, drawn once; CSS slides them in opposite directions
+    // (compositor only, no per-frame JavaScript)
+    var box = document.createElement("div"); box.className = "waio_hero_wave"; box.setAttribute("aria-hidden", "true");
+    var layers = [
+      { rows: 14, z0: 0, z1: 0.55, f: [2, 5], cls: "is-back" },
+      { rows: 14, z0: 0.45, z1: 1, f: [3, 4], cls: "is-front" }
+    ].map(function (L) { var c = document.createElement("canvas"); c.className = "waio_hero_wave-layer " + L.cls; box.appendChild(c); L.cv = c; return L; });
+    hero.insertBefore(box, hero.firstChild);
+    var lastW = 0;
+    function paint() {
+      var W = box.clientWidth, H = box.clientHeight; if (!W || !H || W === lastW) return; lastW = W;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), TAU = Math.PI * 2;
+      layers.forEach(function (L) {
+        var c = L.cv, ctx = c.getContext("2d"); c.width = Math.round(W * 2 * dpr); c.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W * 2, H);
+        var g = ctx.createLinearGradient(0, 0, W * 2, 0);
+        ["#7c3aed", "#4d45ff", "#22d3ee", "#4d45ff", "#7c3aed"].forEach(function (col, i) { g.addColorStop(i / 4, col); });
+        ctx.strokeStyle = g; ctx.lineWidth = 1;
+        var cy = H * 0.52, band = H * 0.36;
+        for (var i = 0; i < L.rows; i++) {
+          var z = L.z0 + (L.z1 - L.z0) * i / (L.rows - 1), y0 = cy + (Math.pow(z, 1.7) - 0.35) * band, amp = 3 + 16 * z;
+          ctx.globalAlpha = 0.06 + 0.55 * Math.sin(z * Math.PI * 0.92);
+          ctx.beginPath();
+          for (var x = 0; x <= W * 2; x += 4) {
+            var u = x / W; // periodic over one screen width, so the strip loops without a seam
+            var y = y0 + amp * Math.sin(TAU * L.f[0] * u / 2 + i * 0.32) + amp * 0.55 * Math.sin(TAU * L.f[1] * u / 2 - i * 0.18) - (0.5 - 0.5 * Math.cos(TAU * u)) * 10 * z;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
+      });
     }
-    function loop(now) { raf = requestAnimationFrame(loop); if (vis) draw(now); }
-    size(); window.addEventListener("resize", size);
-    if (still) draw(performance.now()); else raf = requestAnimationFrame(loop);
-    var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }) : null;
-    if (io) io.observe(hero);
+    paint();
+    var ro = window.ResizeObserver ? new ResizeObserver(paint) : null; if (ro) ro.observe(box);
     // same signal the three.js scene sends, so the copy intro keeps its order (wave, mark, copy)
     window.WAIO = window.WAIO || {}; window.WAIO.heroAt = performance.now(); window.WAIO.heroPoster = false;
     window.dispatchEvent(new CustomEvent("waio:hero", { detail: { poster: false } }));
-    return { destroy: function () { cancelAnimationFrame(raf); window.removeEventListener("resize", size); if (io) io.disconnect(); cv.remove(); hero.classList.remove("is-lite"); } };
+    return { destroy: function () { if (ro) ro.disconnect(); box.remove(); hero.classList.remove("is-lite"); } };
   }
 
   // Hero intro: the copy (eyebrow, headline, text, tiles) and the logo strip blur-fade up after the wave
@@ -1595,6 +1595,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.2.0"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.2.1"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

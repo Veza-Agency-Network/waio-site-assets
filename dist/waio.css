@@ -1,4 +1,4 @@
-/*! waio.css v0.2.0 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.2.1 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1092,10 +1092,16 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
 /* 4e Lighthouse (v0.1.7): the Ask demo note meets 4.5:1 contrast */
 .waio_page .waio_ask_note { color: rgba(255,255,255,.66); }
 
-/* 4f Mobile hero (v0.2.0): 2D wave instead of the three.js scene; the WAIO mark is the static outline,
-      fading in after the wave. */
-.waio_hero.is-lite canvas:not(.waio_hero_wave) { display: none; }
-.waio_hero .waio_hero_wave { position: absolute; inset: auto 0 auto 0; top: 2.25rem; width: 100%; height: 18rem; display: block; pointer-events: none; }
+/* 4f Mobile hero (v0.2.1): no three.js on phones. Two wave strips drawn once by waio.js, slid by CSS
+      (transform only, so the compositor does the work); the WAIO mark is the static outline. */
+.waio_hero.is-lite canvas:not(.waio_hero_wave-layer) { display: none; }
+.waio_hero .waio_hero_wave { position: absolute; left: 0; right: 0; top: 2.25rem; height: 18rem; overflow: hidden; pointer-events: none; animation: waio-liteIn 700ms cubic-bezier(.22,1,.36,1) both; }
+.waio_hero .waio_hero_wave-layer { position: absolute; left: 0; top: 0; width: 200%; height: 100%; display: block; will-change: transform; }
+.waio_hero_wave-layer.is-back { opacity: .8; animation: waio-liteSlideA 26s linear infinite; }
+.waio_hero_wave-layer.is-front { animation: waio-liteSlideB 18s linear infinite; }
+@keyframes waio-liteSlideA { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes waio-liteSlideB { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes waio-liteIn { from { opacity: 0; } to { opacity: 1; } }
 .waio_hero.is-lite .waio_hero_poster { display: flex; padding-top: 4.5rem; }
 .waio_hero.is-lite .waio_hero_poster svg { width: 84%; filter: drop-shadow(0 0 18px rgba(124,58,237,.4)); animation: waio-liteMark 700ms cubic-bezier(.22,1,.36,1) 200ms both; }
 @keyframes waio-liteMark { from { opacity: 0; transform: translateY(8px); } to { opacity: .9; transform: none; } }
@@ -1195,7 +1201,7 @@ html.waio-intro .waio_page .waio_hero_content > *, html.waio-js .waio_page .waio
   .site-nav { transition: none; }
   html.waio-intro .waio_hero_content > *, html.waio-intro .waio_logos { opacity: 1; }
   .waio_offers_link-flow { animation: none; opacity: 0; }
-  .waio_hero.is-lite .waio_hero_poster svg { animation: none; }
+  .waio_hero.is-lite .waio_hero_poster svg, .waio_hero .waio_hero_wave, .waio_hero .waio_hero_wave-layer { animation: none; }
   html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
   .waio_motion-toggle { display: none; }
 }
