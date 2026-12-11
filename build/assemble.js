@@ -81,6 +81,49 @@ const sliderPatches = [
    'window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onCancel);'],
 ];
 for (const [a, b] of sliderPatches) { const n = js.split(a).length - 1; if (n !== 1) throw new Error('slider patch matched ' + n + 'x: ' + a.slice(0, 60)); js = js.split(a).join(b); }
+// Three stages (v0.1.3): the card column stays put; an elbow connector runs from each plane's corner
+// to its card's header, and the active one lights up. Redrawn from the live layout every frame while
+// a card opens or closes, and on resize.
+const ofsPatches = [
+  ['    col.style.transform = "translateY(" + (Y[a] - HEAD - a * STEP) + "px)";\n    lead.style.top = Y[a] + "px";\n',
+   '    col.style.transform = ""; links(a); follow();\n'],
+  ['  function pulse(i) { var p = planes[i];',
+   `  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), paths = [], dots = [], flow = document.createElementNS(NS, "path"), act = -1, fr = 0, until = 0;
+  svg.setAttribute("class", "waio_offers_links"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  planes.forEach(function (p, i) {
+    var g = document.createElementNS(NS, "path"); g.setAttribute("class", "waio_offers_link"); svg.appendChild(g); paths.push(g);
+    var d0 = document.createElementNS(NS, "circle"), d1 = document.createElementNS(NS, "circle");
+    [d0, d1].forEach(function (d) { d.setAttribute("r", "2.5"); d.setAttribute("class", "waio_offers_link-dot"); svg.appendChild(d); }); dots.push([d0, d1]);
+  });
+  flow.setAttribute("class", "waio_offers_link-flow"); flow.setAttribute("pathLength", "100"); svg.appendChild(flow);
+  var box = col.parentNode; box.insertBefore(svg, col);
+  function links(a) {
+    if (a !== undefined) act = a;
+    var on = getComputedStyle(col).position === "absolute"; svg.style.display = on ? "" : "none"; if (!on) return;
+    var R = box.getBoundingClientRect(), hd = box.querySelector(".waio_offers_head");
+    col.style.top = ((hd ? hd.offsetHeight : 96) + 32) + "px";
+    svg.setAttribute("viewBox", "0 0 " + R.width + " " + R.height); svg.setAttribute("width", R.width); svg.setAttribute("height", R.height);
+    var cl = col.getBoundingClientRect().left - R.left;
+    planes.forEach(function (p, i) {
+      var pr = p.getBoundingClientRect(), tg = cards[i].querySelector(".waio_offers_toggle").getBoundingClientRect();
+      var sx = pr.right - R.left + 6, sy = pr.top + pr.height / 2 - R.top, ty = tg.top + tg.height / 2 - R.top, ex = cl - 6;
+      var mx = sx + Math.min(26, (ex - sx) * 0.3), nx = Math.min(ex - 14, mx + Math.min(40, Math.abs(ty - sy) * 0.35 + 10));
+      var d = "M" + sx + " " + sy + "H" + mx + "L" + nx + " " + ty + "H" + ex;
+      paths[i].setAttribute("d", d); paths[i].classList.toggle("is-on", i === act);
+      dots[i][0].setAttribute("cx", sx); dots[i][0].setAttribute("cy", sy); dots[i][1].setAttribute("cx", ex); dots[i][1].setAttribute("cy", ty);
+      dots[i].forEach(function (c) { c.classList.toggle("is-on", i === act); });
+      if (i === act) flow.setAttribute("d", d);
+    });
+  }
+  // keep the lines on the cards while the open card grows and the one closing shrinks (700ms)
+  function follow() { until = performance.now() + 900; if (fr) return; (function step() { links(); fr = performance.now() < until ? requestAnimationFrame(step) : 0; })(); }
+  window.addEventListener("resize", follow);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { links(); }); ro.observe(col); ro.observe(box); }
+  function pulse(i) { var p = planes[i];`],
+  ['  return { destroy: function () { clearInterval(tm); if (io) io.disconnect(); } };\n}\n\n// ---- v99: Ask WAIO.',
+   '  return { destroy: function () { clearInterval(tm); if (io) io.disconnect(); if (ro) ro.disconnect(); window.removeEventListener("resize", follow); cancelAnimationFrame(fr); svg.remove(); } };\n}\n\n// ---- v99: Ask WAIO.'],
+];
+for (const [a, b] of ofsPatches) { const n = js.split(a).length - 1; if (n !== 1) throw new Error('offers patch matched ' + n + 'x: ' + a.slice(0, 60)); js = js.split(a).join(b); }
 const core = `/*! waio.js v${VERSION} · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */

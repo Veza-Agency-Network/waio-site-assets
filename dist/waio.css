@@ -1,4 +1,4 @@
-/*! waio.css v0.1.2 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
+/*! waio.css v0.1.3 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-11
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1054,6 +1054,24 @@ html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
 .waio_hero.is-poster canvas { display: none; }
 .waio_hero_poster svg { width: min(78%, 62rem); height: auto; opacity: .9; filter: drop-shadow(0 0 30px rgba(124,58,237,.45)); }
 
+/* 4b Three stages (v0.1.3): the card column stays put; elbow connectors from each plane to its card,
+      the active one lit; the open card takes the gradient treatment. Lines are drawn by waio.js. */
+.waio_page .waio_offers_leader { display: none; }
+.waio_page .waio_offers_stack { transition: none; }
+.waio_offers_links { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.waio_offers_link { fill: none; stroke: rgba(255,255,255,.2); stroke-width: 1; transition: stroke 500ms ease, stroke-width 500ms ease; }
+.waio_offers_link.is-on { stroke: var(--_waio---color--lavender, #8f8bff); stroke-width: 1.5; filter: drop-shadow(0 0 6px rgba(124,58,237,.85)); }
+.waio_offers_link-dot { fill: rgba(255,255,255,.35); transition: fill 500ms ease; }
+.waio_offers_link-dot.is-on { fill: #fff; }
+.waio_offers_link-flow { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 100; stroke-dashoffset: 6; filter: drop-shadow(0 0 4px rgba(165,243,252,.9)); animation: waio-ofFlow 2.4s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes waio-ofFlow { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -100; } }
+.waio_page .waio_offers_item::before { background: linear-gradient(140deg, #fff, rgba(196,181,253,.6) 45%, var(--_waio---color--cyan-soft, #a5f3fc)); }
+.waio_page .waio_offers_item::after { background: linear-gradient(140deg, rgba(77,69,255,.95) 0%, rgba(124,58,237,.78) 30%, rgba(24,20,62,.94) 62%, rgba(10,52,62,.9) 100%); }
+.waio_page .waio_offers_item.is-on { box-shadow: 0 0 44px -8px rgba(124,58,237,.6), 0 40px 90px -40px rgba(77,69,255,.9); }
+.waio_page .waio_offers_item.is-on .waio_offers_layer { color: rgba(255,255,255,.72); }
+.waio_page .waio_offers_item.is-on .waio_offers_desc { color: rgba(255,255,255,.88); }
+.waio_page .waio_offers_item.is-on .waio_button { background: var(--_waio---color--blue, #2820ff); border-color: rgba(196,190,255,.55); }
+
 /* 5 Responsive ------------------------------------------------------------- */
 @media (max-width: 1180px) {
   .waio_page .waio_proof .waio_proof_value { font-size: var(--_waio---type--figure, 3rem); }
@@ -1147,6 +1165,7 @@ html.waio-js .waio_page [data-waio-reveal] { opacity: 0; }
 /* 6 Reduced motion: end states, no loops ----------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .site-nav { transition: none; }
+  .waio_offers_link-flow { animation: none; opacity: 0; }
   html.waio-js .waio_page [data-waio-reveal] { opacity: 1; }
   .waio_motion-toggle { display: none; }
 }
