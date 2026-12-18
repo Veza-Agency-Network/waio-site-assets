@@ -302,3 +302,52 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 .waio-sc_hero.is-score .waio_grid:has(.waio-sc_launch) .waio_body.is-score-lead { max-width: 40ch }
 .waio-sc_hero.is-score .waio-sc_launch { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 32px }
 .waio-sc_hero.is-score .waio-sc_launch-note { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.56) }
+
+/* v0.3.16 (18 Dec) ------------------------------------------------------------------------------ */
+/* Liquid glass sub nav: frosted bar, specular top edge, lavender to cyan hairline, glass chip for the current page.
+   The scroll pill keeps its shape and gets the same glass with a gradient rim. */
+.waio_page .waio_subnav {
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.015) 55%, rgba(255,255,255,.035)), rgba(8,8,22,.46);
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 12px 32px -20px rgba(0,0,0,.85);
+}
+.waio_page .waio_subnav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(171,167,255,.55) 22%, rgba(255,255,255,.22) 50%, rgba(34,211,238,.45) 78%, transparent);
+}
+.waio_page .waio_subnav nav a { transition: color 300ms ease, background 300ms ease, box-shadow 300ms ease; }
+.waio_page .waio_subnav nav a:hover { background: rgba(255,255,255,.05); }
+.waio_page .waio_subnav nav a.is-current {
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.07), 0 6px 18px -10px rgba(40,32,255,.7);
+}
+.waio_page.is-nav-pill .waio_subnav {
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, rgba(34,32,66,.56), rgba(10,10,26,.5)) padding-box,
+              linear-gradient(135deg, rgba(171,167,255,.6), rgba(255,255,255,.08) 42%, rgba(34,211,238,.45)) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 50px -18px rgba(0,0,0,.9), 0 0 42px -20px rgba(40,32,255,.65);
+}
+.waio_page.is-nav-pill .waio_subnav::after { display: none; }
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .waio_page .waio_subnav { background: rgba(8,8,22,.94); }
+  .waio_page.is-nav-pill .waio_subnav { background: linear-gradient(180deg, #1c1a38, #0a0a1a) padding-box, linear-gradient(135deg, rgba(171,167,255,.6), rgba(255,255,255,.08) 42%, rgba(34,211,238,.45)) border-box; }
+}
+
+/* Slim WAIO band (WAIO / Footer Slim, root [data-slim]) as the last child of .waio_page, above the company footer */
+.waio_footer[data-slim] { padding: 56px 0 44px; border-top: 1px solid var(--line, rgba(255,255,255,.09)); }
+.waio_footer[data-slim] .waio_footer_glow { bottom: -380px; opacity: .9; }
+.waio_footer[data-slim] .waio_footer_top { align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line, rgba(255,255,255,.09)); }
+.waio_footer[data-slim] .waio_footer_tagline { margin-top: 14px; font-size: 22px; }
+.waio_footer[data-slim] .waio_footer_cols { display: block; padding: 22px 0 0; }
+.waio_footer[data-slim] .waio_footer_cols > div { display: flex; align-items: center; gap: 28px; }
+.waio_footer[data-slim] .waio_footer_heading { margin: 0; }
+.waio_footer[data-slim] .waio_footer_nav { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+@media (max-width: 767px) {
+  .waio_footer[data-slim] { padding: 44px 0 36px; }
+  .waio_footer[data-slim] .waio_footer_top { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .waio_footer[data-slim] .waio_footer_cta { flex-wrap: wrap; }
+  .waio_footer[data-slim] .waio_footer_cols > div { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .waio_footer[data-slim] .waio_footer_nav { gap: 10px 22px; }
+}
