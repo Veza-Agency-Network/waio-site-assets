@@ -365,7 +365,7 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 /* Fit check: links in the reason text */
 .waio_page .waio_fit_line a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 /* Ask answers: links inside the answer text */
-.waio_page .waio-sc_tx > span a { display: inline; margin: 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.waio_page .waio-sc_tx > span a { display: inline; margin: 0; font-size: inherit; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 /* Growth: "See how WAIO Growth is measured" lands below the sticky navs */
 .waio_page #measured { scroll-margin-top: 9rem; }
 /* Steps on tablet: titles wrap instead of being cut off */
@@ -465,3 +465,8 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 }
 @media (prefers-reduced-motion:reduce){.waio_page .waio_main .waio_proof.is-glass .waio_proof_card,.waio_page .waio_main .waio_proof.is-glass .waio_proof_card::before{transition:none}}
 
+/* v0.3.17, phones: arrows sit beside the picture, clear of the slide text and link; picture captions are unreadable at this size and the step list repeats them */
+@media (max-width: 767px) {
+  .waio_page .waio_disciplines_arrows { align-items: flex-end; padding-bottom: 4.5rem; }
+  .waio_page .waio-sc_stl { display: none; }
+}

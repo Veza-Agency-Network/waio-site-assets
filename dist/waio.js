@@ -1686,6 +1686,15 @@ var WAIO_MOTION = (function () {
   function init(root) {
     var ks = [], hero = null;
     current(root);
+    // in-page links: Webflow's own scroll ignores the sticky navs, so land on the section heading below them (v0.3.17)
+    root.querySelectorAll('.waio_main a[href^="#"]').forEach(function (l) {
+      var id = l.getAttribute("href").slice(1), t = id && document.getElementById(id); if (!t) return;
+      l.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        var sec = t.closest(".waio_section"), h = (sec && sec.querySelector("h2")) || t;
+        window.scrollTo({ top: h.getBoundingClientRect().top + window.pageYOffset - 176, behavior: reduced() ? "auto" : "smooth" });
+      }, true);
+    });
     // how it runs: on phones the steps are a swipe row; make it a labelled, keyboard-scrollable region
     if (window.matchMedia && window.matchMedia(LITE_MQ).matches) root.querySelectorAll(".waio_steps, .waio-sc_stp[data-stp]").forEach(function (st) {
       st.setAttribute("role", "region"); st.setAttribute("aria-label", "How it runs, four steps"); st.setAttribute("tabindex", "0");
