@@ -203,6 +203,16 @@ js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")')
 // Six disciplines slider (v0.2.3): the board's slider is replaced by src/waio.slider.js (Swiper for drag and
 // swipe, board cross-fade for tabs and arrows). Replaces the v0.1.2/v0.2.2 patches to the old slider.
 js = cut(js, 'function initSlider(root) {', 'function initFit2(root) {', fs.readFileSync(SRC + '/waio.slider.js', 'utf8'));
+// v0.3.19: fit check on phones, one question at a time (src/waio.fit.js)
+js = js.replace('function initFit2(root) {', () => fs.readFileSync(SRC + '/waio.fit.js', 'utf8') + '\nfunction initFit2(root) {');
+{
+  const f = 'ks.push(safe(function () { return initFit(f); }));';
+  if (js.split(f).length !== 2) throw new Error('fit steps wiring');
+  js = js.replace(f, f + ' safe(function () { return initFitSteps(f); });');
+  const m = 'T.b + " mismatch" : "")';
+  if (js.split(m).length !== 2) throw new Error('mismatch plural');
+  js = js.replace(m, 'T.b + (T.b > 1 ? " mismatches" : " mismatch") : "")');
+}
 // Three stages (v0.1.3): the card column stays put; an elbow connector runs from each plane's corner
 // to its card's header, and the active one lights up. Redrawn from the live layout every frame while
 // a card opens or closes, and on resize.

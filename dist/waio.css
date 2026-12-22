@@ -1,4 +1,4 @@
-/*! waio.css v0.3.18 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
+/*! waio.css v0.3.19 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1942,3 +1942,103 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 /* Pictures: no blur while parts fade in. An animated blur inside the scaled stage crashes Safari's engine (found on the Agents hero, 22 Dec) */
 .waio_page .waio_scene :is(div, span, a, b, em, i, button) { -webkit-filter: none !important; filter: none !important; }
 @media (max-width: 767px) { .waio_page .waio_statement_aurora { -webkit-filter: none; filter: none; animation: none; } }
+
+/* ===== v0.3.19: one phone scale for every WAIO page (767px and below) =====
+   Page title and closing CTA 34-40px, section heading 28-32px, card and step heading 20-22px, body 16px.
+   Every section 56px top and bottom, 32px from heading to content. Desktop and tablet are unchanged. */
+@media (max-width: 767px) {
+  .waio_page { --waio-m-h1: clamp(2.125rem, 9.4vw, 2.5rem); --waio-m-h2: clamp(1.75rem, 7.6vw, 2rem); --waio-m-h3: 1.375rem; --waio-m-h4: 1.25rem; --waio-m-section: 3.5rem; --waio-m-gap: 2rem; }
+
+  /* type */
+  .waio_page .waio_main :is(.waio_hero_content h1, .waio-sc_hero .waio_heading-display, .waio_cta_head h2) { font-size: var(--waio-m-h1) !important; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  .waio_page .waio_main :is(.waio_heading-h2:not(.waio_slide_title), .testimonial-grid_heading) { font-size: var(--waio-m-h2) !important; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  .waio_page .waio_main .waio_slide_title { font-size: 1.5rem; line-height: 1.15; }
+  .waio_page .waio_main :is(.waio_heading-h3, .waio_run-step_title) { font-size: var(--waio-m-h3) !important; line-height: 1.25; }
+  .waio_page .waio_main .waio-sc_svh, .waio_page .waio_main .waio-sc_svh :not(.waio-sc_mono, .waio_eyebrow, svg, svg *) { font-size: var(--waio-m-h4); line-height: 1.3; }
+  .waio_page .waio_main .waio_statement { font-size: 1.25rem; line-height: 1.45; }
+  .waio_page .waio_main .waio_proof .waio_proof_value { font-size: 2.5rem !important; }
+
+  /* spacing */
+  .waio_page .waio_main > .waio_section:not(.is-plain), .waio_page .waio_main > .testimonial-grid { padding-top: var(--waio-m-section) !important; padding-bottom: var(--waio-m-section) !important; }
+  .waio_page .waio_main > .waio-sc_hero:not(.waio-bk_hero) { padding-top: 3.5rem; }
+  .waio_page .waio_main > .waio-sc_hero.is-score { padding-bottom: 2.5rem; }
+  .waio_page .waio_main .waio-sc_hero .waio-sc_vis { margin-top: 2.5rem; }
+  .waio_page .waio_main :is(.waio_proof, .waio_grid.is-covers, .waio-sc_stp, .waio_fit_console, .waio_disciplines_stage) { margin-top: var(--waio-m-gap) !important; }
+  .waio_page .waio_main .testimonial-grid_header { margin-bottom: var(--waio-m-gap); }
+  .waio_page .waio_main :is(.waio_runs_scene, .waio_steps) { margin-top: 1.5rem; }
+  .waio_page .waio_main .waio_grid.is-covers { row-gap: 1.5rem; }
+  .waio_page .waio_main .waio_grid:first-child .waio_heading-h2.is-spaced:first-child { margin-top: 0; }
+
+  /* one left edge: only the page title and the closing CTA are centred */
+  .waio_page .waio_main :is(.waio_disciplines_head, .waio_runs_head) { align-items: flex-start; text-align: left; margin-left: 0; margin-right: 0; }
+  .waio_page .waio_main :is(.waio_disciplines_head, .waio_runs_head) > * { margin-left: 0; margin-right: 0; text-align: left; }
+  .waio_page .waio_main .waio_disciplines_action { justify-content: flex-start; }
+  .waio_page .waio_main .waio_runs_visual { margin-top: 1rem; }
+
+  /* result cards hold their content, no empty middle */
+  .waio_page .waio_main .waio_proof .waio_proof_card { min-height: 0 !important; padding: 1.5rem !important; grid-template-rows: none !important; }
+  .waio_page .waio_main .waio_proof { gap: .75rem; }
+  .waio_page .waio_main .waio_proof.is-glass .waio_proof_card .waio_proof_value { margin-top: 1rem; }
+  .waio_page .waio_main .waio-sc_stp[data-stp] .waio-sc_st4, .waio_page .waio_main .waio-sc_stp[data-stp] .waio-sc_st4.is-on { min-height: 0; }
+
+  /* Ask WAIO: shorter picture, so the questions come sooner */
+  .waio_page .waio_main .is-presence canvas { height: 9rem; min-height: 9rem; }
+  .waio_page .waio_main .waio_ask_grid { row-gap: .75rem; }
+
+  /* sub nav: tabs fade out on both sides instead of being cut */
+  .waio_page .waio_subnav { gap: .25rem; }
+  .waio_page .waio_subnav nav { padding-left: .75rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 85%, transparent); }
+
+  /* slim footer band: line, then the two actions together */
+  .waio_page .waio_footer[data-slim] .waio_footer_cta { gap: .875rem 1.25rem; }
+  .waio_page .waio_footer[data-slim] .waio_footer_cta > .waio_body-small { flex: 0 0 100%; }
+}
+
+/* Fit check on phones: answers are separate, full-width rows with a radio mark (also without the script) */
+@media (max-width: 767px) {
+  .waio_page [data-fit] .waio_fit_options { container-type: normal; grid-template-columns: minmax(0, 1fr); gap: .625rem; padding: 0; border: 0; background: none; }
+  .waio_page [data-fit] .waio_fit_option { display: flex; align-items: center; gap: .875rem; min-height: 3.5rem; padding: .875rem 1rem; border: 1px solid rgba(255,255,255,.12); border-radius: .875rem; background-color: rgba(255,255,255,.04); color: rgba(255,255,255,.9); font-size: 1.0625rem; line-height: 1.3; text-align: left; transition: background-color 200ms ease, border-color 200ms ease; -webkit-tap-highlight-color: transparent; }
+  .waio_page [data-fit] .waio_fit_option::before { content: ""; box-sizing: border-box; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.34); transition: border 160ms ease; }
+  .waio_page [data-fit] .waio_fit_option:is(.is-good, .is-bad) { border-color: transparent; color: #fff; }
+  .waio_page [data-fit] .waio_fit_option.is-good::before { border: 6px solid var(--_waio---color--purple-soft, #c084fc); background: #0c0b24; }
+  .waio_page [data-fit] .waio_fit_option.is-bad::before { border: 6px solid #ff8a65; background: #0c0b24; }
+  .waio_page [data-fit] .waio_fit_ask { font-size: var(--waio-m-h3); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; }
+  .waio_page [data-fit] .waio_fit_ask:focus, .waio_page [data-fit] .waio_fit_verdict:focus { outline: none; }
+
+  /* one question at a time */
+  .waio_page .waio_fit_console.is-steps { display: flex; flex-direction: column; min-height: 22.5rem; }
+  .waio_page [data-fit] .waio_fit_console.is-steps > .waio_fit_steps { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .75rem; row-gap: .75rem; padding: 1.25rem 1.25rem 0; }
+  .waio_page .waio_fit_count { grid-column: 2; min-height: 2.75rem; display: flex; align-items: center; font: 400 .9375rem/1.3 var(--_waio---font--sans, "Neue Montreal"), Inter, Arial, sans-serif; color: rgba(255,255,255,.72); }
+  .waio_page .waio_fit_back { grid-column: 1; width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.05); color: #fff; cursor: pointer; }
+  .waio_page .waio_fit_back[hidden] { display: none; }
+  .waio_page .waio_fit_back[hidden] + .waio_fit_count { grid-column: 1 / -1; }
+  .waio_page .waio_fit_back:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .waio_page .waio_fit_progress { grid-column: 1 / -1; grid-row: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .375rem; }
+  .waio_page .waio_fit_progress i { height: .25rem; border-radius: .25rem; background: rgba(255,255,255,.12); transition: background 300ms ease; }
+  .waio_page .waio_fit_progress i.is-now { background: rgba(255,255,255,.5); }
+  .waio_page .waio_fit_progress i.is-good { background: linear-gradient(90deg, var(--_waio---color--cyan, #22d3ee), var(--_waio---color--purple, #a855f7)); }
+  .waio_page .waio_fit_progress i.is-bad { background: #ff8a65; }
+  .waio_page .is-steps .waio_fit_tag, .waio_page .is-steps .waio_fit_question { display: none; }
+  .waio_page .is-steps .waio_fit_question.is-current { display: flex; gap: 1.25rem; padding: .75rem 1.25rem 1.5rem; animation: waio-fitStep 320ms cubic-bezier(.22,1,.36,1) both; }
+  .waio_page .is-steps.is-done .waio_fit_question { display: none; }
+  .waio_page .is-steps .waio_fit_readout { display: none; }
+  .waio_page .is-steps.is-done .waio_fit_readout { display: flex; flex: 1; border: 0; animation: waio-fitStep 420ms cubic-bezier(.22,1,.36,1) both; }
+  .waio_page .is-steps .waio_fit_signal { height: 6rem; }
+  .waio_page .is-steps :is(.waio_fit_signal-label, .waio_fit_status), .waio_page [data-fit] .is-steps .waio_fit_output > div:first-child { display: none; }
+  .waio_page [data-fit] .is-steps .waio_fit_output { padding: .5rem 1.25rem 1.5rem; gap: .875rem; }
+  .waio_page [data-fit] .is-steps .waio_fit_verdict { font-size: var(--waio-m-h2); line-height: 1.12; }
+  .waio_page [data-fit] .is-steps .waio_fit_why { display: grid; gap: .75rem; }
+  .waio_page [data-fit] .is-steps .waio_fit_why p { max-width: none; font-size: 1rem; }
+  .waio_page [data-fit] .is-steps .waio_fit_actions { margin-top: auto; padding-top: .75rem; }
+}
+@keyframes waio-fitStep { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .waio_page .is-steps .waio_fit_question.is-current, .waio_page .is-steps.is-done .waio_fit_readout { animation: none; } }
+@media (max-width: 767px) {
+  .waio_page .waio_main .waio-sc_hero[data-p="P2"] .waio-sc_sub { margin-top: 0; }
+  .waio_page .waio_main .testimonial-grid_header .testimonial-grid_heading { margin-top: 0; }
+  .waio_page .waio_main .waio_proof.is-n4 .waio_proof_card { row-gap: 0 !important; }
+  .waio_page .waio_subnav { gap: .5rem; }
+  .waio_page .waio_subnav nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 85%, transparent); }
+  .waio_page.is-nav-pill .waio_subnav { gap: .25rem; }
+}
+@media (max-width: 385px) { .waio_page .waio_main .waio_slider_tabs .waio_slider_tab { padding-left: .5625rem; padding-right: .5625rem; font-size: .8125rem; } }
