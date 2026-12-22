@@ -2041,4 +2041,4 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page .waio_subnav nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 85%, transparent); }
   .waio_page.is-nav-pill .waio_subnav { gap: .25rem; }
 }
-@media (max-width: 385px) { .waio_page .waio_main .waio_slider_tabs .waio_slider_tab { padding-left: .5625rem; padding-right: .5625rem; font-size: .8125rem; } }
+@media (max-width: 385px) { .waio_page .waio_main .waio_slider_tabs .waio_slider_tab { padding-left: .4375rem; padding-right: .4375rem; font-size: .8125rem; } }
