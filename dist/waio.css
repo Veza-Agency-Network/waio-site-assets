@@ -1,4 +1,4 @@
-/*! waio.css v0.3.20 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
+/*! waio.css v0.3.21 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1790,22 +1790,16 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page.is-nav-pill .waio_subnav { background: linear-gradient(180deg, #1c1a38, #0a0a1a) padding-box, linear-gradient(135deg, rgba(171,167,255,.6), rgba(255,255,255,.08) 42%, rgba(34,211,238,.45)) border-box; }
 }
 
-/* Slim WAIO band (WAIO / Footer Slim, root [data-slim]) as the last child of .waio_page, above the company footer */
-.waio_footer[data-slim] { padding: 56px 0 44px; border-top: 1px solid var(--line, rgba(255,255,255,.09)); }
-.waio_footer[data-slim] .waio_footer_glow { bottom: -380px; opacity: .9; }
-.waio_footer[data-slim] .waio_footer_top { align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line, rgba(255,255,255,.09)); }
-.waio_footer[data-slim] .waio_footer_tagline { margin-top: 14px; font-size: 22px; }
-.waio_footer[data-slim] .waio_footer_cols { display: block; padding: 22px 0 0; }
-.waio_footer[data-slim] .waio_footer_cols > div { display: flex; align-items: center; gap: 28px; }
-.waio_footer[data-slim] .waio_footer_heading { margin: 0; }
-.waio_footer[data-slim] .waio_footer_nav { display: flex; flex-wrap: wrap; gap: 10px 28px; }
-@media (max-width: 767px) {
-  .waio_footer[data-slim] { padding: 44px 0 36px; }
-  .waio_footer[data-slim] .waio_footer_top { flex-direction: column; align-items: flex-start; gap: 22px; }
-  .waio_footer[data-slim] .waio_footer_cta { flex-wrap: wrap; }
-  .waio_footer[data-slim] .waio_footer_cols > div { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .waio_footer[data-slim] .waio_footer_nav { gap: 10px 22px; }
-}
+/* Slim WAIO band (WAIO / Footer Slim, root [data-slim]): v0.3.21, one line that signs off the page. Logo and tagline only, no links,
+   no border, no glow, same background as the page, so the company footer below is the only footer. */
+.waio_footer[data-slim] { padding: 1.25rem 0; border: 0; background: none; }
+/* the closing CTA fades to this shade, so the band carries it on without a visible edge */
+.waio_page:has(.waio_cta) .waio_footer[data-slim] { background: #030309; }
+.waio_footer[data-slim] .waio_footer_glow { display: none; }
+.waio_footer[data-slim] .waio_footer_top { display: block; padding: 0; border: 0; }
+.waio_footer[data-slim] .waio_footer_top > div { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.waio_footer[data-slim] .waio_footer_logo { flex: none; height: 1.125rem; }
+.waio_page .waio_footer[data-slim] .waio_footer_tagline { margin: 0; font-size: .875rem; line-height: 1.3; letter-spacing: 0; color: rgba(255,255,255,.6); }
 
 /* ===== v0.3.17: launch fixes (Collin, 22 Dec 2026) ===== */
 /* Overview hero: headline and text no wider than the two buttons (2 x 340 + 16) */
@@ -1989,9 +1983,6 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page .waio_subnav { gap: .25rem; }
   .waio_page .waio_subnav nav { padding-left: .75rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 .75rem, #000 85%, transparent); }
 
-  /* slim footer band: line, then the two actions together */
-  .waio_page .waio_footer[data-slim] .waio_footer_cta { gap: .875rem 1.25rem; }
-  .waio_page .waio_footer[data-slim] .waio_footer_cta > .waio_body-small { flex: 0 0 100%; }
 }
 
 /* Fit check on phones: answers are separate, full-width rows with a radio mark (also without the script) */

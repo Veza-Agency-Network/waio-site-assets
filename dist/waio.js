@@ -1,4 +1,4 @@
-/*! waio.js v0.3.20 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.21 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -1546,12 +1546,12 @@ var WAIO_MOTION = (function () {
 
   // Scroll reveal. Headings rise out of a soft blur (opacity 0, blur 14px, 28px down);
   // eyebrows, body copy and buttons follow with a lighter version; the large blocks
-  // (slider, proof, offers, steps, fit check, Ask, footer columns) ease into view.
+  // (slider, proof, offers, steps, fit check, Ask) ease into view.
   // Hero copy is excluded: it is the LCP and must paint at once.
   var HEAD = [".waio_section .waio_heading-h2", ".waio_section .waio_heading-display", ".waio_cta_head"];
-  var COPY = [".waio_section .waio_eyebrow", ".waio_section .waio_body", ".waio_section .waio_button", ".waio_footer_top"];
+  var COPY = [".waio_section .waio_eyebrow", ".waio_section .waio_body", ".waio_section .waio_button"];
   var BLOCK = [".waio_slider_viewport", ".waio_slider_tabs", ".waio_proof_card", ".waio_offers", ".waio_runs_visual",
-    ".waio_step", ".waio_fit_console", ".waio_ask_grid", ".waio_footer_cols"];
+    ".waio_step", ".waio_fit_console", ".waio_ask_grid"];
   var REVEAL = HEAD.concat(COPY, BLOCK).join(",");
   var FROM = {
     head:  { autoAlpha: 0, y: 28, filter: "blur(14px)", transition: "none" },
@@ -1779,6 +1779,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.20"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.21"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
