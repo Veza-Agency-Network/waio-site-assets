@@ -1,4 +1,4 @@
-/*! waio.css v0.3.16 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-18
+/*! waio.css v0.3.17 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1806,3 +1806,117 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_footer[data-slim] .waio_footer_cols > div { flex-direction: column; align-items: flex-start; gap: 14px; }
   .waio_footer[data-slim] .waio_footer_nav { gap: 10px 22px; }
 }
+
+/* ===== v0.3.17: launch fixes (Collin, 22 Dec 2026) ===== */
+/* Overview hero: headline and text no wider than the two buttons (2 x 340 + 16) */
+@media (min-width: 768px) { .waio_page[data-waio="hub"] .waio_hero_content h1, .waio_page[data-waio="hub"] .waio_hero_content .waio_body { max-width: 43.5rem; } }
+/* Slim band: same container as the company footer below it (1360px wide, 40px side padding, 16px from tablet down) */
+.waio_page .waio_footer[data-slim] .waio_container { max-width: 90rem; padding-left: 2.5rem; padding-right: 2.5rem; }
+@media (max-width: 991px) { .waio_page .waio_footer[data-slim] .waio_container { padding-left: 1rem; padding-right: 1rem; } }
+/* Agents: the three cards stack on phones */
+@media (max-width: 767px) { .waio_page .waio_globe-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; } }
+/* Ask WAIO without a text field: the questions follow the chat directly */
+.waio_page .waio_ask_panel.is-chat:not(:has(.waio_ask_form)) .waio_ask_try { margin-top: 0; }
+/* Fit check: links in the reason text */
+.waio_page .waio_fit_line a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+/* Ask answers: links inside the answer text */
+.waio_page .waio-sc_tx > span a { display: inline; margin: 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+/* Growth: "See how WAIO Growth is measured" lands below the sticky navs */
+.waio_page #measured { scroll-margin-top: 9rem; }
+/* Steps on tablet: titles wrap instead of being cut off */
+@media (min-width: 768px) and (max-width: 1100px) { .waio_page .waio-sc_stp .waio_run-step_title, .waio_page .waio-sc_stp .waio-sc_st4.is-on .waio_run-step_title { font-size: 1.375rem; white-space: normal; } }
+/* Score: engine logos in place of the names */
+.waio_page .waio-sc_engl.is-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; }
+.waio_page .waio-sc_engl.is-logos img { display: block; width: auto; height: 22px; filter: brightness(0) invert(1); opacity: .85; }
+/* Book a Call on phones: the advisor text sits under the avatars, not squeezed beside them */
+@media (max-width: 479px) { .waio_page[data-waio="book"] .waio-bk_advisor { flex-direction: column; align-items: flex-start; gap: 14px; } }
+
+/* WAIO dark buttons, glass variant 1.0.0 (2026-12-11, WAIO UX experiment, reference page WAIO - UX Experiments). Combo is-glass on waio_button (Get your WAIO Score, Ask) and waio_slider_arrow (Previous and Next discipline). waio.js creates the logo marquee pause button at runtime, so it cannot carry a Designer class: it is targeted by its own wrapper here. This head loads before waio.min.css, so each selector outranks the rule it replaces by specificity. On WAIO pages the pause button is absolutely placed with translate(-50%), so its scale keeps that translate. Rim bend: html.waio-refract, set by the subnav script. */
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass,.waio_page .waio_motion-toggle .waio_motion-button{isolation:isolate;border:1px solid transparent;background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));-webkit-backdrop-filter:blur(4px) saturate(150%);backdrop-filter:blur(4px) saturate(150%);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.06),inset 0 0 0 1px rgb(255 255 255/.10),0 10px 30px -12px rgb(0 0 0/.6);color:#fff;filter:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass{position:relative}
+/* No sheen and no brightness change. overflow:hidden only clipped the sheen; visible lets the outline sit on the edge. */
+.waio_page .waio_button.is-glass{overflow:visible}
+.waio_page .waio_button.is-glass::after{content:none}
+.waio_page .waio_button.is-glass:hover{filter:none}
+/* Hover: swell plus glow, four shadows like the rest state so it fades. Disabled buttons (Ask before input, the slider ends) keep their own state. */
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass:not([disabled]):hover,.waio_page .waio_motion-toggle .waio_motion-button:hover{background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset 0 -1px 0 rgb(255 255 255/.08),inset 0 0 0 1px rgb(255 255 255/.16),0 18px 36px -18px rgb(40 32 255/.7)}
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass:not([disabled]):hover{transform:scale(1.03)}
+.waio_page .waio_motion-toggle .waio_motion-button:hover{transform:translate(-50%) scale(1.03)}
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass:not([disabled]):active{transform:scale(.97);transition-duration:.15s}
+.waio_page .waio_motion-toggle .waio_motion-button:active{transform:translate(-50%) scale(.97);transition-duration:.15s}
+/* Aurora outline: hidden at rest, fades in on hover or keyboard focus, on each button's own radius. */
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass::before,.waio_page .waio_motion-toggle .waio_motion-button::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--_waio---color--blue,#2820ff),var(--_waio---color--violet,#7c3aed) 55%,var(--_waio---color--cyan,#22d3ee));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.waio_page :is(.waio_button,.waio_slider_arrow).is-glass:not([disabled]):hover::before,.waio_page :is(.waio_button,.waio_slider_arrow).is-glass:focus-visible::before,.waio_page .waio_motion-toggle .waio_motion-button:is(:hover,:focus-visible)::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.waio_page :is(.waio_button,.waio_slider_arrow).is-glass,.waio_page :is(.waio_button,.waio_slider_arrow).is-glass::before,.waio_page .waio_motion-toggle .waio_motion-button,.waio_page .waio_motion-toggle .waio_motion-button::before{transition:none}}
+/* WAIO hero tiles, glass variant 1.0.0 (2026-12-11, WAIO UX experiment, reference page WAIO - UX Experiments). Combo is-glass on both hero tiles (a.waio_tile; the Score tile keeps is-primary, which this overrides). This head loads before waio.min.css, whose .waio_page .waio_tile.is-primary and .waio_page .waio_tile:not(.is-primary) rules match the handoff's selector in specificity, so .waio_main is added to outrank them. Rim bend: html.waio-refract, set by the subnav script. */
+.waio_page .waio_main .waio_tile.is-glass{isolation:isolate;border:1px solid transparent;background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));-webkit-backdrop-filter:blur(4px) saturate(150%);backdrop-filter:blur(4px) saturate(150%);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.06),inset 0 0 0 1px rgb(255 255 255/.10),0 10px 30px -12px rgb(0 0 0/.6);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
+/* Hover: swell plus glow, four shadows like the rest state so it fades. Replaces the 4px lift. */
+.waio_page .waio_main .waio_tile.is-glass:hover{transform:scale(1.03);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset 0 -1px 0 rgb(255 255 255/.08),inset 0 0 0 1px rgb(255 255 255/.16),0 24px 48px -20px rgb(40 32 255/.7)}
+.waio_page .waio_main .waio_tile.is-glass:active{transform:scale(.985);transition-duration:.15s}
+/* Gradient border: hidden at rest, fades in on hover or keyboard focus. */
+.waio_page .waio_main .waio_tile.is-glass::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:17px;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--_waio---color--blue,#2820ff),var(--_waio---color--violet,#7c3aed) 55%,var(--_waio---color--cyan,#22d3ee));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.waio_page .waio_main .waio_tile.is-glass:is(:hover,:focus-visible)::before{opacity:1}
+/* Arrow: same nudge as the WAIO stylesheet, on the swell's spring. */
+.waio_page .waio_main .waio_tile.is-glass .waio_icon-arrow{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){.waio_page .waio_main .waio_tile.is-glass,.waio_page .waio_main .waio_tile.is-glass::before,.waio_page .waio_main .waio_tile.is-glass .waio_icon-arrow{transition:none}}
+/* WAIO merged shift + disciplines section 1.0.0 (2026-12-11, WAIO UX experiment, reference page WAIO - UX Experiments). New classes waio_disciplines_head, _action, _stage, _arrows and waio_slider_tab-long are empty in Webflow; all styling is here. This head loads before waio.min.css, so each rule is one class more specific than the rule it overrides. */
+/* Head: centred, one white H2, subheading, button. */
+.waio_page .waio_disciplines_head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.waio_page .waio_disciplines_head .waio_heading-h2{max-width:24ch;margin:0;color:#fff}
+.waio_page .waio_disciplines_head .waio_body{max-width:56ch;margin:1.25rem 0 0}
+.waio_page .waio_disciplines_action{margin-top:2rem}
+.waio_page .waio_disciplines_action .waio_button{margin-top:0}
+/* Stage: holds the viewport and the arrows; the gap moves from the viewport to the stage so the arrows centre on the card. */
+.waio_page .waio_disciplines_stage{position:relative;margin-top:4rem}
+.waio_page .waio_disciplines_stage .waio_slider_viewport{margin-top:0}
+/* Arrows: a box as wide as the active card plus one arrow, so each arrow's centre sits on a card edge. Card width as waio.min.css: min(100% - 128px, 1312px), and 100% minus the page margins at 991 and below. */
+.waio_page .waio_disciplines_arrows{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:calc(min(100% - 128px,1312px) + 52px);transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.waio_page .waio_disciplines_arrows .waio_slider_arrow{pointer-events:auto}
+.waio_page .waio_disciplines_arrows .waio_slider_arrow[disabled]{pointer-events:none}
+/* Tab bar: dark glass pill, solid blue active tab. */
+.waio_page .is-slider .waio_slider_tabs{background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));-webkit-backdrop-filter:blur(4px) saturate(150%);backdrop-filter:blur(4px) saturate(150%);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 0 0 1px rgb(255 255 255/.10),0 10px 30px -12px rgb(0 0 0/.6)}
+.waio_page .is-slider .waio_slider_tab.is-on{background:var(--_waio---color--blue);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),0 8px 24px -12px rgb(40 32 255/.9)}
+@media (max-width:991px){
+.waio_page .waio_disciplines_arrows{width:calc(100% - 2 * var(--_waio---space--page-margin) + 52px)}
+/* waio.min.css turns the tabs into a scrolling row here; the short labels fit, so keep the contained pill. max-width is 100% because waio_container already holds the page margins. */
+.waio_page .is-slider .waio_slider_tabs{width:max-content;max-width:100%;margin:2.5rem auto 0;padding:5px;gap:4px;border-radius:999px;overflow-x:auto}
+}
+@media (max-width:767px){
+/* The arrows cannot straddle the card edge without the screen edge cutting them off: keep them 4px inside, at touch-minimum size. */
+.waio_page .waio_disciplines_arrows{width:calc(100% - 8px)}
+.waio_page .waio_disciplines_arrows .waio_slider_arrow{width:var(--_sizing---size--touch-min);height:var(--_sizing---size--touch-min)}
+.waio_page .waio_disciplines_stage{margin-top:3rem}
+/* waio.min.css also fades the row's edges with a mask here; the pill does not scroll, so the mask goes. */
+.waio_page .is-slider .waio_slider_tabs{margin:1.75rem auto 0;padding:4px;-webkit-mask-image:none;mask-image:none}
+.waio_page .is-slider .waio_slider_tab{min-height:var(--_sizing---size--touch-min);padding:0 .75rem;font-size:.875rem;background:none;box-shadow:none;color:rgb(255 255 255/.6)}
+.waio_page .is-slider .waio_slider_tab.is-on{color:#fff;background:var(--_waio---color--blue)}
+}
+@media (max-width:479px){
+.waio_page .waio_slider_tab-long{display:none}
+.waio_page .is-slider .waio_slider_tab{padding:0 .625rem;font-size:.8125rem}
+}
+/* WAIO proof cards, glass variant 1.0.0 (2026-12-11, WAIO UX experiment, reference page WAIO - UX Experiments). Combo is-glass on div.waio_proof.is-three scopes the cards; div.waio_proof_backdrop (aria-hidden) and img.waio_proof_backdrop-grid (asset waio-proof-wavegrid.svg, decorative) are new, empty classes. The section is targeted with :has() so the shared waio_section class gets no combo. Card rules carry .waio_main because waio.min.css has .waio_page .waio_proof .waio_proof_card+.waio_proof_card, which would tie the handoff selector and win (it loads later). */
+/* Section: the backdrop sits behind the content but inside the section. */
+.waio_page .waio_section:has(> .waio_proof_backdrop){isolation:isolate;overflow:clip}
+/* Backdrop: three glows as background layers, the grid image, and a faint "Proof" word (CSS only, no DOM text). */
+.waio_page .waio_proof_backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(62 198 255/.7),transparent) left 6% top 250px/380px 380px no-repeat,radial-gradient(closest-side,rgb(110 59 255/.9),transparent) left 38% top 210px/420px 420px no-repeat,radial-gradient(closest-side,rgb(40 32 255/.9),transparent) right 4% top 290px/400px 400px no-repeat}
+.waio_page .waio_proof_backdrop-grid{position:absolute;left:0;top:150px;width:100%;height:520px;max-width:none;object-fit:cover;opacity:.8}
+.waio_page .waio_proof_backdrop::after{content:"Proof";position:absolute;top:250px;left:50%;transform:translateX(-50%);font:600 clamp(7.5rem,18vw,15rem)/1 var(--_waio---font--sans,"Neue Montreal"),sans-serif;letter-spacing:-.06em;white-space:nowrap;color:rgb(255 255 255/.05)}
+/* Cards: dark frosted glass, 28px corners, label at the top, figure group at the bottom. */
+.waio_page .waio_main .waio_proof.is-glass{gap:1.5rem;margin-top:3.5rem}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card{position:relative;isolation:isolate;grid-template-rows:1fr auto auto auto;min-height:16.25rem;padding:1.75rem;border:1px solid transparent;border-radius:28px;background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));-webkit-backdrop-filter:blur(4px) saturate(150%);backdrop-filter:blur(4px) saturate(150%);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.06),inset 0 0 0 1px rgb(255 255 255/.10),0 10px 30px -12px rgb(0 0 0/.6);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card .waio_eyebrow{align-self:start;margin-bottom:0;color:rgb(255 255 255/.7)}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_label{margin-top:.5rem;color:rgb(255 255 255/.85)}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_source{grid-row:auto;margin-top:.75rem;color:rgb(255 255 255/.6)}
+/* Hover and keyboard focus: swell, glow and aurora outline, as the glass buttons. No lift. */
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card:hover{transform:scale(1.02);border-color:transparent;box-shadow:inset 0 1px 0 rgb(255 255 255/.32),inset 0 -1px 0 rgb(255 255 255/.08),inset 0 0 0 1px rgb(255 255 255/.16),0 24px 48px -20px rgb(40 32 255/.7)}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--_waio---color--blue,#2820ff),var(--_waio---color--violet,#7c3aed) 55%,var(--_waio---color--cyan,#22d3ee));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card:is(:hover,:focus-visible)::before{opacity:1}
+@media (max-width:991px){
+/* Cards stack here, so the glows spread down the section instead of all sitting behind the first card. */
+.waio_page .waio_proof_backdrop{background:radial-gradient(closest-side,rgb(62 198 255/.7),transparent) left -10% top 30%/320px 320px no-repeat,radial-gradient(closest-side,rgb(110 59 255/.9),transparent) right -10% top 55%/360px 360px no-repeat,radial-gradient(closest-side,rgb(40 32 255/.9),transparent) left 20% top 85%/340px 340px no-repeat}
+.waio_page .waio_proof_backdrop::after{top:200px}
+.waio_page .waio_main .waio_proof.is-glass .waio_proof_card{min-height:13.75rem}
+}
+@media (prefers-reduced-motion:reduce){.waio_page .waio_main .waio_proof.is-glass .waio_proof_card,.waio_page .waio_main .waio_proof.is-glass .waio_proof_card::before{transition:none}}
+

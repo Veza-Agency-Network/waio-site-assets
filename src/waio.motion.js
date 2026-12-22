@@ -217,6 +217,12 @@ var WAIO_MOTION = (function () {
       a.classList.toggle("is-current", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    // phones: the tabs scroll sideways, so bring the current one into view (v0.3.17)
+    var act = root.querySelector(".waio_subnav_link.is-current"), row = act && act.closest("nav");
+    if (row && row.scrollWidth > row.clientWidth) {
+      var ar = act.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      row.scrollLeft += ar.left - rr.left - (rr.width - ar.width) / 2;
+    }
   }
 
   function init(root) {

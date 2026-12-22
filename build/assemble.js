@@ -102,6 +102,47 @@ for (const [a, b] of askPatches) { if (!js.includes(a)) throw new Error('ask pat
 js = cut(js, '// Readable. One page next to', '// Page wiring:', fs.readFileSync(SRC + '/waio.readable.js', 'utf8'));
 // v0.3.5: the Score widget only boots when its URL field is there (Book a Call has a different card)
 js = js.replace('var wg = root.querySelector(".waio-sc_wg");\n  if (wg) {', 'var wg = root.querySelector(".waio-sc_wg");\n  if (wg && wg.querySelector("#u")) {');
+// v0.3.17: launch fixes (Collin, 22 Dec 2026). Each patch must match exactly once.
+{
+  const lp = [
+    // approval card: no placeholder name
+    ['<b>[Name]</b><br><em>Marketing lead</em>', '<b>Marketing lead</b>'],
+    // pipeline picture: three captions without numbers (the list below has four numbered steps)
+    ['"0" + (i + 1) + " · " + S[i], { left: p[0] + w / 2 - 120, top: 650', 'S[i], { left: p[0] + w / 2 - 120, top: 650'],
+    // fit check copy, a softer result for one mismatch, and a next step on it
+    ['"Pick an answer on the left. The signal reads your fit as you go."', '"Pick an answer. The signal reads your fit as you go."'],
+    [`"We can, and we'll tell you up front that we can't be responsible for growth on that scope."`, `'SEO on its own makes sense when your site already reads cleanly and rankings are the only gap. <a href="/webflow-agency/webflow-seo">See Webflow SEO</a>.'`],
+    ['else if (T.b > 0) { v = "Wrong buy."; c = BAD; s = "Mismatch";', 'else if (T.b > 0) { v = T.b === 1 ? "One thing to talk through." : "Probably not a fit."; c = T.b === 1 ? "#fbbf24" : BAD; s = T.b === 1 ? "Partly aligned" : "Mismatch";'],
+    ['p.className = "waio_fit_line"; p.textContent = r; why.appendChild(p);', 'p.className = "waio_fit_line"; p.innerHTML = r; why.appendChild(p);'],
+    ['cta.hidden = !(T.n === 3 && T.b === 0);', 'cta.hidden = !(T.n === 3 && T.b <= 1);'],
+    // Ask: listed questions only (the text field is gone); answers keep their links
+    ['inp = form.querySelector("input"), btn = form.querySelector("button"), st = sec.querySelector(".waio_ask_status")', 'inp = form && form.querySelector("input"), btn = form && form.querySelector("button"), st = sec.querySelector(".waio_ask_status")'],
+    ['a: b.nextElementSibling.textContent.trim(),', 'a: b.nextElementSibling.textContent.trim(), html: (b.nextElementSibling.querySelector("p") || b.nextElementSibling).innerHTML.trim(),'],
+    ['function setBusy(v) { busy = v; btn.disabled = v; btn.textContent = v ? "Thinking" : "Ask"; }', 'function setBusy(v) { busy = v; qs.forEach(function (q) { q.setAttribute("aria-disabled", v ? "true" : "false"); }); if (btn) { btn.disabled = v; btn.textContent = v ? "Thinking" : "Ask"; } }'],
+    ['inp.value = ""; setBusy(true);', 'if (inp) inp.value = ""; setBusy(true);'],
+    [`<span class="waio-sc_tx"><span>' + esc(answer) + "</span>"`, `<span class="waio-sc_tx"><span>' + (item ? item.html : esc(answer)) + "</span>"`],
+    ['clearInterval(typer);\n          if (cta)', 'clearInterval(typer); if (item) tx.innerHTML = item.html;\n          if (cta)'],
+    ['mode(inp.value ? "listening" : "idle"); });\n        }', 'mode(inp && inp.value ? "listening" : "idle"); });\n        }'],
+    ['  form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) ask(v); });', '  if (inp) {\n  form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) ask(v); });'],
+    ['if (!busy && !inp.value) mode("idle"); });', 'if (!busy && !inp.value) mode("idle"); });\n  }'],
+    ['Ask me anything about WAIO. Pick a question below or type your own.', 'Pick a question below and I’ll answer it.'],
+    // AI answer picture: opens on a finished answer instead of about eight empty seconds
+    ['  async function run() {\n    var d = Q[qi % Q.length];\n    reset(d); core.set("idle");', `  // first view: the finished state of the first question, then the loop starts on the next one
+  async function first() {
+    var d = Q[0]; reset(d); bar.classList.remove("waio-sc_typing");
+    qt.textContent = d.q; eng.textContent = ENG[0]; page.classList.add("is-lit"); ans.classList.add("is-lit");
+    ptags.querySelectorAll(".waio-sc_tag").forEach(function (t) { t.classList.add("is-on", "is-ok"); });
+    L.forEach(function (b) { if (+b.dataset.w) { b.style.width = b.dataset.w + "px"; b.classList.add("is-on"); } });
+    d.src.forEach(function (s) { var you = s === "yourdomain.com"; k.el("span", "waio-sc_src is-on" + (you ? " is-you" : ""), srcs, (you ? '<i class="waio-sc_cite waio-sc_mono">Cited</i>' : "") + s); });
+    core.set("found"); await k.wait(3600); qi++; run();
+  }
+  async function run() {
+    var d = Q[qi % Q.length];
+    reset(d); core.set("idle");`],
+    ['await k.wait(900);\n    qi++; run();\n  }\n  run();\n};\n\n// Globe.', 'await k.wait(900);\n    qi++; run();\n  }\n  first();\n};\n\n// Globe.'],
+  ];
+  for (const [x, y] of lp) { const n = js.split(x).length - 1; if (n !== 1) throw new Error('v0.3.17 patch matched ' + n + ' times: ' + x.slice(0, 80)); js = js.split(x).join(y); }
+}
 // v0.3.6: Ask orb settles smoothly. Opt-in "smooth" mode on MiniPresence: a critically damped
 // spring stepped in seconds (no overshoot, same on 60Hz and 120Hz screens) and a gentler idle
 // surface. Only the Ask section turns it on; scene tiles and the closing orb keep their motion.

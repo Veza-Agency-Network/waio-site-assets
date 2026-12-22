@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.17: Launch fixes from Collin's review: Ask WAIO without the text field (links kept in answers), approval card placeholder removed, fit check wording and softer one-mismatch result, AI answer picture opens filled, step captions without numbers, current sub nav tab scrolls into view on phones, Agents cards stack on phones, slim band matches the company footer container, Overview hero width; glass buttons, tiles, merged disciplines section and proof cards adopted from the UX Experiments page.
 - v0.3.16: liquid glass WAIO sub nav (bar and scroll pill); slim WAIO band styles (.waio_footer[data-slim], WAIO / Footer Slim) above the company footer.
 - v0.3.15: Collin's review: all WAIO headings 500 weight; buttons pill-shaped; Score hero centred with a button to the WAIO app while the widget is pending (hide .waio-sc_launch to bring the widget column back); Ask answer link uses the Untitled UI arrow-right.
 - v0.3.14: Book a Call hero intro: the hub blur-fade, headline colouring in from lavender to white, then the call list rows and advisor row fading up one by one, form panel easing in (hidden before paint by the head intro script; nothing moves with reduced motion). Call list tightened (7px rows) with no divider lines.

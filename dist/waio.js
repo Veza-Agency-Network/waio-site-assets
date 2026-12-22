@@ -1,4 +1,4 @@
-/*! waio.js v0.3.16 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.17 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -392,6 +392,15 @@ SCENES.answer = function (k, o) {
     srcs.innerHTML = ""; eng.textContent = "AI answer"; page.classList.remove("is-lit"); ans.classList.remove("is-lit");
     bar.classList.add("waio-sc_typing");
   }
+  // first view: the finished state of the first question, then the loop starts on the next one
+  async function first() {
+    var d = Q[0]; reset(d); bar.classList.remove("waio-sc_typing");
+    qt.textContent = d.q; eng.textContent = ENG[0]; page.classList.add("is-lit"); ans.classList.add("is-lit");
+    ptags.querySelectorAll(".waio-sc_tag").forEach(function (t) { t.classList.add("is-on", "is-ok"); });
+    L.forEach(function (b) { if (+b.dataset.w) { b.style.width = b.dataset.w + "px"; b.classList.add("is-on"); } });
+    d.src.forEach(function (s) { var you = s === "yourdomain.com"; k.el("span", "waio-sc_src is-on" + (you ? " is-you" : ""), srcs, (you ? '<i class="waio-sc_cite waio-sc_mono">Cited</i>' : "") + s); });
+    core.set("found"); await k.wait(3600); qi++; run();
+  }
   async function run() {
     var d = Q[qi % Q.length];
     reset(d); core.set("idle");
@@ -426,7 +435,7 @@ SCENES.answer = function (k, o) {
     await k.wait(900);
     qi++; run();
   }
-  run();
+  first();
 };
 
 // Globe. Each locale page is routed to its market; the globe turns to meet it. Drag to spin.
@@ -582,7 +591,7 @@ SCENES.pipeline = function (k, o) {
   var CC = CH.map(function (c, i) { return k.el("span", "waio-sc_tag waio-sc_mono" + (i === CH.length - 1 ? " is-ok" : ""), chips, (i === CH.length - 1 ? '<i class="waio_dot-live"></i>' : "") + c); });
   [[120, 230], [524, 210], [1010, 240]].forEach(function (p, i) {
     var w = [230, 320, 310][i];
-    k.el("div", "waio-sc_lbl waio-sc_mono waio-sc_stl", k.stage, "0" + (i + 1) + " · " + S[i], { left: p[0] + w / 2 - 120, top: 650, width: 240 });
+    k.el("div", "waio-sc_lbl waio-sc_mono waio-sc_stl", k.stage, S[i], { left: p[0] + w / 2 - 120, top: 650, width: 240 });
   });
   var a1 = k.path("M362 395 H508", "waio-sc_dash"), a2 = k.path("M856 395 H994", "waio-sc_dash");
   k.show(a1); k.show(a2);
@@ -663,7 +672,7 @@ SCENES.approval = function (k, o) {
   var card = k.el("div", "waio-sc_g waio-sc_prop waio-sc_appear", k.stage,
     '<div class="waio-sc_ph waio-sc_mono"><span class="waio-sc_sys"></span><span class="waio-sc_wh"></span></div><div class="waio-sc_rule"></div>' +
     '<div class="waio-sc_mono waio-sc_fl"></div><div class="waio-sc_diff"><div class="waio-sc_old"><i>−</i><span></span></div><div class="waio-sc_new"><i>+</i><span></span></div></div>' +
-    '<div class="waio-sc_why"><span class="waio-sc_mono">Why</span><span class="waio-sc_wt"></span></div><div class="waio-sc_act"><div class="waio-sc_who"><span class="waio-sc_av"></span><span><b>[Name]</b><br><em>Marketing lead</em></span></div><button class="waio_button waio-sc_ap" type="button">Approve</button></div>',
+    '<div class="waio-sc_why"><span class="waio-sc_mono">Why</span><span class="waio-sc_wt"></span></div><div class="waio-sc_act"><div class="waio-sc_who"><span class="waio-sc_av"></span><span><b>Marketing lead</b></span></div><button class="waio_button waio-sc_ap" type="button">Approve</button></div>',
     { left: 430, top: 214, width: 500, height: 372 });
   var sys = card.querySelector(".waio-sc_sys"), wh = card.querySelector(".waio-sc_wh"), fl = card.querySelector(".waio-sc_fl"), od = card.querySelector(".waio-sc_old span"), nw = card.querySelector(".waio-sc_new span"), wt = card.querySelector(".waio-sc_wt"), ap = card.querySelector(".waio-sc_ap"), newRow = card.querySelector(".waio-sc_new");
   var log = k.el("div", "waio-sc_g waio-sc_logc", k.stage, '<div class="waio-sc_mono waio-sc_lh">Change log</div><div class="waio-sc_rule"></div><div class="waio-sc_items"></div>', { left: 1030, top: 170, width: 340, height: 470 });
@@ -969,7 +978,7 @@ function initDash(d) {
 function initFit(root) {
   var WHY = [
     ["No one can promise a ranking or a citation. We report what moves and what it adds to pipeline.", null, null],
-    ["We can, and we'll tell you up front that we can't be responsible for growth on that scope.", null, null],
+    ['SEO on its own makes sense when your site already reads cleanly and rankings are the only gap. <a href="/webflow-agency/webflow-seo">See Webflow SEO</a>.', null, null],
     ["We build agents you keep. If you want a subscription, we're not it.", null, null]
   ];
   var a = [-1, -1, -1], noise = 0, calm = 1, raf = 0, alive = true, t0 = performance.now();
@@ -984,13 +993,13 @@ function initFit(root) {
     for (var i = 0; i < 3; i++) { bars[i].className = "waio_fit_bar" + (a[i] < 0 ? "" : bad(i) ? " waio_body" : " waio-sc_g"); tags[i].textContent = a[i] < 0 ? "Open" : bad(i) ? "Mismatch" : "Aligned"; tags[i].style.color = a[i] < 0 ? "" : bad(i) ? BAD : GOOD; }
     ml.textContent = (T.n - T.b) + " of 3 aligned" + (T.b ? " · " + T.b + " mismatch" : "");
     var v, c, s, rs2 = [];
-    if (T.n === 0) { v = "Answer three questions."; c = "#ffffff"; s = "Waiting"; rs2.push("Pick an answer on the left. The signal reads your fit as you go."); }
-    else if (T.b > 0) { v = "Wrong buy."; c = BAD; s = "Mismatch"; for (var k = 0; k < 3; k++) if (a[k] >= 0 && bad(k)) rs2.push(WHY[k][0]); }
+    if (T.n === 0) { v = "Answer three questions."; c = "#ffffff"; s = "Waiting"; rs2.push("Pick an answer. The signal reads your fit as you go."); }
+    else if (T.b > 0) { v = T.b === 1 ? "One thing to talk through." : "Probably not a fit."; c = T.b === 1 ? "#fbbf24" : BAD; s = T.b === 1 ? "Partly aligned" : "Mismatch"; for (var k = 0; k < 3; k++) if (a[k] >= 0 && bad(k)) rs2.push(WHY[k][0]); }
     else if (T.n < 3) { v = "Looking good."; c = GOOD; s = "Aligned so far"; }
     else { v = "Good fit."; c = GOOD; s = "Aligned"; rs2.push("The first step maps how search engines and AI answers read your site, then we agree which WAIO offer comes first."); }
     vd.textContent = v; vd.style.color = c; st.textContent = s; st.style.color = T.n === 0 ? "" : c;
-    why.innerHTML = ""; rs2.forEach(function (r) { var p = document.createElement("p"); p.className = "waio_fit_line"; p.textContent = r; why.appendChild(p); });
-    cta.hidden = !(T.n === 3 && T.b === 0); rs.hidden = T.n === 0;
+    why.innerHTML = ""; rs2.forEach(function (r) { var p = document.createElement("p"); p.className = "waio_fit_line"; p.innerHTML = r; why.appendChild(p); });
+    cta.hidden = !(T.n === 3 && T.b <= 1); rs.hidden = T.n === 0;
   }
   opts.forEach(function (o) { o.addEventListener("click", function () { a[+o.dataset.q] = +o.dataset.o; paint(); }); });
   rs.addEventListener("click", function () { a = [-1, -1, -1]; paint(); });
@@ -1392,26 +1401,26 @@ function initFtMark(box) {
 
 // ---- v104: Ask WAIO with the presence. The particle agent listens, thinks and answers; questions and answers are read from the HTML. ----
 function initAsk2(sec) {
-  var cv = sec.querySelector(".is-presence canvas"), box = sec.querySelector(".waio_ask_messages"), form = sec.querySelector(".waio_ask_form"), inp = form.querySelector("input"), btn = form.querySelector("button"), st = sec.querySelector(".waio_ask_status");
+  var cv = sec.querySelector(".is-presence canvas"), box = sec.querySelector(".waio_ask_messages"), form = sec.querySelector(".waio_ask_form"), inp = form && form.querySelector("input"), btn = form && form.querySelector("button"), st = sec.querySelector(".waio_ask_status");
   var qs = [].slice.call(sec.querySelectorAll(".waio_ask_question")), busy = false, timers = [], typer = 0, alive = true, raf = 0, vis = true, t0 = performance.now(), last = t0;
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var STATUS = { idle: "Ready", listening: "Listening", reading: "Reading your site", thinking: "Thinking", found: "Found a gap", speaking: "Answering", signature: "Done" };
   var DOT = { idle: "#34d399", listening: "#22d3ee", reading: "#22d3ee", thinking: "#8f8bff", found: "#fbbf24", speaking: "#22d3ee", signature: "#34d399" };
   var WAVE = '<svg width="14" height="8" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M1 6c2.5-4 5-4 7 0s4.5 4 7 0 4.5-4 6 0" stroke="#22d3ee" stroke-width="1.8"/></svg>';
   var ARR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var QA = qs.map(function (b) { return { el: b, q: b.lastElementChild.textContent, a: b.nextElementSibling.textContent.trim(), flow: (b.getAttribute("data-flow") || "thinking").split(","), cta: b.getAttribute("data-cta") || "", href: b.getAttribute("data-cta-href") || "/waio/book-a-call" }; });
+  var QA = qs.map(function (b) { return { el: b, q: b.lastElementChild.textContent, a: b.nextElementSibling.textContent.trim(), html: (b.nextElementSibling.querySelector("p") || b.nextElementSibling).innerHTML.trim(), flow: (b.getAttribute("data-flow") || "thinking").split(","), cta: b.getAttribute("data-cta") || "", href: b.getAttribute("data-cta-href") || "/waio/book-a-call" }; });
   var mp = new MiniPresence(cv, 1400); mp.smooth = true;
   function mode(id) { mp.set(id); st.lastElementChild.textContent = STATUS[id] || "Ready"; st.style.setProperty("--d", DOT[id] || "#34d399"); cv.setAttribute("aria-label", "The WAIO agent, " + (STATUS[id] || "Ready").toLowerCase()); }
   function push(cls, html) { var d = document.createElement("div"); d.className = cls; d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
   function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
   function after(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function setBusy(v) { busy = v; btn.disabled = v; btn.textContent = v ? "Thinking" : "Ask"; }
+  function setBusy(v) { busy = v; qs.forEach(function (q) { q.setAttribute("aria-disabled", v ? "true" : "false"); }); if (btn) { btn.disabled = v; btn.textContent = v ? "Thinking" : "Ask"; } }
   function match(q) { var words = q.toLowerCase().match(/[a-z]{4,}/g) || [], best = null, score = 0; QA.forEach(function (x) { var n = 0, hay = (x.q + " " + x.a).toLowerCase(); words.forEach(function (w) { if (hay.indexOf(w) > -1) n++; }); if (n > score) { score = n; best = x; } }); return best; }
   function ask(text, preset) {
     if (busy) return; var item = preset || match(text);
-    push("waio-sc_me", esc(text)); if (item) item.el.classList.add("waio-sc_used"); inp.value = ""; setBusy(true);
+    push("waio-sc_me", esc(text)); if (item) item.el.classList.add("waio-sc_used"); if (inp) inp.value = ""; setBusy(true);
     var answer = item ? item.a : "That one is best answered by a person. Book a short call and the team will walk you through it.", cta = item ? item.cta : "Book a Call", href = item ? item.href : "/waio/book-a-call", at = 250;
-    if (reduced) { mode("idle"); push("waio-sc_ai", '<span class="waio-sc_dot">' + WAVE + '</span><span class="waio-sc_tx"><span>' + esc(answer) + "</span>" + (cta ? '<a href="' + href + '">' + cta + " " + ARR + "</a>" : "") + "</span>"); setBusy(false); return; }
+    if (reduced) { mode("idle"); push("waio-sc_ai", '<span class="waio-sc_dot">' + WAVE + '</span><span class="waio-sc_tx"><span>' + (item ? item.html : esc(answer)) + "</span>" + (cta ? '<a href="' + href + '">' + cta + " " + ARR + "</a>" : "") + "</span>"); setBusy(false); return; }
     (item ? item.flow : ["thinking"]).forEach(function (s) {
       after(at, function () { mode(s); if (s === "reading") push("waio-sc_stp", "Reading the page"); if (s === "found") push("waio-sc_stp", "Found a gap"); });
       at += s === "thinking" ? 1100 : 1500;
@@ -1422,21 +1431,23 @@ function initAsk2(sec) {
       typer = setInterval(function () {
         i += 3; tx.textContent = answer.slice(0, i); box.scrollTop = box.scrollHeight;
         if (i >= answer.length) {
-          clearInterval(typer);
+          clearInterval(typer); if (item) tx.innerHTML = item.html;
           if (cta) { var a = document.createElement("a"); a.href = href; a.innerHTML = cta + " " + ARR; m.querySelector(".waio-sc_tx").appendChild(a); box.scrollTop = box.scrollHeight; }
-          after(450, function () { mode("idle"); setBusy(false); }); after(3200, function () { if (!busy) mode(inp.value ? "listening" : "idle"); });
+          after(450, function () { mode("idle"); setBusy(false); }); after(3200, function () { if (!busy) mode(inp && inp.value ? "listening" : "idle"); });
         }
       }, 20);
     });
   }
   QA.forEach(function (x) { x.el.addEventListener("click", function () { ask(x.q, x); }); });
+  if (inp) {
   form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) ask(v); });
   inp.addEventListener("input", function () { if (!busy) mode(inp.value ? "listening" : "idle"); });
   inp.addEventListener("focus", function () { if (!busy) mode("listening"); });
   inp.addEventListener("blur", function () { if (!busy && !inp.value) mode("idle"); });
+  }
   function mv(e) { var r = cv.getBoundingClientRect(); mp.mx = (e.clientX - r.left) / r.width * 2 - 1; mp.my = (e.clientY - r.top) / r.height * 2 - 1; }
   cv.addEventListener("mousemove", mv);
-  push("waio-sc_ai", '<span class="waio-sc_dot">' + WAVE + '</span><span class="waio-sc_tx"><span>Ask me anything about WAIO. Pick a question below or type your own.</span></span>');
+  push("waio-sc_ai", '<span class="waio-sc_dot">' + WAVE + '</span><span class="waio-sc_tx"><span>Pick a question below and I’ll answer it.</span></span>');
   mode("idle");
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }); io.observe(sec); }
   function loop(now) { if (!alive) return; raf = requestAnimationFrame(loop); var dt = Math.min(0.05, (now - last) / 1000); last = now; if (!vis) return; mp.frame(reduced ? 2 : (now - t0) / 1000, dt, 0.9); }
@@ -1664,6 +1675,12 @@ var WAIO_MOTION = (function () {
       a.classList.toggle("is-current", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    // phones: the tabs scroll sideways, so bring the current one into view (v0.3.17)
+    var act = root.querySelector(".waio_subnav_link.is-current"), row = act && act.closest("nav");
+    if (row && row.scrollWidth > row.clientWidth) {
+      var ar = act.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      row.scrollLeft += ar.left - rr.left - (rr.width - ar.width) / 2;
+    }
   }
 
   function init(root) {
@@ -1699,6 +1716,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.16"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.17"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
