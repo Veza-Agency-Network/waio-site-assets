@@ -1,4 +1,4 @@
-/*! waio.js v0.3.19 · shared behaviour for the WAIO pages · Veza Digital
+/*! waio.js v0.3.20 · shared behaviour for the WAIO pages · Veza Digital
    Board modules (scenes, slider, offers stack, steps, fit check, Ask WAIO, orb CTA, footer wordmark)
    plus the GSAP motion layer (nav, reveals, marquee). Boots every .waio_page on the page. */
 (function () {
@@ -873,7 +873,8 @@ function boot(root) {
   root.querySelectorAll("[data-sv]").forEach(function (box) {
     var rows = box.querySelectorAll(".waio-sc_svr");
     var rg = box.hasAttribute("data-rg") ? box.closest("section").querySelectorAll(".waio-sc_rg") : [];
-    function act(r) { rows.forEach(function (x, i) { x.classList.toggle("is-on", x === r); if (rg[i]) rg[i].classList.toggle("is-on", x === r); }); }
+    function act(r) { rows.forEach(function (x, i) { x.classList.toggle("is-on", x === r); var b = x.querySelector("button"); if (b) b.setAttribute("aria-expanded", x === r ? "true" : "false"); if (rg[i]) rg[i].classList.toggle("is-on", x === r); }); }
+    act(box.querySelector(".waio-sc_svr.is-on") || rows[0]);
     Array.prototype.forEach.call(rg, function (g, i) { g.addEventListener("mouseenter", function () { act(rows[i]); }); g.addEventListener("click", function () { act(rows[i]); }); });
     rows.forEach(function (r) { r.addEventListener("mouseenter", function () { act(r); }); r.addEventListener("focusin", function () { act(r); }); r.addEventListener("click", function () { act(r); }); });
   });
@@ -1778,6 +1779,6 @@ function start() {
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
-window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.19"; window.WAIO.start = start;
+window.WAIO = window.WAIO || {}; window.WAIO.version = "0.3.20"; window.WAIO.start = start;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

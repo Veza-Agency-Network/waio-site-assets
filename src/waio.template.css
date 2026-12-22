@@ -587,3 +587,38 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page.is-nav-pill .waio_subnav { gap: .25rem; }
 }
 @media (max-width: 385px) { .waio_page .waio_main .waio_slider_tabs .waio_slider_tab { padding-left: .4375rem; padding-right: .4375rem; font-size: .8125rem; } }
+
+/* ===== v0.3.20: "Reading your score" on phones =====
+   The three parts become a tab bar. One tab shows one line of explanation and only its own result, all on one screen. */
+@media (max-width: 767px) {
+  .waio_page .waio_main [data-read] .waio_grid { row-gap: 1rem; }
+  .waio_page .waio_main [data-read] [data-rg] { position: relative; display: grid; grid-template-columns: repeat(3, auto); grid-template-rows: 3rem auto; justify-content: stretch; gap: 0; margin-top: 1.5rem; }
+  .waio_page .waio_main [data-read] [data-rg]::before { content: ""; grid-column: 1 / -1; grid-row: 1; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: rgba(255,255,255,.04); }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr { display: contents; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svh { grid-row: 1; display: flex; padding: .25rem; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr:nth-child(1) .waio-sc_svh { grid-column: 1; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr:nth-child(2) .waio-sc_svh { grid-column: 2; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr:nth-child(3) .waio-sc_svh { grid-column: 3; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svt { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.5rem; padding: 0 .5rem; border: 0; border-radius: 999px; background: none; color: rgba(255,255,255,.72); transition: background-color 200ms ease, color 200ms ease; -webkit-tap-highlight-color: transparent; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svt .waio-sc_mono { display: none; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svt .waio-sc_svn { font-size: clamp(.8125rem, 3.7vw, .9375rem); line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; color: inherit; transform: none; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr.is-on .waio-sc_svt { background: var(--_waio---color--blue, #2820ff); color: #fff; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svd { grid-column: 1 / -1; grid-row: 2; display: none; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr.is-on .waio-sc_svd { display: block; animation: waio-readIn 320ms ease both; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svr .waio-sc_svd > div { padding: 1.25rem 0 0; opacity: 1; overflow: visible; }
+  .waio_page .waio_main [data-read] [data-rg] .waio-sc_svd .waio_body-small { max-width: none; font-size: 1rem; line-height: 1.5; }
+  .waio_page .waio_main [data-read] .waio-sc_rg:not(.is-on), .waio_page .waio_main [data-read] .waio-sc_rg > .waio_eyebrow { display: none; }
+  .waio_page .waio_main [data-read] .waio-sc_rg.is-on { opacity: 1; animation: waio-readIn 320ms ease both; }
+}
+@keyframes waio-readIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .waio_page .waio_main [data-read] :is(.waio-sc_svd, .waio-sc_rg) { animation: none !important; } }
+@media (max-width: 767px) {
+  .waio_page .waio_main [data-read] .waio-sc_rbig { align-items: center; margin: 0 0 .25rem; }
+  .waio_page .waio_main [data-read] .waio-sc_rbig b { font-size: 4rem; line-height: 1; }
+  .waio_page .waio_main [data-read] .waio-sc_rbig .waio_body-small { line-height: 1.35; }
+  .waio_page .waio_main [data-read] .waio-sc_rch > * { white-space: nowrap; }
+  .waio_page .waio_main [data-read] .waio-sc_rch > .waio_eyebrow { letter-spacing: .04em; }
+  .waio_page .waio_main [data-read] .waio-sc_rcg { margin-top: 1.5rem; }
+  .waio_page .waio_main [data-read] .waio-sc_svd .waio_body-small { text-wrap: pretty; }
+}

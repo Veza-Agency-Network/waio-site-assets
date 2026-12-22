@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.20: "Reading your score" is a tab bar with one result at a time on phones; service index and score tabs set aria-expanded.
 - v0.3.19: Phones (767px and below): one type and spacing scale on all six pages (tokens --waio-m-*), fit check runs one question at a time (src/waio.fit.js), shorter result cards, left-aligned section heads. Desktop and tablet unchanged.
 - v0.3.18: No animated blur in CSS or pictures, and none in the scroll effects on Safari (it crashes Safari's engine; found on the Agents hero). Phones: content always visible (no scroll reveal), no animated or background blur on cards and buttons, canvases at 1.5x, last sub nav tab scrolls clear, Ask chat fits its content, logos stay in a row without the script. One failing module no longer stops the rest of the page.
 - v0.3.17: Launch fixes from Collin's review: Ask WAIO without the text field (links kept in answers), approval card placeholder removed, fit check wording and softer one-mismatch result, AI answer picture opens filled, step captions without numbers, current sub nav tab scrolls into view on phones, Agents cards stack on phones, slim band matches the company footer container, Overview hero width; glass buttons, tiles, merged disciplines section and proof cards adopted from the UX Experiments page.

@@ -203,6 +203,15 @@ js = js.split('getAttribute("waio-sc_data-st")').join('getAttribute("data-st")')
 // Six disciplines slider (v0.2.3): the board's slider is replaced by src/waio.slider.js (Swiper for drag and
 // swipe, board cross-fade for tabs and arrows). Replaces the v0.1.2/v0.2.2 patches to the old slider.
 js = cut(js, 'function initSlider(root) {', 'function initFit2(root) {', fs.readFileSync(SRC + '/waio.slider.js', 'utf8'));
+// v0.3.20: service index and score tabs tell screen readers which row is open
+{
+  const x = 'x.classList.toggle("is-on", x === r); if (rg[i])';
+  if (js.split(x).length !== 2) throw new Error('service index patch');
+  js = js.replace(x, 'x.classList.toggle("is-on", x === r); var b = x.querySelector("button"); if (b) b.setAttribute("aria-expanded", x === r ? "true" : "false"); if (rg[i])');
+  const y = '    Array.prototype.forEach.call(rg, function (g, i) { g.addEventListener("mouseenter"';
+  if (js.split(y).length !== 2) throw new Error('service index start');
+  js = js.replace(y, '    act(box.querySelector(".waio-sc_svr.is-on") || rows[0]);\n' + y);
+}
 // v0.3.19: fit check on phones, one question at a time (src/waio.fit.js)
 js = js.replace('function initFit2(root) {', () => fs.readFileSync(SRC + '/waio.fit.js', 'utf8') + '\nfunction initFit2(root) {');
 {
