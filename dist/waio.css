@@ -1,4 +1,4 @@
-/*! waio.css v0.3.17 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
+/*! waio.css v0.3.18 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -22,10 +22,10 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio-sc_chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:10px;color:rgba(255,255,255,0.72)}
 .waio-sc_chip .waio-sc_ic{color:var(--_waio---color--lavender, #8f8bff)}
 .waio-sc_chip b{font-weight:500;color:#ffffff}
-.waio-sc_tag{position:absolute;z-index:3;padding:6px 9px;border-radius:6px;border:1px solid rgba(167,139,250,0.6);background:rgba(124,58,237,0.2);color:#e3d9ff;white-space:nowrap;opacity:0;transform:translateY(6px);filter:blur(4px);transition:opacity 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),filter 600ms ease,border-color 700ms ease,background 700ms ease,color 700ms ease}
+.waio-sc_tag{position:absolute;z-index:3;padding:6px 9px;border-radius:6px;border:1px solid rgba(167,139,250,0.6);background:rgba(124,58,237,0.2);color:#e3d9ff;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),filter 600ms ease,border-color 700ms ease,background 700ms ease,color 700ms ease}
 .waio-sc_tag.is-on{opacity:1;transform:none;filter:none}
 .waio-sc_tag.is-ok{border-color:rgba(34,211,238,0.55);background:rgba(34,211,238,0.1);color:var(--_waio---color--cyan-soft, #a5f3fc)}
-.waio-sc_appear{opacity:0;transform:translateY(8px) scale(0.985);filter:blur(6px);transition:opacity 700ms ease,transform 900ms cubic-bezier(.22,1,.36,1),filter 700ms ease,border-color 700ms ease,box-shadow 700ms ease,background 700ms ease}
+.waio-sc_appear{opacity:0;transform:translateY(8px) scale(0.985);transition:opacity 700ms ease,transform 900ms cubic-bezier(.22,1,.36,1),filter 700ms ease,border-color 700ms ease,box-shadow 700ms ease,background 700ms ease}
 .waio-sc_appear.is-on{opacity:1;transform:none;filter:none}
 .waio-sc_core{position:absolute;z-index:3;border:1px solid transparent;background:radial-gradient(120% 110% at 25% 0%,#5448ff 0%,var(--_waio---color--blue, #2820ff) 38%,var(--_waio---color--violet, #7c3aed) 100%) padding-box,linear-gradient(140deg,rgba(171,167,255,0.95),rgba(34,211,238,0.55) 50%,rgba(124,58,237,0.85)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,0.32),0 30px 90px -10px rgba(40,32,255,0.95),0 0 140px 10px rgba(40,32,255,0.32);cursor:pointer;overflow:hidden;transition:transform 600ms cubic-bezier(.22,1,.36,1),box-shadow 700ms ease}
 .waio-sc_core:hover{transform:translateY(-3px)}
@@ -79,7 +79,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio-sc_acard .waio-sc_bar.is-on{background:linear-gradient(90deg,rgba(201,199,255,0.28),rgba(201,199,255,0.14))}
 .waio-sc_srcl{color:rgba(255,255,255,0.4);margin-top:8px}
 .waio-sc_srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.waio-sc_src{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:16px;border:1px solid rgba(255,255,255,0.14);font-size:14px;color:var(--_waio---color--text-muted, rgba(255,255,255,0.6));opacity:0;transform:translateY(6px);filter:blur(4px);transition:opacity 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
+.waio-sc_src{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:16px;border:1px solid rgba(255,255,255,0.14);font-size:14px;color:var(--_waio---color--text-muted, rgba(255,255,255,0.6));opacity:0;transform:translateY(6px);transition:opacity 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
 .waio-sc_src.is-on{opacity:1;transform:none;filter:none}
 .waio-sc_src.is-you{color:#ffffff;border-color:transparent;background:linear-gradient(rgba(40,32,255,0.35),rgba(40,32,255,0.35)) padding-box,linear-gradient(135deg,var(--_waio---color--lavender-soft, #aba7ff),var(--_waio---color--cyan, #22d3ee)) border-box;box-shadow:0 0 30px -6px rgba(77,69,255,0.9)}
 .waio-sc_cite{font-size:10px;color:var(--_waio---color--cyan-soft, #a5f3fc)}
@@ -124,7 +124,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio-sc_diff i{font-style:normal;font:500 14px/1 var(--_waio---font--mono, "IBM Plex Mono"),monospace;width:12px}
 .waio-sc_diff .waio-sc_old{background:rgba(124,58,237,0.1);color:rgba(255,255,255,0.45);text-decoration:line-through;text-decoration-color:rgba(196,181,253,0.5)}
 .waio-sc_diff .waio-sc_old i{color:var(--_waio---color--violet-soft, #c4b5fd)}
-.waio-sc_diff .waio-sc_new{background:rgba(34,211,238,0.08);color:#ffffff;border:1px solid rgba(34,211,238,0.25);opacity:0;transform:translateY(6px);filter:blur(4px);transition:opacity 600ms ease,transform 700ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
+.waio-sc_diff .waio-sc_new{background:rgba(34,211,238,0.08);color:#ffffff;border:1px solid rgba(34,211,238,0.25);opacity:0;transform:translateY(6px);transition:opacity 600ms ease,transform 700ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
 .waio-sc_diff .waio-sc_new.is-on{opacity:1;transform:none;filter:none}
 .waio-sc_diff .waio-sc_new i{color:var(--_waio---color--cyan-soft, #a5f3fc)}
 .waio-sc_act{position:absolute;left:26px;right:26px;bottom:24px;display:flex;align-items:center;justify-content:space-between}
@@ -140,7 +140,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio-sc_logc{padding:22px 22px;box-sizing:border-box}
 .waio-sc_lh{color:rgba(255,255,255,0.55)}
 .waio-sc_items{display:grid;gap:10px}
-.waio-sc_item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);opacity:0;transform:translateY(-8px);filter:blur(4px);transition:opacity 600ms ease,transform 700ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
+.waio-sc_item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.025);opacity:0;transform:translateY(-8px);transition:opacity 600ms ease,transform 700ms cubic-bezier(.22,1,.36,1),filter 600ms ease}
 .waio-sc_item.is-on{opacity:1;transform:none;filter:none}
 .waio-sc_item .waio-sc_mono{color:var(--_waio---color--lavender, #8f8bff);grid-column:1}
 .waio-sc_item b{font-weight:500;font-size:15px;grid-column:1}
@@ -189,7 +189,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio-sc_rscan{position:absolute;left:12px;right:12px;height:2px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--_waio---color--cyan-soft, #a5f3fc),transparent);box-shadow:0 0 18px 2px rgba(34,211,238,0.6);opacity:0;pointer-events:none}
 .waio-sc_rh{color:rgba(255,255,255,0.55);padding:22px 24px 0}
 .waio-sc_rmach .waio-sc_rule{margin:16px 24px 0}
-.waio-sc_rrow{position:absolute;left:24px;right:24px;height:68px;box-sizing:border-box;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);display:grid;gap:6px;opacity:0.22;filter:blur(2px);transform:translateX(8px);transition:opacity 600ms ease,filter 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),border-color 500ms ease,background 500ms ease}
+.waio-sc_rrow{position:absolute;left:24px;right:24px;height:68px;box-sizing:border-box;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);display:grid;gap:6px;opacity:0.22;transform:translateX(8px);transition:opacity 600ms ease,filter 600ms ease,transform 800ms cubic-bezier(.22,1,.36,1),border-color 500ms ease,background 500ms ease}
 .waio-sc_rrow.is-on{opacity:1;filter:none;transform:none;border-color:rgba(34,211,238,0.35)}
 .waio-sc_rrow .waio-sc_mono{color:var(--_waio---color--cyan-soft, #a5f3fc)}
 .waio-sc_rrow b{font-weight:400;font-size:16px;color:#ffffff}
@@ -783,7 +783,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio_page .waio_step .waio_body-small{margin-top:10px;max-width:26ch;font-size:16px;line-height:1.5;color:rgba(255,255,255,0.62);transition:color 400ms ease}
 .waio_page .waio_step:hover .waio_body-small{color:rgba(255,255,255,0.86)}
 .waio_page .waio_step .waio_eyebrow{font-size:20px;letter-spacing:0.02em}
-.waio_page .waio_step .waio_body-small{opacity:0;transform:translateY(10px);filter:blur(3px);transition:opacity 800ms cubic-bezier(.22,1,.36,1),transform 900ms cubic-bezier(.22,1,.36,1),filter 700ms ease,color 600ms ease}
+.waio_page .waio_step .waio_body-small{opacity:0;transform:translateY(10px);transition:opacity 800ms cubic-bezier(.22,1,.36,1),transform 900ms cubic-bezier(.22,1,.36,1),filter 700ms ease,color 600ms ease}
 .waio_page .waio_step .waio_heading-h3,.waio_page .waio_step .waio_eyebrow{transition:transform 900ms cubic-bezier(.22,1,.36,1),color 600ms ease}
 .waio_page .waio_step:hover .waio_body-small,.waio_page .waio_step:focus-within .waio_body-small{filter:none}
 @media (hover:none){.waio_page .waio_step .waio_body-small{filter:none}}
@@ -943,7 +943,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio_page .waio_hero_content>*:nth-child(2){animation-delay:140ms}
 .waio_page .waio_hero_content>*:nth-child(3){animation-delay:280ms}
 .waio_page .waio_hero_content>*:nth-child(4){animation-delay:440ms}
-@keyframes waio-bcIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes waio-bcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.waio_page .waio_hero_content>*{animation:none}}
 /* === v111: the shift, rebuilt. Headline on top, then one aligned row: line and button left, two stats right === */
 .waio_page .waio_section.is-shift{padding:136px 0}
@@ -1179,7 +1179,7 @@ svg.waio-sc_fx{position:absolute;left:0;top:0;width:1440px;height:810px;overflow
 .waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_lcard:not(.is-on) .waio-sc_pth { color: rgba(255,255,255,0.72) }
 .waio_page:where([data-waio="growth"]) .waio_globe .waio-sc_chip { scale: 1.15; transform-origin: left top; translate: 0 -16px }
 .waio_page:where([data-waio="growth"]) .waio_globe_note { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); font-size: 13px; color: rgba(255,255,255,0.62) }
-@keyframes waio-kin{from{opacity:0;transform:translateY(6px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes waio-kin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes waio-aur{to{transform:translate(-80px,40px) scale(1.12)}}
 @keyframes waio-st4p{to{transform:scaleX(1)}}
 :where(.waio_page:where([data-waio="score"],[data-waio="book"])) .waio-sc_ask { overflow: visible }
@@ -1925,3 +1925,20 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page .waio_disciplines_arrows { align-items: flex-end; padding-bottom: 4.5rem; }
   .waio_page .waio-sc_stl { display: none; }
 }
+
+/* ===== v0.3.18: phones (team feedback, 22 Dec 2026) ===== */
+/* Logos stay in one row even before (or without) the script */
+.waio_page .waio_logos.waio_logos_marquee:not(:has(.waio_logos_track)) { display: flex; align-items: center; justify-content: flex-start; gap: 3.5rem; }
+.waio_page .waio_logos_marquee > .waio_logos_item { flex: none; }
+.waio_page .waio_heading-h2.is-read-title { margin-top: 1rem; }
+@media (max-width: 767px) {
+  /* last tab (Score) can scroll clear of the fade */
+  .waio_page .waio_subnav nav::after { content: ""; flex: 0 0 3rem; }
+  /* Ask WAIO: no text field any more, so the chat grows with its answers instead of holding an empty box */
+  .waio_page .waio_ask_panel.is-chat:not(:has(.waio_ask_form)) .waio_ask_messages { height: auto; min-height: 4.5rem; max-height: 20rem; }
+  /* live background blur is the most expensive effect in mobile Safari: only the sub nav keeps it */
+  .waio_page .waio_main :is(.waio_tile, .waio_button, .waio_slider_arrow, .waio_slider_tabs, .waio_proof_card, .waio_motion-button) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+/* Pictures: no blur while parts fade in. An animated blur inside the scaled stage crashes Safari's engine (found on the Agents hero, 22 Dec) */
+.waio_page .waio_scene :is(div, span, a, b, em, i, button) { -webkit-filter: none !important; filter: none !important; }
+@media (max-width: 767px) { .waio_page .waio_statement_aurora { -webkit-filter: none; filter: none; animation: none; } }

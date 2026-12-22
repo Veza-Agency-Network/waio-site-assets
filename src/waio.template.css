@@ -470,3 +470,20 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
   .waio_page .waio_disciplines_arrows { align-items: flex-end; padding-bottom: 4.5rem; }
   .waio_page .waio-sc_stl { display: none; }
 }
+
+/* ===== v0.3.18: phones (team feedback, 22 Dec 2026) ===== */
+/* Logos stay in one row even before (or without) the script */
+.waio_page .waio_logos.waio_logos_marquee:not(:has(.waio_logos_track)) { display: flex; align-items: center; justify-content: flex-start; gap: 3.5rem; }
+.waio_page .waio_logos_marquee > .waio_logos_item { flex: none; }
+.waio_page .waio_heading-h2.is-read-title { margin-top: 1rem; }
+@media (max-width: 767px) {
+  /* last tab (Score) can scroll clear of the fade */
+  .waio_page .waio_subnav nav::after { content: ""; flex: 0 0 3rem; }
+  /* Ask WAIO: no text field any more, so the chat grows with its answers instead of holding an empty box */
+  .waio_page .waio_ask_panel.is-chat:not(:has(.waio_ask_form)) .waio_ask_messages { height: auto; min-height: 4.5rem; max-height: 20rem; }
+  /* live background blur is the most expensive effect in mobile Safari: only the sub nav keeps it */
+  .waio_page .waio_main :is(.waio_tile, .waio_button, .waio_slider_arrow, .waio_slider_tabs, .waio_proof_card, .waio_motion-button) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+/* Pictures: no blur while parts fade in. An animated blur inside the scaled stage crashes Safari's engine (found on the Agents hero, 22 Dec) */
+.waio_page .waio_scene :is(div, span, a, b, em, i, button) { -webkit-filter: none !important; filter: none !important; }
+@media (max-width: 767px) { .waio_page .waio_statement_aurora { -webkit-filter: none; filter: none; animation: none; } }

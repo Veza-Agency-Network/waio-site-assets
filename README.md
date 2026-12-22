@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.18: No animated blur in CSS or pictures, and none in the scroll effects on Safari (it crashes Safari's engine; found on the Agents hero). Phones: content always visible (no scroll reveal), no animated or background blur on cards and buttons, canvases at 1.5x, last sub nav tab scrolls clear, Ask chat fits its content, logos stay in a row without the script. One failing module no longer stops the rest of the page.
 - v0.3.17: Launch fixes from Collin's review: Ask WAIO without the text field (links kept in answers), approval card placeholder removed, fit check wording and softer one-mismatch result, AI answer picture opens filled, step captions without numbers, current sub nav tab scrolls into view on phones, Agents cards stack on phones, slim band matches the company footer container, Overview hero width; glass buttons, tiles, merged disciplines section and proof cards adopted from the UX Experiments page.
 - v0.3.16: liquid glass WAIO sub nav (bar and scroll pill); slim WAIO band styles (.waio_footer[data-slim], WAIO / Footer Slim) above the company footer.
 - v0.3.15: Collin's review: all WAIO headings 500 weight; buttons pill-shaped; Score hero centred with a button to the WAIO app while the widget is pending (hide .waio-sc_launch to bring the widget column back); Ask answer link uses the Untitled UI arrow-right.

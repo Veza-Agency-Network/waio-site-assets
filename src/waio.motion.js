@@ -10,6 +10,9 @@ var WAIO_MOTION = (function () {
     play: "M22 12C22 17.5228 17.5228 22 12 22C6.4771 22 2 17.5228 2 12C2 6.4771 6.4771 2 12 2C17.5228 2 22 6.4771 22 12ZM10.7326 15.7076L15.4532 12.6729C15.8016 12.449 15.9758 12.337 16.0359 12.1946C16.0885 12.0702 16.0885 11.9298 16.0359 11.8054C15.9758 11.663 15.8016 11.551 15.4532 11.3271L10.7326 8.2924C10.3311 8.0343 10.1304 7.9052 9.9644 7.9171C9.8197 7.9274 9.6867 8.0001 9.5997 8.1162C9.5 8.2494 9.5 8.4881 9.5 8.9653V15.0347C9.5 15.512 9.5 15.7506 9.5997 15.8838C9.6867 15.9999 9.8197 16.0726 9.9644 16.0829C10.1304 16.0948 10.3311 15.9657 10.7326 15.7076Z"
   };
   function reduced() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function phone() { return !!(window.matchMedia && window.matchMedia("(max-width: 767px)").matches); }
+  // Safari (any device) can crash on an animated blur, so it gets the same motion without it (v0.3.18)
+  function noBlur() { return phone() || (/^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent)); }
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function ready() {
     var p = window.gsap ? Promise.resolve() : load(GSAP_BASE + "gsap.min.js");
@@ -58,13 +61,15 @@ var WAIO_MOTION = (function () {
     return el.matches(HEAD.join(",")) ? "head" : "copy";
   }
   function reveal(root, gsap) {
-    if (reduced()) return { destroy: function () {} };
+    // phones: content is always visible, never held back for a scroll animation (v0.3.18)
+    if (reduced() || phone()) return { destroy: function () {} };
     var els = [].slice.call(root.querySelectorAll(REVEAL)).filter(function (el) {
       if (el.closest(".waio_hero")) return false;
       // copy inside an animated block or a board scene keeps the board's own motion
       return kind(el) === "block" || !el.closest(".waio_slide, .waio_offers, .waio_fit_console, .waio_ask_grid, .waio_scene, .waio_step, .waio_proof_card");
     });
     if (!els.length) return { destroy: function () {} };
+    if (noBlur()) [FROM, TO].forEach(function (S) { Object.keys(S).forEach(function (k) { delete S[k].filter; }); });
     els.forEach(function (el) { var k = kind(el); el.setAttribute("data-waio-reveal", k); gsap.set(el, FROM[k]); });
     var batch = window.ScrollTrigger.batch(els, {
       start: "top 88%", once: true,
@@ -137,12 +142,12 @@ var WAIO_MOTION = (function () {
     var lg = root.querySelector(".waio_logos");
     if (lg && lg.getBoundingClientRect().top < window.innerHeight) els.push(lg);
     if (!els.length || reduced()) { html.classList.remove("waio-intro"); return { destroy: function () {} }; }
-    gsap.set(els, { autoAlpha: 0, y: 24, filter: "blur(12px)" });
+    gsap.set(els, { autoAlpha: 0, y: 24, filter: noBlur() ? "none" : "blur(12px)" });
     html.classList.remove("waio-intro");
     var done = false, cap = 0;
     function run(delay) {
       if (done) return; done = true; clearTimeout(cap);
-      gsap.to(els, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, delay: Math.max(0, delay), clearProps: "transform,filter" });
+      gsap.to(els, { autoAlpha: 1, y: 0, filter: noBlur() ? "none" : "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, delay: Math.max(0, delay), clearProps: "transform,filter" });
     }
     // 0.5s after the scene starts, but never past 1.2s after navigation (the headline is the LCP element)
     function at(heroAt, poster) { return poster ? 0.1 : (Math.min(heroAt + 500, Math.max(1200, performance.now())) - performance.now()) / 1000; }
@@ -166,15 +171,15 @@ var WAIO_MOTION = (function () {
     var side = hero.querySelector(".waio-bk_side"), title = hero.querySelector(".waio-bk_title");
     if (reduced()) { html.classList.remove("waio-intro"); return { destroy: function () {} }; }
     var blur = top.concat(rows);
-    gsap.set(blur, { autoAlpha: 0, y: 24, filter: "blur(12px)" });
+    gsap.set(blur, { autoAlpha: 0, y: 24, filter: noBlur() ? "none" : "blur(12px)" });
     if (side) gsap.set(side, { autoAlpha: 0, y: 24 });
     if (title) gsap.set(title, { color: "#8f8bff" });
     html.classList.remove("waio-intro");
     var tl = gsap.timeline({ delay: 0.15 });
-    tl.to(top, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, clearProps: "transform,filter" }, 0);
+    tl.to(top, { autoAlpha: 1, y: 0, filter: noBlur() ? "none" : "blur(0px)", duration: 0.8, ease: "power3.out", stagger: 0.1, clearProps: "transform,filter" }, 0);
     if (title) tl.to(title, { color: "#ffffff", duration: 1.4, ease: "power2.out", clearProps: "color" }, 0.1);
     if (side) tl.to(side, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform" }, 0.25);
-    tl.to(rows, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.12, clearProps: "transform,filter" }, 0.5);
+    tl.to(rows, { autoAlpha: 1, y: 0, filter: noBlur() ? "none" : "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.12, clearProps: "transform,filter" }, 0.5);
     return { destroy: function () { tl.kill(); gsap.set(blur.concat(side ? [side] : []), { clearProps: "all" }); } };
   }
 

@@ -41,6 +41,13 @@ root.walkAtRules('media', a => { if (!a.nodes || !a.nodes.length) a.remove(); })
 const header = `/*! waio.css v${VERSION} · WAIO pages on vezadigital.com · Veza Digital · built ${new Date().toISOString().slice(0, 10)}
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */\n`;
+// v0.3.18: no animated blur. It crashes Safari's engine, so it goes from every keyframe and from every element that starts blurred and transitions in.
+let blurs = 0;
+root.walkDecls(/^(-webkit-)?filter$/, d => {
+  const inKf = d.parent.parent && d.parent.parent.type === 'atrule' && /keyframes/.test(d.parent.parent.name);
+  if ((inKf && /blur|none/.test(d.value)) || /^blur\([2-6]px\)$/.test(d.value.trim())) { d.remove(); blurs++; }
+});
+console.log('animated blurs removed:', blurs);
 const outCss = header + root.toString() + '\n' + fs.readFileSync(SRC + '/waio.layers.css', 'utf8') + '\n' + fs.readFileSync(SRC + '/waio.template.css', 'utf8');
 fs.writeFileSync(DIST + '/waio.css', outCss);
 
@@ -142,6 +149,21 @@ js = js.replace('var wg = root.querySelector(".waio-sc_wg");\n  if (wg) {', 'var
     ['await k.wait(900);\n    qi++; run();\n  }\n  run();\n};\n\n// Globe.', 'await k.wait(900);\n    qi++; run();\n  }\n  first();\n};\n\n// Globe.'],
   ];
   for (const [x, y] of lp) { const n = js.split(x).length - 1; if (n !== 1) throw new Error('v0.3.17 patch matched ' + n + ' times: ' + x.slice(0, 80)); js = js.split(x).join(y); }
+}
+// v0.3.18: phones. One failing module never stops the rest of the page, and phones draw canvases at 1.5x at most.
+{
+  const a = js.indexOf('function boot(root) {'), b = js.indexOf('// WAIO Score widget (front end only', a);
+  if (a < 0 || b < 0) throw new Error('boot markers not found');
+  let n = 0;
+  const bt = js.slice(a, b).replace(/ks\.push\((init\w+)\(([^()]*)\)\)/g, (x, f, args) => { n++; return `ks.push(safe(function () { return ${f}(${args}); }))`; });
+  if (n < 8) throw new Error('safe modules: ' + n);
+  js = js.slice(0, a) + `var WAIO_DPR = window.matchMedia && window.matchMedia("(max-width: 767px)").matches ? 1.5 : 2;
+function safe(fn) { try { return fn() || { destroy: function () {} }; } catch (e) { if (window.console) console.warn("WAIO module skipped:", e); return { destroy: function () {} }; } }
+` + bt + js.slice(b);
+  const sc = 'SCENES[el.getAttribute("data-scene")](k, o);';
+  if (js.split(sc).length !== 2) throw new Error('scene mount');
+  js = js.replace(sc, 'safe(function () { SCENES[el.getAttribute("data-scene")](k, o); });');
+  js = js.split('Math.min(window.devicePixelRatio || 1, 2)').join('Math.min(window.devicePixelRatio || 1, WAIO_DPR)').split('Math.min(2, window.devicePixelRatio || 1)').join('Math.min(WAIO_DPR, window.devicePixelRatio || 1)');
 }
 // v0.3.6: Ask orb settles smoothly. Opt-in "smooth" mode on MiniPresence: a critically damped
 // spring stepped in seconds (no overshoot, same on 60Hz and 120Hz screens) and a gentler idle
@@ -252,7 +274,7 @@ function start() {
   document.documentElement.classList.add("waio-js");
   document.querySelectorAll(".waio_page").forEach(function (root) {
     if (root.__waio) return;
-    var ks = boot(root); root.__waio = ks;
+    var ks = []; try { ks = boot(root); } catch (e) { if (window.console) console.warn("WAIO start:", e); } root.__waio = ks;
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
