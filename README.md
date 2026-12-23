@@ -22,6 +22,7 @@ node build/assemble.js 0.1.0  # -> dist/
 ```
 
 ## Changelog
+- v0.3.22: Proof backdrop on the Overview rebuilt: drifting lines with light signals that dissolve into the next section; glows, clipped edge and ghost word removed (src/waio.proof.js).
 - v0.3.21: Slim WAIO band is one line (logo and tagline), no links, no border or glow.
 - v0.3.20: "Reading your score" is a tab bar with one result at a time on phones; service index and score tabs set aria-expanded.
 - v0.3.19: Phones (767px and below): one type and spacing scale on all six pages (tokens --waio-m-*), fit check runs one question at a time (src/waio.fit.js), shorter result cards, left-aligned section heads. Desktop and tablet unchanged.

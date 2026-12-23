@@ -1,4 +1,4 @@
-/*! waio.css v0.3.21 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-22
+/*! waio.css v0.3.22 · WAIO pages on vezadigital.com · Veza Digital · built 2026-12-23
    Source: Claude Design board "WAIO pages" (Page-waio-hub), ported 1:1 with a bijective class map
    (waio_ page classes, waio-sc_ scene internals, is- states). Edit src/, never dist/. */
 
@@ -1890,12 +1890,14 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 .waio_page .is-slider .waio_slider_tab{padding:0 .625rem;font-size:.8125rem}
 }
 /* WAIO proof cards, glass variant 1.0.0 (2026-12-11, WAIO UX experiment, reference page WAIO - UX Experiments). Combo is-glass on div.waio_proof.is-three scopes the cards; div.waio_proof_backdrop (aria-hidden) and img.waio_proof_backdrop-grid (asset waio-proof-wavegrid.svg, decorative) are new, empty classes. The section is targeted with :has() so the shared waio_section class gets no combo. Card rules carry .waio_main because waio.min.css has .waio_page .waio_proof .waio_proof_card+.waio_proof_card, which would tie the handoff selector and win (it loads later). */
-/* Section: the backdrop sits behind the content but inside the section. */
-.waio_page .waio_section:has(> .waio_proof_backdrop){isolation:isolate;overflow:clip}
-/* Backdrop: three glows as background layers, the grid image, and a faint "Proof" word (CSS only, no DOM text). */
-.waio_page .waio_proof_backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(62 198 255/.7),transparent) left 6% top 250px/380px 380px no-repeat,radial-gradient(closest-side,rgb(110 59 255/.9),transparent) left 38% top 210px/420px 420px no-repeat,radial-gradient(closest-side,rgb(40 32 255/.9),transparent) right 4% top 290px/400px 400px no-repeat}
-.waio_page .waio_proof_backdrop-grid{position:absolute;left:0;top:150px;width:100%;height:520px;max-width:none;object-fit:cover;opacity:.8}
-.waio_page .waio_proof_backdrop::after{content:"Proof";position:absolute;top:250px;left:50%;transform:translateX(-50%);font:600 clamp(7.5rem,18vw,15rem)/1 var(--_waio---font--sans,"Neue Montreal"),sans-serif;letter-spacing:-.06em;white-space:nowrap;color:rgb(255 255 255/.05)}
+/* Section: the backdrop sits behind the content and runs on into the section below (v0.3.22: no clipping edge). */
+.waio_page .waio_section:has(> .waio_proof_backdrop){isolation:isolate;overflow:visible}
+/* Backdrop (v0.3.22): thin lines only, drawn by src/waio.proof.js (the grid image is the version without the script).
+   No glows, no blur, no ghost word. The mask fades it in under the heading and dissolves it in the next section. */
+.waio_page .waio_proof_backdrop{position:absolute;left:0;right:0;top:9rem;bottom:-20rem;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 56%,rgb(0 0 0/.3) 68%,transparent 90%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 56%,rgb(0 0 0/.3) 68%,transparent 90%)}
+.waio_page .waio_proof_field{position:absolute;inset:0;display:block;width:100%;height:100%}
+.waio_page .waio_proof_backdrop-grid{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:.7}
+.waio_page .waio_proof_backdrop.is-live .waio_proof_backdrop-grid{display:none}
 /* Cards: dark frosted glass, 28px corners, label at the top, figure group at the bottom. */
 .waio_page .waio_main .waio_proof.is-glass{gap:1.5rem;margin-top:3.5rem}
 .waio_page .waio_main .waio_proof.is-glass .waio_proof_card{position:relative;isolation:isolate;grid-template-rows:1fr auto auto auto;min-height:16.25rem;padding:1.75rem;border:1px solid transparent;border-radius:28px;background:linear-gradient(180deg,rgb(12 12 30/.62),rgb(5 5 15/.72));-webkit-backdrop-filter:blur(4px) saturate(150%);backdrop-filter:blur(4px) saturate(150%);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.06),inset 0 0 0 1px rgb(255 255 255/.10),0 10px 30px -12px rgb(0 0 0/.6);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
@@ -1907,9 +1909,7 @@ html.waio-intro .waio_page[data-waio="book"] .waio-bk_hero :is(.waio-bk_proof, .
 .waio_page .waio_main .waio_proof.is-glass .waio_proof_card::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,var(--_waio---color--blue,#2820ff),var(--_waio---color--violet,#7c3aed) 55%,var(--_waio---color--cyan,#22d3ee));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
 .waio_page .waio_main .waio_proof.is-glass .waio_proof_card:is(:hover,:focus-visible)::before{opacity:1}
 @media (max-width:991px){
-/* Cards stack here, so the glows spread down the section instead of all sitting behind the first card. */
-.waio_page .waio_proof_backdrop{background:radial-gradient(closest-side,rgb(62 198 255/.7),transparent) left -10% top 30%/320px 320px no-repeat,radial-gradient(closest-side,rgb(110 59 255/.9),transparent) right -10% top 55%/360px 360px no-repeat,radial-gradient(closest-side,rgb(40 32 255/.9),transparent) left 20% top 85%/340px 340px no-repeat}
-.waio_page .waio_proof_backdrop::after{top:200px}
+.waio_page .waio_proof_backdrop{bottom:-14rem}
 .waio_page .waio_main .waio_proof.is-glass .waio_proof_card{min-height:13.75rem}
 }
 @media (prefers-reduced-motion:reduce){.waio_page .waio_main .waio_proof.is-glass .waio_proof_card,.waio_page .waio_main .waio_proof.is-glass .waio_proof_card::before{transition:none}}

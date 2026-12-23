@@ -214,6 +214,8 @@ js = cut(js, 'function initSlider(root) {', 'function initFit2(root) {', fs.read
 }
 // v0.3.19: fit check on phones, one question at a time (src/waio.fit.js)
 js = js.replace('function initFit2(root) {', () => fs.readFileSync(SRC + '/waio.fit.js', 'utf8') + '\nfunction initFit2(root) {');
+// v0.3.22: Proof backdrop, drifting lines with light signals (src/waio.proof.js)
+js = js.replace('function initFit2(root) {', () => fs.readFileSync(SRC + '/waio.proof.js', 'utf8') + '\nfunction initFit2(root) {');
 {
   const f = 'ks.push(safe(function () { return initFit(f); }));';
   if (js.split(f).length !== 2) throw new Error('fit steps wiring');
@@ -293,7 +295,7 @@ function start() {
   document.documentElement.classList.add("waio-js");
   document.querySelectorAll(".waio_page").forEach(function (root) {
     if (root.__waio) return;
-    var ks = []; try { ks = boot(root); } catch (e) { if (window.console) console.warn("WAIO start:", e); } root.__waio = ks;
+    var ks = []; try { ks = boot(root); } catch (e) { if (window.console) console.warn("WAIO start:", e); } var pf = safe(function () { return initProofField(root); }); if (pf) ks.push(pf); root.__waio = ks;
     WAIO_MOTION.init(root).then(function (m) { m.forEach(function (k) { ks.push(k); }); });
   });
 }
